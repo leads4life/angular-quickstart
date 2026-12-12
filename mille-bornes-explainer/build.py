@@ -126,7 +126,7 @@ def build_audio(prog, name):
     raw = f"out/{name}_mix_raw.wav"
     sf.write(raw, st, mix.SR, subtype="FLOAT")
     final = f"out/{name}_soundtrack.wav"
-    mix.loudnorm(raw, final)
+    mix.loudnorm(raw, final, tp=-1.8)   # headroom: AAC encoding adds ~0.4-0.6 dB of inter-sample peak
     os.remove(raw)
     stats = mix.measure(final)
     print(f"soundtrack: {stats}")
@@ -148,7 +148,7 @@ def cmd_render(ids, name, preview):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["tts", "frame", "sample", "full"])
+    ap.add_argument("cmd", choices=["tts", "frame", "sample", "full", "remux"])
     ap.add_argument("--scenes", nargs="*")
     ap.add_argument("--scene")
     ap.add_argument("--t", type=float, default=0.0)
@@ -165,6 +165,23 @@ def main():
         print(out)
     elif a.cmd == "sample":
         cmd_render(script.SAMPLE_SCENES, "sample", a.preview)
+    elif a.cmd == "remux":
+        # rebuild only the soundtrack + captions and swap them into an existing render (video stream copied)
+        man = load_manifest()
+        ids = [s["id"] for s in script.SCENES
+               if s["id"] in man and os.path.exists(f"millebornes/scenes/{s['id']}.py")]
+        name = "mille_bornes_3p"
+        prog = Program(ids)
+        audio, _ = build_audio(prog, name)
+        captions.write_srt(prog.caption_cues(), f"out/{name}.srt")
+        src = f"out/{name}.mp4"
+        tmp = f"out/{name}_remux.mp4"
+        import subprocess
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", src, "-i", audio, "-map", "0:v",
+                        "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest",
+                        "-movflags", "+faststart", tmp], check=True)
+        os.replace(tmp, src)
+        print("remuxed", src, mix.measure(src))
     elif a.cmd == "full":
         man = load_manifest()
         ids = [s["id"] for s in script.SCENES

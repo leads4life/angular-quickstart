@@ -510,7 +510,7 @@
  },
  "s01": {
   "id": "s01",
-  "duration": 22.77,
+  "duration": 22.67,
   "phrases": [
    {
     "id": "a",
@@ -892,7 +892,7 @@
  },
  "s04": {
   "id": "s04",
-  "duration": 36.04,
+  "duration": 37.19,
   "phrases": [
    {
     "id": "a",
@@ -929,11 +929,11 @@
      {
       "word": "card",
       "start": 1.41,
-      "end": 1.83
+      "end": 1.82
      },
      {
       "word": "then",
-      "start": 1.83,
+      "start": 1.82,
       "end": 2.21
      },
      {
@@ -1128,8 +1128,8 @@
     "id": "c",
     "text": "Leo plays his own Roll. Sam can't use any of his cards yet, so he discards one face up.",
     "say": "Leo plays his own Roll. Sam can't use any of his cards yet, so he discards one face up.",
-    "start": 14.7,
-    "end": 20.17,
+    "start": 14.95,
+    "end": 20.42,
     "words": [
      {
       "word": "leo",
@@ -1233,8 +1233,8 @@
     "id": "d",
     "text": "Back to Maya. With a green light showing, she plays 75 miles.",
     "say": "Back to Maya. With a green light showing, she plays seventy-five miles.",
-    "start": 20.42,
-    "end": 24.52,
+    "start": 20.82,
+    "end": 24.92,
     "words": [
      {
       "word": "back",
@@ -1274,11 +1274,11 @@
      {
       "word": "showing",
       "start": 1.82,
-      "end": 2.29
+      "end": 2.3
      },
      {
       "word": "she",
-      "start": 2.32,
+      "start": 2.3,
       "end": 2.47
      },
      {
@@ -1308,8 +1308,8 @@
     "id": "e",
     "text": "Distance cards come in 25, 50, 75, 100 and 200. You may play at most two 200s in a hand, and you can never go past the target.",
     "say": "Distance cards come in twenty-five, fifty, seventy-five, one hundred, and two hundred. You may play at most two two-hundreds in a hand, and you can never go past the target.",
-    "start": 24.77,
-    "end": 34.89,
+    "start": 25.92,
+    "end": 36.04,
     "words": [
      {
       "word": "distance",
@@ -1484,7 +1484,7 @@
  },
  "s05": {
   "id": "s05",
-  "duration": 31.89,
+  "duration": 34.09,
   "phrases": [
    {
     "id": "a",
@@ -1496,102 +1496,102 @@
      {
       "word": "now",
       "start": 0.0,
-      "end": 0.256
+      "end": 0.25
      },
      {
       "word": "the",
-      "start": 0.256,
-      "end": 0.511
+      "start": 0.25,
+      "end": 0.33
      },
      {
       "word": "fun",
-      "start": 0.511,
-      "end": 0.766
+      "start": 0.33,
+      "end": 0.6
      },
      {
       "word": "part",
-      "start": 0.766,
-      "end": 1.086
+      "start": 0.6,
+      "end": 0.99
      },
      {
       "word": "leo",
-      "start": 1.086,
-      "end": 1.341
+      "start": 1.39,
+      "end": 1.68
      },
      {
       "word": "plays",
-      "start": 1.341,
-      "end": 1.725
+      "start": 1.68,
+      "end": 1.98
      },
      {
       "word": "a",
-      "start": 1.725,
-      "end": 1.852
+      "start": 1.98,
+      "end": 2.01
      },
      {
       "word": "flat",
-      "start": 1.852,
-      "end": 2.172
+      "start": 2.01,
+      "end": 2.36
      },
      {
       "word": "tire",
-      "start": 2.172,
-      "end": 2.491
+      "start": 2.36,
+      "end": 2.73
      },
      {
       "word": "on",
-      "start": 2.491,
-      "end": 2.683
+      "start": 2.73,
+      "end": 2.85
      },
      {
       "word": "top",
-      "start": 2.683,
-      "end": 2.938
+      "start": 2.85,
+      "end": 3.08
      },
      {
       "word": "of",
-      "start": 2.938,
-      "end": 3.13
+      "start": 3.08,
+      "end": 3.15
      },
      {
       "word": "maya's",
-      "start": 3.13,
-      "end": 3.577
+      "start": 3.15,
+      "end": 3.37
      },
      {
       "word": "roll",
-      "start": 3.577,
-      "end": 3.896
+      "start": 3.45,
+      "end": 3.79
      },
      {
       "word": "her",
-      "start": 3.896,
-      "end": 4.152
+      "start": 4.02,
+      "end": 4.11
      },
      {
       "word": "car",
-      "start": 4.152,
-      "end": 4.407
+      "start": 4.11,
+      "end": 4.43
      },
      {
       "word": "is",
-      "start": 4.407,
-      "end": 4.599
+      "start": 4.43,
+      "end": 4.54
      },
      {
       "word": "stopped",
-      "start": 4.599,
-      "end": 5.11
+      "start": 4.54,
+      "end": 5.1
      }
     ],
-    "estimated": true
+    "estimated": false
    },
    {
     "id": "b",
     "text": "To fix it she plays the matching remedy, a Spare Tire, on her own battle pile.",
     "say": "To fix it she plays the matching remedy, a Spare Tire, on her own battle pile.",
-    "start": 5.96,
-    "end": 10.56,
+    "start": 7.31,
+    "end": 11.91,
     "words": [
      {
       "word": "to",
@@ -1680,8 +1680,8 @@
     "id": "c",
     "text": "But she still needs a fresh Roll card on a later turn before she can drive again.",
     "say": "But she still needs a fresh Roll card on a later turn before she can drive again.",
-    "start": 10.81,
-    "end": 14.97,
+    "start": 12.41,
+    "end": 16.57,
     "words": [
      {
       "word": "but",
@@ -1741,7 +1741,7 @@
      {
       "word": "turn",
       "start": 2.27,
-      "end": 2.68
+      "end": 2.67
      },
      {
       "word": "before",
@@ -1775,8 +1775,8 @@
     "id": "d",
     "text": "Out of Gas needs Gasoline. Flat Tire needs a Spare Tire. Accident needs Repairs. And Stop needs a Roll.",
     "say": "Out of Gas needs Gasoline. Flat Tire needs a Spare Tire. Accident needs Repairs. And Stop needs a Roll.",
-    "start": 15.22,
-    "end": 22.22,
+    "start": 17.07,
+    "end": 24.07,
     "words": [
      {
       "word": "out",
@@ -1786,11 +1786,11 @@
      {
       "word": "of",
       "start": 0.14,
-      "end": 0.23
+      "end": 0.24
      },
      {
       "word": "gas",
-      "start": 0.23,
+      "start": 0.24,
       "end": 0.62
      },
      {
@@ -1880,8 +1880,8 @@
     "id": "e",
     "text": "Speed Limit is different. It goes on a separate speed pile and only slows you to 25s and 50s, until you cover it with End of Limit.",
     "say": "Speed Limit is different. It goes on a separate speed pile and only slows you to twenty-fives and fifties, until you cover it with End of Limit.",
-    "start": 22.47,
-    "end": 30.74,
+    "start": 24.67,
+    "end": 32.94,
     "words": [
      {
       "word": "speed",
@@ -1991,11 +1991,11 @@
      {
       "word": "you",
       "start": 6.73,
-      "end": 6.87
+      "end": 6.88
      },
      {
       "word": "cover",
-      "start": 6.87,
+      "start": 6.88,
       "end": 7.22
      },
      {
@@ -2031,7 +2031,7 @@
  },
  "s06": {
   "id": "s06",
-  "duration": 24.77,
+  "duration": 28.17,
   "phrases": [
    {
     "id": "a",
@@ -2063,11 +2063,11 @@
      {
       "word": "best",
       "start": 1.02,
-      "end": 1.3
+      "end": 1.31
      },
      {
       "word": "defense",
-      "start": 1.3,
+      "start": 1.31,
       "end": 1.83
      },
      {
@@ -2107,8 +2107,8 @@
     "id": "b",
     "text": "Extra Tank stops Out of Gas. Puncture-Proof stops Flat Tire. Driving Ace stops Accident. Right of Way stops both Stop and Speed Limit.",
     "say": "Extra Tank stops Out of Gas. Puncture Proof stops Flat Tire. Driving Ace stops Accident. Right of Way stops both Stop and Speed Limit.",
-    "start": 4.18,
-    "end": 13.09,
+    "start": 4.23,
+    "end": 13.14,
     "words": [
      {
       "word": "extra",
@@ -2237,8 +2237,8 @@
     "id": "c",
     "text": "A safety cures that hazard and protects you for the rest of the hand. With Right of Way, you never need a Roll card again.",
     "say": "A safety cures that hazard and protects you for the rest of the hand. With Right of Way, you never need a Roll card again.",
-    "start": 13.34,
-    "end": 20.03,
+    "start": 15.54,
+    "end": 22.23,
     "words": [
      {
       "word": "a",
@@ -2248,11 +2248,11 @@
      {
       "word": "safety",
       "start": 0.06,
-      "end": 0.54
+      "end": 0.55
      },
      {
       "word": "cures",
-      "start": 0.54,
+      "start": 0.55,
       "end": 1.05
      },
      {
@@ -2308,7 +2308,7 @@
      {
       "word": "hand",
       "start": 3.15,
-      "end": 3.59
+      "end": 3.58
      },
      {
       "word": "with",
@@ -2372,8 +2372,8 @@
     "id": "d",
     "text": "And whenever you play a safety, you draw and take another turn.",
     "say": "And whenever you play a safety, you draw and take another turn.",
-    "start": 20.28,
-    "end": 23.62,
+    "start": 22.53,
+    "end": 25.87,
     "words": [
      {
       "word": "and",
@@ -2443,7 +2443,7 @@
  },
  "s07": {
   "id": "s07",
-  "duration": 27.17,
+  "duration": 28.67,
   "phrases": [
    {
     "id": "a",
@@ -2509,7 +2509,7 @@
      },
      {
       "word": "but",
-      "start": 4.16,
+      "start": 4.14,
       "end": 4.3
      },
      {
@@ -2544,8 +2544,8 @@
     "id": "b",
     "text": "He immediately calls Coup Fourr\u00e9, French for counter-thrust, and lays Driving Ace sideways in his safety area.",
     "say": "He immediately calls Coo Foo Ray, French for counter thrust, and lays Driving Ace sideways in his safety area.",
-    "start": 6.86,
-    "end": 13.54,
+    "start": 7.01,
+    "end": 13.69,
     "words": [
      {
       "word": "he",
@@ -2575,7 +2575,7 @@
      {
       "word": "ray",
       "start": 1.68,
-      "end": 2.06
+      "end": 2.07
      },
      {
       "word": "french",
@@ -2649,8 +2649,8 @@
     "id": "c",
     "text": "The Accident goes to the discard pile. Leo scores 100 for the safety plus 300 for the Coup Fourr\u00e9.",
     "say": "The Accident goes to the discard pile. Leo scores one hundred for the safety, plus three hundred for the Coo Foo Ray.",
-    "start": 13.79,
-    "end": 20.71,
+    "start": 14.09,
+    "end": 21.01,
     "words": [
      {
       "word": "the",
@@ -2769,8 +2769,8 @@
     "id": "d",
     "text": "Then Leo takes the next turn. Maya, who sat between them in turn order, loses her turn.",
     "say": "Then Leo takes the next turn. Maya, who sat between them in turn order, loses her turn.",
-    "start": 20.96,
-    "end": 26.02,
+    "start": 21.41,
+    "end": 26.47,
     "words": [
      {
       "word": "then",
@@ -2804,7 +2804,7 @@
      },
      {
       "word": "maya",
-      "start": 2.04,
+      "start": 2.03,
       "end": 2.48
      },
      {
@@ -2865,7 +2865,7 @@
  },
  "s08": {
   "id": "s08",
-  "duration": 31.13,
+  "duration": 32.58,
   "phrases": [
    {
     "id": "a",
@@ -2887,7 +2887,7 @@
      {
       "word": "players",
       "start": 0.41,
-      "end": 0.98
+      "end": 0.99
      },
      {
       "word": "the",
@@ -2937,11 +2937,11 @@
      {
       "word": "land",
       "start": 3.67,
-      "end": 3.93
+      "end": 3.92
      },
      {
       "word": "on",
-      "start": 3.93,
+      "start": 3.92,
       "end": 4.04
      },
      {
@@ -2961,8 +2961,8 @@
     "id": "b",
     "text": "Maya plays a 100 to reach exactly 700. Now she decides: end the hand, or call Extension and race on to 1,000.",
     "say": "Maya plays a one hundred to reach exactly seven hundred. Now she decides: end the hand, or call Extension and race on to one thousand.",
-    "start": 5.61,
-    "end": 14.28,
+    "start": 5.86,
+    "end": 14.53,
     "words": [
      {
       "word": "maya",
@@ -3082,11 +3082,11 @@
      {
       "word": "one",
       "start": 7.84,
-      "end": 8.09
+      "end": 8.1
      },
      {
       "word": "thousand",
-      "start": 8.09,
+      "start": 8.1,
       "end": 8.66
      }
     ],
@@ -3096,8 +3096,8 @@
     "id": "c",
     "text": "If she extends and is first to 1,000, she earns 200 more. If someone else gets there first, each opponent gets the 200 instead.",
     "say": "If she extends and is first to one thousand, she earns two hundred more. If someone else gets there first, each opponent gets the two hundred instead.",
-    "start": 14.53,
-    "end": 23.08,
+    "start": 15.13,
+    "end": 23.68,
     "words": [
      {
       "word": "if",
@@ -3167,7 +3167,7 @@
      {
       "word": "more",
       "start": 3.67,
-      "end": 4.06
+      "end": 4.05
      },
      {
       "word": "if",
@@ -3241,8 +3241,8 @@
     "id": "d",
     "text": "And if Extension is called but the cards run out before anyone reaches 1,000, nobody gets the trip bonus.",
     "say": "And if Extension is called but the cards run out before anyone reaches one thousand, nobody gets the trip bonus.",
-    "start": 23.33,
-    "end": 29.98,
+    "start": 24.28,
+    "end": 30.93,
     "words": [
      {
       "word": "and",
@@ -3352,7 +3352,7 @@
  },
  "s09": {
   "id": "s09",
-  "duration": 32.29,
+  "duration": 33.84,
   "phrases": [
    {
     "id": "a",
@@ -3433,8 +3433,8 @@
     "id": "b",
     "text": "Maya: 700 for miles, 400 for the completed trip, 100 for her Right of Way, and 300 for a safe trip with no 200s. That's 1,500.",
     "say": "Maya: seven hundred for miles, four hundred for the completed trip, one hundred for her Right of Way, and three hundred for a safe trip with no two-hundreds. That's fifteen hundred.",
-    "start": 4.67,
-    "end": 15.03,
+    "start": 4.82,
+    "end": 15.18,
     "words": [
      {
       "word": "maya",
@@ -3489,7 +3489,7 @@
      {
       "word": "trip",
       "start": 3.59,
-      "end": 3.92
+      "end": 3.93
      },
      {
       "word": "one",
@@ -3583,7 +3583,7 @@
      },
      {
       "word": "that's",
-      "start": 9.32,
+      "start": 9.33,
       "end": 9.6
      },
      {
@@ -3603,8 +3603,8 @@
     "id": "c",
     "text": "Leo: 525 miles, plus 400 for Driving Ace and his Coup Fourr\u00e9: 925. Sam: 450 miles.",
     "say": "Leo: five hundred twenty-five miles, plus four hundred for Driving Ace and his Coo Foo Ray: nine hundred twenty-five. Sam: four hundred fifty miles.",
-    "start": 15.28,
-    "end": 25.39,
+    "start": 15.78,
+    "end": 25.89,
     "words": [
      {
       "word": "leo",
@@ -3638,7 +3638,7 @@
      },
      {
       "word": "plus",
-      "start": 2.55,
+      "start": 2.54,
       "end": 2.85
      },
      {
@@ -3694,11 +3694,11 @@
      {
       "word": "nine",
       "start": 5.92,
-      "end": 6.24
+      "end": 6.23
      },
      {
       "word": "hundred",
-      "start": 6.24,
+      "start": 6.23,
       "end": 6.6
      },
      {
@@ -3743,8 +3743,8 @@
     "id": "d",
     "text": "Keep a running total. Play more hands, and the first player to reach 5,000 points wins.",
     "say": "Keep a running total. Play more hands, and the first player to reach five thousand points wins.",
-    "start": 25.64,
-    "end": 31.14,
+    "start": 26.49,
+    "end": 31.99,
     "words": [
      {
       "word": "keep",
@@ -3839,7 +3839,7 @@
  },
  "s10": {
   "id": "s10",
-  "duration": 15.94,
+  "duration": 18.94,
   "phrases": [
    {
     "id": "a",
@@ -3910,7 +3910,7 @@
      },
      {
       "word": "flat",
-      "start": 4.66,
+      "start": 4.64,
       "end": 4.98
      },
      {
@@ -3940,8 +3940,8 @@
     "id": "b",
     "text": "Deal six each. Race to exactly 700, then choose whether to extend to 1,000.",
     "say": "Deal six each. Race to exactly seven hundred, then choose whether to extend to one thousand.",
-    "start": 7.01,
-    "end": 12.93,
+    "start": 7.26,
+    "end": 13.18,
     "words": [
      {
       "word": "deal",
@@ -4030,8 +4030,8 @@
     "id": "c",
     "text": "Now shuffle up and hit the road!",
     "say": "Now shuffle up and hit the road!",
-    "start": 13.18,
-    "end": 14.79,
+    "start": 13.68,
+    "end": 15.29,
     "words": [
      {
       "word": "now",

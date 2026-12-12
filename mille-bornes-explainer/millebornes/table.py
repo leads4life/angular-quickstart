@@ -29,7 +29,7 @@ TAB_SLOTS = {
     "safety": (-470, 0, 2.0),     # x, y, width in cards
     "speed": (-235, 0, 1.0),
     "battle": (-75, 0, 1.0),
-    "distance": (250, 0, 3.4),
+    "distance": (250, 0, 3.8),
 }
 TAB_LABELS = {"safety": "SAFETY AREA", "speed": "SPEED PILE", "battle": "BATTLE PILE", "distance": "DISTANCE ROW"}
 
@@ -201,7 +201,7 @@ def count_badge(c, x, y, value, label="cards", a=1.0, pulse=0.0, col="#1f2433"):
 def caption_tag(c, x, y, s, a=1.0, col="#fbf7ee", fg="#1f2433", size=22):
     if a <= 0.003:
         return
-    w = gfx.text_width(s, size, "black") + 34
+    w = gfx.text_width(s, size, "black") + 34 + max(0, len(s) - 1)
     with Group(c, x, y, a=a):
         gfx.shadow_rrect(c, -w / 2, -21, w, 42, 21, 0.35, 8, 4)
         rrect(c, -w / 2, -21, w, 42, 21, col)
@@ -213,3 +213,120 @@ def pulse(t, t0, dur=0.45):
     if t < t0 or t > t0 + dur:
         return 0.0
     return math.sin(math.pi * (t - t0) / dur)
+
+
+# ------------------------------------------------------------------------------------------- camera
+class Camera:
+    """World-space camera: centre (cx, cy) and zoom, keyframed. Use as context manager around world drawing."""
+
+    def __init__(self, keys=None):
+        from engine.ease import Track
+        self.track = Track(keys or [(0, (W / 2, H / 2, 1.0))])
+
+    def view(self, t):
+        cx, cy, z = self.track(t)
+        hw, hh = W / (2 * z), H / (2 * z)
+        cx = min(max(cx, hw), W - hw)
+        cy = min(max(cy, hh), H - hh)
+        return cx, cy, z
+
+    def apply(self, c, t):
+        cx, cy, z = self.view(t)
+        c.save()
+        c.translate(W / 2, H / 2)
+        c.scale(z, z)
+        c.translate(-cx, -cy)
+
+    @staticmethod
+    def restore(c):
+        c.restore()
+
+
+# ------------------------------------------------------------------------------------------- overlays
+def dim(c, a, col="#07130f"):
+    if a > 0.003:
+        c.drawRect(skia.Rect.MakeWH(W, H), paint(col, 0.72 * a))
+
+
+def panel(c, x, y, w, h, a=1.0, title=None, col="#fbf7ee", title_col="#1f2433", tag=None):
+    if a <= 0.003:
+        return
+    s = 0.94 + 0.06 * a
+    with Group(c, x, y, 0, s, a=a):
+        gfx.shadow_rrect(c, -w / 2, -h / 2, w, h, 28, 0.5, 18, 10)
+        rrect(c, -w / 2, -h / 2, w, h, 28, col)
+        if title:
+            text(c, title, 0, -h / 2 + 46, 38, title_col, "black", tracking=0.5)
+        if tag:
+            tw = gfx.text_width(tag, 18, "black") + 28
+            rrect(c, w / 2 - tw - 24, -h / 2 + 28, tw, 36, 18, "#1f2433")
+            text(c, tag, w / 2 - 24 - tw / 2, -h / 2 + 46, 18, "#ffd54a", "black", tracking=1)
+
+
+def card_at(c, x, y, name, scale=1.0, rot=0.0, a=1.0, glow=None, glow_a=0.0, flip=1.0, lift=0.0):
+    sp = faces.spec(name) if name is not None else None
+    draw_card(c, x, y, FACE, BACK, sp, rot=rot, scale=scale, flip=flip if sp else 0, alpha=a,
+              glow=glow, glow_a=glow_a, lift=lift)
+
+
+# ------------------------------------------------------------------------------------------- trip tracker
+STATUS_COL = {"ROLLING": "#2a9d63", "STOPPED": "#8a93a6"}
+
+
+def status_of(st):
+    """Derive a player's driving status from their tableau state (rulebook pp.6–8)."""
+    hz = {"Stop", "Out of Gas", "Flat Tire", "Accident"}
+    top = st["battle"][-1] if st["battle"] else None
+    row = any(n == "Right of Way" for n, _ in st["safety"])
+    limited = bool(st["speed"]) and st["speed"][-1] == "Speed Limit" and not row
+    if top in hz:
+        s = top.upper()
+    elif top == "Roll" or row:
+        s = "ROLLING"
+    else:
+        s = "STOPPED"
+    return s, limited
+
+
+def tracker(c, states, t, a=1.0, target=700, miles_override=None, shake=None, flags=None):
+    """Top-right panel: one lane per player with a car that drives to its mileage."""
+    if a <= 0.003:
+        return
+    x0, y0, w, lane = 1395, 34, 490, 56
+    with Group(c, 0, 0, a=a):
+        gfx.shadow_rrect(c, x0, y0, w, 3 * lane + 52, 22, 0.45, 12, 6)
+        rrect(c, x0, y0, w, 3 * lane + 52, 22, "#fbf7ee")
+        text(c, "TRIP", x0 + 22, y0 + 24, 17, "#5b6271", "black", align="left", tracking=1.5)
+        text(c, f"TARGET {target}", x0 + w - 22, y0 + 24, 17, "#e5484d", "black", align="right", tracking=1)
+        for i, pl in enumerate(TURN_ORDER):
+            st = states[pl]
+            miles = st["miles"] if miles_override is None else miles_override.get(pl, st["miles"])
+            col = PLAYERS[pl]["color"]
+            ly = y0 + 64 + i * lane
+            text(c, pl, x0 + 22, ly, 20, "#1f2433", "extrabold", align="left")
+            bx, bw = x0 + 108, 212
+            rrect(c, bx, ly - 6, bw, 12, 6, "#dfe3ea")
+            frac = min(1.0, miles / target)
+            rrect(c, bx, ly - 6, max(12, bw * frac), 12, 6, col)
+            # 700 flag
+            gfx.line(c, bx + bw, ly - 16, bx + bw, ly + 12, "#1f2433", 3)
+            cx = bx + bw * frac
+            jit = 0.0
+            if shake and pl in shake:
+                jit = math.sin(t * 60) * 3 * shake[pl]
+            with Group(c, cx + jit, ly - 2, 0, 0.62):
+                rrect(c, -26, -6, 52, 20, 8, col)
+                rrect(c, -14, -18, 28, 16, 7, col)
+                rrect(c, -9, -14, 18, 9, 3, "#ffffff", 0.8)
+                circle(c, -14, 15, 7, "#1f2433")
+                circle(c, 14, 15, 7, "#1f2433")
+            text(c, f"{int(round(miles))}", x0 + w - 108, ly, 22, "#1f2433", "black", align="right")
+            s, lim = status_of(st)
+            scol = STATUS_COL.get(s, "#e5484d")
+            sw = 86
+            rrect(c, x0 + w - 100, ly - 13, sw, 26, 13, scol)
+            label = {"ROLLING": "GO", "STOPPED": "STOP"}.get(s, "HAZARD")
+            if lim and s == "ROLLING":
+                label = "≤ 50"
+                rrect(c, x0 + w - 100, ly - 13, sw, 26, 13, "#e0a21b")
+            text(c, label, x0 + w - 100 + sw / 2, ly, 15, "#ffffff", "black", tracking=1)

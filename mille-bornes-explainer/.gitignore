@@ -6,3 +6,5 @@ out/*_mix_raw.wav
 out/frame_*.png
 out/grid_*.png
 __pycache__/
+out/*.zip
+out/qa/

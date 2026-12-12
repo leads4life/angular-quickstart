@@ -116,3 +116,26 @@ SCENES = [
 ]
 
 SAMPLE_SCENES = ["s02", "s03"]
+
+# Timing tweaks (pause after a phrase / scene tail) so demonstrations have room to land.
+PAUSES = {
+    ("s01", "e"): 0.3,
+    ("s04", "b"): 0.5, ("s04", "c"): 0.4, ("s04", "d"): 1.0,
+    ("s05", "a"): 1.6, ("s05", "b"): 0.5, ("s05", "c"): 0.5, ("s05", "d"): 0.6,
+    ("s06", "a"): 0.3, ("s06", "b"): 2.4, ("s06", "c"): 0.3, ("s06", "d"): 1.4,
+    ("s07", "a"): 0.4, ("s07", "b"): 0.4, ("s07", "c"): 0.4, ("s07", "d"): 1.0,
+    ("s08", "a"): 0.5, ("s08", "b"): 0.6, ("s08", "c"): 0.6,
+    ("s09", "a"): 0.4, ("s09", "b"): 0.6, ("s09", "c"): 0.6,
+    ("s10", "a"): 0.5, ("s10", "b"): 0.5,
+}
+TAILS = {"s01": 0.8, "s07": 1.2, "s08": 1.4, "s09": 1.6, "s10": 3.4}
+ALIGN_FIX = {("s05", "a"): {"maya's": "maya"}}
+
+for _s in SCENES:
+    if _s["id"] in TAILS:
+        _s["tail"] = TAILS[_s["id"]]
+    for _p in _s["phrases"]:
+        if (_s["id"], _p["id"]) in PAUSES:
+            _p["pause"] = PAUSES[(_s["id"], _p["id"])]
+        if (_s["id"], _p["id"]) in ALIGN_FIX:
+            _p["align_subs"] = {**_p.get("align_subs", {}), **ALIGN_FIX[(_s["id"], _p["id"])]}

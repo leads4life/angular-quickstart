@@ -3,10 +3,10 @@
 A fully narrated, programmatically animated tutorial video. All graphics, music and sound effects are original and generated from code.
 The narration is local Kokoro TTS. Incremental cost: $0.
 
-**Status:** approval-gate sample delivered (`out/sample.mp4`, scenes 2–3, 32.7 s). The full script and narration audio exist for all 10 scenes;
-scenes 1 and 4–10 animate after approval.
+**Status:** final video delivered: `out/mille_bornes_3p.mp4` (4:29, 1080p30, narrated), `out/mille_bornes_3p.srt`,
+`out/thumbnail.png`, upload text in `docs/youtube_metadata.md`. The approved sample is kept as `out/sample.mp4`.
 
-## Install (Linux / macOS / Colab)
+## Install (Linux / macOS / Colab: see `render_colab.ipynb`)
 ```bash
 sudo apt-get install -y ffmpeg libegl1      # libegl1 is needed by skia-python on headless Linux
 pip install -r requirements.txt
@@ -22,6 +22,8 @@ python build.py full [--preview]             # all scenes that have an animation
 python build.py frame --scene s03 --t 10     # single PNG for inspection
 python tools/qa.py out/sample.mp4 s02 s03    # streams, loudness/true-peak, ASR word recall
 python tools/card_sheet.py                   # contact sheet of all card designs
+python tools/grid.py s07 4.5 9.0 19.0        # preview-frame grid of one scene at chosen times
+python tools/thumbnail.py                    # 1280x720 thumbnail -> out/thumbnail.png
 ```
 Rendering is deterministic: frames are pure functions of time, and the audio is seeded synthesis plus cached TTS.
 
@@ -39,7 +41,8 @@ engine/        reusable for any card/board-game explainer
   captions.py    SRT from aligned words
   video.py       parallel frame rendering piped to ffmpeg (H.264 + AAC)
 millebornes/   game-specific: deck.py (verified counts, asserted), faces.py (card art), table.py (layout/HUD),
-               script.py (narration), scenes/sNN.py (one module per scene)
+               board.py (rules-aware board state + timed draw/play/discard actions, auto SFX),
+               script.py (narration), scenes/sNN.py (one module per scene; base.py = live-table scene)
 docs/          rules_verification, competition, tech_selection, storyboard, design_spec, license_manifest
 audio/narration/  per-scene and per-phrase WAVs (24 kHz) + manifest.json with word timings
 ```
