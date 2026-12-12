@@ -1,0 +1,44 @@
+1
+00:00:00,600 --> 00:00:01,500
+First, the deck.
+
+2
+00:00:01,800 --> 00:00:04,160
+Set aside the six score and reference
+cards.
+
+3
+00:00:04,510 --> 00:00:07,060
+For three players, also remove five
+hazards:
+
+4
+00:00:07,480 --> 00:00:09,950
+one Stop, one Accident, one Out of Gas,
+
+5
+00:00:10,100 --> 00:00:12,230
+one Flat Tire, and one Speed Limit.
+
+6
+00:00:12,630 --> 00:00:14,670
+That leaves 101 cards.
+
+7
+00:00:17,070 --> 00:00:21,330
+Shuffle, then deal six cards to each
+player, one at a time, face down.
+
+8
+00:00:21,930 --> 00:00:23,420
+The rest is the draw pile.
+
+9
+00:00:23,720 --> 00:00:28,700
+Each player builds their own battle pile,
+speed pile, distance row and safety area.
+
+10
+00:00:29,100 --> 00:00:31,130
+The player to the dealer's left goes
+first.

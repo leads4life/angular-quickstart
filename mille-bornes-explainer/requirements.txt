@@ -1,0 +1,8 @@
+numpy>=2.0
+scipy>=1.13
+skia-python==144.1
+soundfile>=0.12
+pyloudnorm>=0.1
+kokoro-onnx==0.6.1
+pocketsphinx>=5.0
+Pillow>=10

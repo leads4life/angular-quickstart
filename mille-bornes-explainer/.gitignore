@@ -1,0 +1,8 @@
+models/
+models
+audio/cache/
+out/*_soundtrack.wav
+out/*_mix_raw.wav
+out/frame_*.png
+out/grid_*.png
+__pycache__/
