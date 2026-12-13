@@ -1,8 +1,9 @@
 """Full narration for the Spitfire Mk II 3D guide: intro, steps 1-18, painting/decals, outro.
 Part numbers and step order follow the Revell H-50 sheet (page 2). The sheet has almost no text, so the wording and
 every tip are written by us, not taken from the sheet. `text` = caption, `say` = spoken form (numbers spelled out).
-Parts whose purpose the sheet does not name (14, 15, 16, 17, 18, 19, 20, 21, 26) are described by number and
-position only. Check those against the pictures before the final render (see FULL_PLAN.md)."""
+Part purposes were read from the drawings (zoomed page 2), not from any text on the sheet: 14/15 tailplanes, 19/20 exhaust
+stacks, 17 underwing part, 21 tail wheel, 16/18 underwing fairings, 26 small underwing part, 22 canopy, 25 aerial mast,
+27 propeller, 28/29 shaft parts, 30 spinner. "Tail wheel", "exhaust stacks" etc. are my reading of the pictures."""
 
 
 def P(i, text, say=None, pause=0.4):
@@ -35,36 +36,37 @@ SCENES = [
         P("d", "Press down gently, and the airframe is taking shape.", pause=0.2),
     ]),
     dict(id="f03", title="Steps 6-9", lead=0.3, tail=0.5, phrases=[
-        P("a", "Step six. Turn to the small parts: 19 and 20 go on the wing, and 14 and 15 on top.",
-          "Step six. Now the small parts: nineteen and twenty go on the wing, and fourteen and fifteen on top."),
+        P("a", "Step six. Fit the two tailplanes, parts 14 and 15, onto the tail.",
+          "Step six. Fit the two tailplanes, parts fourteen and fifteen, onto the tail."),
+        P("a2", "Then the small exhaust stacks, parts 19 and 20, go along each side of the nose.",
+          "Then the small exhaust stacks, parts nineteen and twenty, go along each side of the nose.", 0.45),
         P("b", "Tip: cut small parts from the sprue slowly, then trim the nub with the knife.", pause=0.45),
-        P("c", "Step seven. Turn the model over. Fit part 17 and part 21 underneath.",
-          "Step seven. Turn the model over. Fit part seventeen and part twenty-one underneath."),
-        P("d", "Step eight. Parts 26, 16 and 18 go on the underside, in their marked places.",
-          "Step eight. Parts twenty-six, sixteen and eighteen go on the underside, in their marked places."),
-        P("e", "Step nine is your choice. A shows the wheels down; B shows them up, for a flying display.",
-          "Step nine is your choice. A shows the wheels down. B shows them up, for a flying display.", 0.2),
+        P("c", "Step seven. Turn the model over. Part 17 fits into the underside of the wing, and part 21, the tail wheel, goes under the tail.",
+          "Step seven. Turn the model over. Part seventeen fits into the underside of the wing, and part twenty-one, the tail wheel, goes under the tail.", 0.45),
+        P("d", "Step eight. Parts 26, 16 and 18 go on the underside of the wing, in their marked places.",
+          "Step eight. Parts twenty-six, sixteen and eighteen go on the underside of the wing, in their marked places.", 0.45),
+        P("e", "Step nine is your choice. A shows the wheels down. B shows them up, tucked away.",
+          "Step nine is your choice. A shows the wheels down. B shows them up, tucked away.", 0.2),
     ]),
     dict(id="f04", title="Steps 10-14", lead=0.3, tail=0.5, phrases=[
-        P("a", "Step ten. Build a wheel from parts 1, 2 and 3. Do not cement it.",
-          "Step ten. Build a wheel from parts one, two and three. Do not cement it."),
+        P("a", "Step ten. Build a wheel from parts 1, 2 and 3: the leg, the tire, and the hub cap. Do not cement it.",
+          "Step ten. Build a wheel from parts one, two and three: the leg, the tire, and the hub cap. Do not cement it."),
         P("b", "Leaving the wheel unglued lets it turn.", pause=0.45),
-        P("c", "Step eleven, for wheels down. Fit the leg into the wing underside.", pause=0.45),
+        P("c", "Step eleven, for wheels down. Fit the leg into its socket in the wing underside.", pause=0.45),
         P("d", "Step twelve. The second wheel is parts 4, 5 and 6. Again, no cement.",
           "Step twelve. The second wheel is parts four, five and six. Again, no cement."),
-        P("e", "Step thirteen. Fit it into the other side, so both legs match.", pause=0.45),
-        P("f", "Step fourteen is the wheels-up option, if you chose B.",
-          "Step fourteen is the wheels-up option, if you chose B.", 0.2),
+        P("e", "Step thirteen. Fit it into the other wing, so both legs match.", pause=0.45),
+        P("f", "Step fourteen is the wheels-up option, if you chose B.", pause=0.2),
     ]),
     dict(id="f05", title="Steps 15-18", lead=0.3, tail=0.5, phrases=[
-        P("a", "Step fifteen. Fit the canopy, parts 22 and 25, over the cockpit.",
-          "Step fifteen. Fit the canopy, parts twenty-two and twenty-five, over the cockpit."),
+        P("a", "Step fifteen. Fit the canopy, part 22, over the cockpit, and the aerial mast, part 25, just behind it.",
+          "Step fifteen. Fit the canopy, part twenty-two, over the cockpit, and the aerial mast, part twenty-five, just behind it."),
         P("b", "Tip: use only a tiny dab of cement here, so the clear plastic stays clear.", pause=0.45),
-        P("c", "Step sixteen. Put the spinner, part 30, onto the propeller, part 27.",
-          "Step sixteen. Put the spinner, part thirty, onto the propeller, part twenty-seven."),
-        P("d", "Step seventeen. Add parts 28 and 29 behind the propeller. No cement, so it can spin.",
-          "Step seventeen. Add parts twenty-eight and twenty-nine behind the propeller. No cement, so it can spin."),
-        P("e", "Step eighteen. Slide the propeller into the nose.", pause=0.45),
+        P("c", "Step sixteen. Push the spinner, part 30, onto the propeller, part 27.",
+          "Step sixteen. Push the spinner, part thirty, onto the propeller, part twenty-seven."),
+        P("d", "Step seventeen. Slide parts 28 and 29 onto the propeller shaft. No cement, so it can spin.",
+          "Step seventeen. Slide parts twenty-eight and twenty-nine onto the propeller shaft. No cement, so it can spin."),
+        P("e", "Step eighteen. Push the propeller into the nose.", pause=0.45),
         P("f", "And the airframe is complete.", pause=0.2),
     ]),
     dict(id="f06", title="Paint and decals", lead=0.3, tail=0.5, phrases=[

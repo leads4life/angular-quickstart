@@ -15,7 +15,7 @@ Script: `script_full.py` (8 scenes, 454 spoken words, about 4 min of video with 
 | f07 Outro | finished model | no | finished-model hero shot |
 
 ## Things to check before final
-- The sheet does not name parts 14-21, 26. Narration uses numbers only. Confirm against the pictures.
+- Part roles were read from the drawings (zoomed 220 dpi) and are my reading, not sheet text: 14/15 tailplanes, 19/20 exhaust stacks, 21 tail wheel, 25 aerial mast, 28/29 propeller shaft parts. 16/17/18/26 are underwing parts whose exact names are still unknown, so the script says only "fits the underside of the wing". A second source (build review or parts list) would confirm them.
 - Step 14 (B) and step 9 (A/B) are read as wheels-up and wheels-down options. The "?" icon means optional.
 - "No cement" icon appears on steps 10, 12 and 17 (wheels, propeller parts). The script says so.
 - Kit is H-50. The camouflage pattern is read from the top-view diagram.
