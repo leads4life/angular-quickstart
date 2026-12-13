@@ -31,7 +31,7 @@ Before any work beyond reading the source, ask the user these questions in one m
 3. **Length and structure:** a single video of about N minutes, or a series? Will several be joined later?
 4. **Visual style:** 2D animated cards and diagrams, 3D (soft stylized, Pixar-like, toon, pencil, clay, blueprint, realistic), or a mix. Or a reference image. Slower styles take much longer to render.
 5. **Players / variants / scope:** for a game, which player count or variant to teach (and which rules to skip); for a build, which steps; for a recipe, which servings.
-6. **Voice:** warm calm voice, neutral clear voice, or other. Language and accent.
+6. **Voice:** male or female (or no preference)? Accent (American, British, other)? Style: warm and calm, bright and friendly, deep and authoritative, or neutral? Language? List the voices the TTS engine actually has installed (Kokoro examples: American female af_heart, af_bella, af_nicole, af_sarah; American male am_adam, am_michael, am_fenrir; British female bf_emma, bf_isabella; British male bm_george, bm_lewis; check the real list, do not assume), make a short sample of 2 or 3 candidates reading the same sentence, and let the user pick before voicing the whole script. Speed: slower (about 0.82) for relaxing, about 1.0 for an explainer.
 7. **Output:** previews only, or the final render too, and where it will run (Colab, another machine).
 8. **Extras:** things to avoid or include (brand names, disclaimers, music, captions, a call to action).
 Restate the plan in a few lines and get a yes before building. Ask again at each approval point instead of guessing.
