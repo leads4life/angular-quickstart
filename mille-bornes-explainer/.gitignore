@@ -8,3 +8,7 @@ out/grid_*.png
 __pycache__/
 out/*.zip
 out/qa/
+spitfire_preview/audio/cache/
+spitfire_preview/out/soundtrack.wav
+spitfire_preview/out/*.png
+spitfire_preview/__pycache__/
