@@ -20,3 +20,4 @@ spitfire_3d/out/*.png
 spitfire_3d/out/render.log
 spitfire_3d/__pycache__/
 spitfire_3d/dbg.py
+spitfire_3d/out/partial_3d_preview.mp4
