@@ -19,7 +19,7 @@ Works for game rulebooks, assembly or model-kit instructions, recipes, how-tos, 
 - Safety rail: no instructions that tell viewers to do physical things to their own body (breathing, posture) unless the user explicitly asks.
 
 ## Stage 0: intake (ask before building)
-After reading the source, send ONE message with these menus. For each, the user can pick a letter, write their own, or say "you choose".
+After reading the source, send ONE message with these menus (group them: Content, Look, Sound, Delivery, Design). If 29 questions is too many, offer a short path: ask the six that matter most (1, 2, 4, 7, 13, 16), propose defaults for the rest, and let the user adjust. For each, the user can pick a letter, write their own, or say "you choose".
 Add a "(not sure)" option where helpful and explain any option on request. Wait for answers.
 
 **1. Goal.** What should the viewer be able to do afterwards? (write it in a sentence). Audience level: A) complete beginner  B) some experience  C) experienced, wants details.
@@ -38,6 +38,22 @@ Add a "(not sure)" option where helpful and explain any option on request. Wait 
 **13. Output and delivery.** Preview animatics only, or also the final render? Where will the final render run (this machine, Colab, other)? Resolution (default 1080p/30). Also wanted: title, description with chapters, tags, thumbnail text.
 **14. Review cadence.** A) approve every scene  B) approve the outline, the look and the first scene, then batches  C) approve only the final.
 **15. Anything to avoid or include** (brand names, disclaimers, words to pronounce a certain way).
+
+**Design questions (ask these too; they shape the whole video):**
+**16. Where and how it is watched.** A) YouTube on a TV or laptop  B) phone, often muted  C) background while doing something else  D) lessons in a class or club  E) falling asleep. This sets text size, caption importance, loudness and pace. Also: horizontal (16:9), vertical (9:16) or both?
+**17. Opening.** A) straight in  B) a 10 to 20 second "what you will learn" hook  C) a short result preview first  D) a title card only. Include a "what you need" list (tools, components, time)?
+**18. Viewer participation.** A) watch only  B) with pause points ("pause here and try it")  C) a quiz or check-yourself moment per section  D) a printable cheat sheet or checklist as a bonus file.
+**19. Level of detail on screen.** A) show everything the source shows  B) simplified (fewer parts or rules at once)  C) simplified, with a "see the source for the rest" note. Should rare edge cases be taught, mentioned briefly, or skipped?
+**20. Mistakes and warnings.** Include common mistakes ("people often...") and safety notes (sharp tools, glue, hot items)? A) yes, woven in  B) one summary section  C) none. Include a disclaimer ("not affiliated with the publisher", "not professional advice")? Where?
+**21. Recap rhythm.** A) recap after every section  B) one at the end  C) a running "what to remember" strip on screen  D) none.
+**22. Repeat and replay.** Should it loop-friendly (calm ending that can restart), or end clearly? Should the same video have a short version (60 to 90 s) cut for social media?
+**23. Branding.** A) none  B) channel name and a small logo or watermark (user supplies)  C) a colour theme from the reference image. Use the real product or publisher name on screen, or keep it generic? (Real names can raise trademark questions; the user decides.)
+**24. Accessibility.** Colour-blind-safe highlights (never colour alone)? Large captions? Audio description of key visuals in the narration? A) all  B) some (say which)  C) standard only.
+**25. Numbers, units, language.** Metric, imperial or both? Spoken language and caption languages? Any names or terms with a special pronunciation?
+**26. Honest limits.** How should the video treat anything the source does not cover or you could not confirm? A) say so on screen  B) say so in the description only  C) leave it out.
+**27. Time and budget.** Maximum spend (default $0 to $2), and how much waiting is acceptable for renders? A) fastest and simplest  B) balanced  C) best quality even if slow.
+**28. Reuse.** Will you make more videos in this same style (so the look, voice and intro should be built as reusable parts)? A) yes  B) no.
+**29. Success.** How will you judge it done? (e.g. a beginner can follow without pausing; under N minutes; matches the reference look.) The new session should state its own checklist from your answer and report against it at the end.
 
 After the answers, restate the plan in a few lines (including the cost or time of the chosen style) and get a yes before building.
 Re-ask the relevant menu whenever a new decision comes up.
