@@ -39,3 +39,6 @@ A GPU would be much faster. The overlay is hard-coded to 1280x720, so 1080p need
 - Overlay: a small "BEST GUESS" pill with a magnifying glass on parts 16, 17, 18, 26 (steps 7-8), and on the wheels-up step 14 and the camouflage layout if unconfirmed. No pill on parts confirmed from the drawings.
 - When a second source confirms a part, drop its badge and tighten the line.
 - Keep the tone light: no apologies, no legal-sounding text. The footer disclaimer stays ("unofficial, not affiliated with Revell").
+
+## Description note (relaxation style)
+Guided-relaxation phrasing is a mood only. Include in the video description: "A relaxing build-along for fun. Not medical advice or therapy, and not a substitute for either. Please don't watch while driving or operating machinery." Keep the narration free of health claims (sleep, anxiety, habits).

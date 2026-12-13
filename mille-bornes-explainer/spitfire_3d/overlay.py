@@ -120,7 +120,7 @@ def render_overlay(G, f, meta):
         if ta > 0.01:
             cv.rrect((0, 120, W, 262), 0, (11, 15, 24), 0.5 * ta)
             cv.text((W / 2, 165), "SUPERMARINE SPITFIRE Mk II", "Black", 54, (255, 255, 255), ta)
-            cv.text((W / 2, 228), "BEGINNER BUILD GUIDE  ·  REVELL KIT H-50", "ExtraBold", 24, ACC, ta)
+            cv.text((W / 2, 228), "A RELAXING BUILD-ALONG  ·  REVELL KIT H-50", "ExtraBold", 24, ACC, ta)
         for key, nm, t0 in (("cut", "CUTTERS", T["cut"]), ("knife", "KNIFE", T["knife"]), ("cem", "CEMENT", T["cem"]),
                             ("p1", "LIGHT BLUE", T["p1"]), ("p2", "OLIVE GREEN", T["p2"]), ("p3", "EARTH", T["p3"])):
             if key in A:

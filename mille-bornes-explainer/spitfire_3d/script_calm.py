@@ -6,11 +6,11 @@ def P(i, text, say=None, pause=1.0):
     return dict(id=i, text=text, say=say or text, pause=pause)
 
 SCENES = [
-    dict(id="sp00", title="Intro", lead=0.8, tail=0.9, phrases=[
-        P("a", "Welcome. Settle in, take a slow breath, and let's build a little Spitfire together.", pause=1.4),
-        P("b", "On the table, we have our cutters, a craft knife, and a little cement. Nothing to rush.", pause=1.2),
-        P("c", "And three soft colours: light blue, olive green, and earth.", pause=1.3),
-        P("d", "This old sheet has hardly any words, so we'll read the drawings slowly, like a detective. And where it's only a best guess, I'll let you know.", pause=0.7),
+    dict(id="sp00", title="Intro", lead=0.9, tail=1.0, phrases=[
+        P("a", "Welcome. Today, we're going to build a little Spitfire, slowly, in a very relaxing way. Let your shoulders drop, and take a slow, easy breath.", pause=1.6),
+        P("b", "On the table, we have our cutters, a craft knife, and a little cement. Nothing to rush. Nothing to worry about.", pause=1.3),
+        P("c", "And three soft colours: light blue, olive green, and earth. With each part, let yourself relax a little more.", pause=1.4),
+        P("d", "This old sheet has hardly any words, so we'll read the drawings slowly, like a detective. And where it's only a best guess, I'll let you know. Now, let's begin.", pause=0.8),
     ]),
     dict(id="sp01", title="Steps 1-3", lead=0.6, tail=1.0, phrases=[
         P("b", "Let's begin with step one. Two wing panels, parts 13 and 12. Nice and slow.",
@@ -30,7 +30,7 @@ SCENES = [
         P("d", "Press down, gently, and feel the airframe taking shape.", pause=0.7),
     ]),
     dict(id="o3d", title="Outro", lead=0.6, tail=2.6, phrases=[
-        P("a", "The wings, the cockpit, the fuselage. All done, in five easy steps.", pause=1.2),
+        P("a", "Take one more slow breath. The wings, the cockpit, the fuselage. All done, in five easy steps.", pause=1.2),
         P("b", "Next time: the wheels, the propeller, and the decals.", pause=1.2),
         P("c", "Thank you for building along. Rest easy.", pause=0.5),
     ]),
