@@ -187,7 +187,9 @@ def main():
     ap.add_argument("--only", help="comma list of frames (test)")
     ap.add_argument("--reuse", action="store_true", help="reuse old steps 1-3 frames (stale after look changes)")
     ap.add_argument("--meta-only", action="store_true", help="write overlay metadata for every frame, no rendering")
-    a = ap.parse_args()
+    ap.add_argument("--range", help="first:last frame, inclusive (for previews)")
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]   # works under `blender -b -P ... -- args`
+    a = ap.parse_args(argv)
     G = timeline.load_all()
     W = Full(G, (a.w, a.h), a.samples)
     os.makedirs(a.out, exist_ok=True); os.makedirs(a.meta, exist_ok=True)
@@ -197,7 +199,10 @@ def main():
         src = os.path.join(old, f"f{f:04d}.png"); dst = os.path.join(a.out, f"a{s1['f0'] + f:04d}.png")
         if os.path.exists(src) and not os.path.exists(dst):
             os.link(src, dst)
-    frames = [int(x) for x in a.only.split(",")] if a.only else range(G["total"])
+    if a.range:
+        lo, hi = (int(x) for x in a.range.split(":")); frames = range(lo, min(hi, G["total"] - 1) + 1)
+    else:
+        frames = [int(x) for x in a.only.split(",")] if a.only else range(G["total"])
     t0 = time.time(); done = 0
     for f in frames:
         p = os.path.join(a.out, f"a{f:04d}.png"); mp = os.path.join(a.meta, f"m{f:04d}.json")

@@ -191,4 +191,8 @@ if __name__ == "__main__":
     ap.add_argument("--frames", help="comma list"); ap.add_argument("--src", default="out/all")
     ap.add_argument("--meta", default="out/meta"); ap.add_argument("--out", default="out/final")
     a = ap.parse_args()
-    run(a.src, a.meta, a.out, [int(x) for x in a.frames.split(",")] if a.frames else None)
+    if a.frames and ":" in a.frames:
+        lo, hi = (int(x) for x in a.frames.split(":")); fr = list(range(lo, hi + 1))
+    else:
+        fr = [int(x) for x in a.frames.split(",")] if a.frames else None
+    run(a.src, a.meta, a.out, fr)
