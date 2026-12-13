@@ -33,3 +33,9 @@ A GPU would be much faster. The overlay is hard-coded to 1280x720, so 1080p need
 2. Generate narration audio from `script_full.py` and align it.
 3. Add foley events for new steps.
 4. Test frames for every new scene, then the full render.
+
+## "Best guess" disclosure (on screen)
+- Intro says the sheet has almost no words, so we read the drawings like a detective. A magnifying-glass badge marks anything that is a best guess.
+- Overlay: a small "BEST GUESS" pill with a magnifying glass on parts 16, 17, 18, 26 (steps 7-8), and on the wheels-up step 14 and the camouflage layout if unconfirmed. No pill on parts confirmed from the drawings.
+- When a second source confirms a part, drop its badge and tighten the line.
+- Keep the tone light: no apologies, no legal-sounding text. The footer disclaimer stays ("unofficial, not affiliated with Revell").
