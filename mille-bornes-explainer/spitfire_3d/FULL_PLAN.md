@@ -42,3 +42,6 @@ A GPU would be much faster. The overlay is hard-coded to 1280x720, so 1080p need
 
 ## Description note (relaxation style)
 Guided-relaxation phrasing is a mood only. Include in the video description: "A relaxing build-along for fun. Not medical advice or therapy, and not a substitute for either. Please don't watch while driving or operating machinery." Keep the narration free of health claims (sleep, anxiety, habits).
+
+## Wording rule
+Relaxing words only: no body or breathing instructions (no "take a breath", "drop your shoulders", "feel..."). Calm, unhurried, reassuring wording. Not a hypnosis track.

@@ -7,9 +7,9 @@ def P(i, text, say=None, pause=1.0):
 
 SCENES = [
     dict(id="sp00", title="Intro", lead=0.9, tail=1.0, phrases=[
-        P("a", "Welcome. Today, we're going to build a little Spitfire, slowly, in a very relaxing way. Let your shoulders drop, and take a slow, easy breath.", pause=1.6),
+        P("a", "Welcome. Today, we're going to build a little Spitfire, slowly, in a very relaxing way. Quiet, and calm, and unhurried.", pause=1.6),
         P("b", "On the table, we have our cutters, a craft knife, and a little cement. Nothing to rush. Nothing to worry about.", pause=1.3),
-        P("c", "And three soft colours: light blue, olive green, and earth. With each part, let yourself relax a little more.", pause=1.4),
+        P("c", "And three soft colours: light blue, olive green, and earth. Soft, and calm, and easy.", pause=1.4),
         P("d", "This old sheet has hardly any words, so we'll read the drawings slowly, like a detective. And where it's only a best guess, I'll let you know. Now, let's begin.", pause=0.8),
     ]),
     dict(id="sp01", title="Steps 1-3", lead=0.6, tail=1.0, phrases=[
@@ -27,10 +27,10 @@ SCENES = [
         P("b", "A gentle tip: fit them together first, with no glue, and watch the edges meet.", pause=1.6),
         P("b2", "Then, slowly, brush a thin line of cement along the edge, and press the halves together.", pause=1.8),
         P("c", "And now, step five. Lower the fuselage, slowly, onto the wing, right over the seat.", pause=1.5),
-        P("d", "Press down, gently, and feel the airframe taking shape.", pause=0.7),
+        P("d", "Press down, gently, and the airframe is taking shape, quietly.", pause=0.7),
     ]),
     dict(id="o3d", title="Outro", lead=0.6, tail=2.6, phrases=[
-        P("a", "Take one more slow breath. The wings, the cockpit, the fuselage. All done, in five easy steps.", pause=1.2),
+        P("a", "The wings, the cockpit, the fuselage. All done, in five easy steps.", pause=1.2),
         P("b", "Next time: the wheels, the propeller, and the decals.", pause=1.2),
         P("c", "Thank you for building along. Rest easy.", pause=0.5),
     ]),
