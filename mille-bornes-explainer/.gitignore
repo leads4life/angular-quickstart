@@ -15,3 +15,8 @@ spitfire_preview/__pycache__/
 spitfire_preview/out/chk.png
 spitfire_preview/out/a.png
 spitfire_preview/out/b.png
+spitfire_3d/out/frames/
+spitfire_3d/out/*.png
+spitfire_3d/out/render.log
+spitfire_3d/__pycache__/
+spitfire_3d/dbg.py
