@@ -88,6 +88,62 @@ def clip_panel(o, side):
     smooth(o)
 
 
+def add_props():
+    """Cozy workbench props on the far edge of the mat and on the desk: mug, magnifier, tweezers, brush, plant, kit box, desk lamp."""
+    M = mat_plastic
+    cer = M("ceramic", (0.78, 0.70, 0.56), 0.25, 0.02, coat=0.4); coffee = M("coffee", (0.10, 0.05, 0.03), 0.15, 0.0, coat=0.6)
+    steel = M("p_steel", (0.55, 0.57, 0.6), 0.22, 0.02, spec=0.8); woodm = M("p_wood", (0.30, 0.17, 0.08), 0.5, 0.05)
+    clay = M("clay", (0.55, 0.26, 0.15), 0.6, 0.1); leaf = M("leaf", (0.12, 0.30, 0.10), 0.5, 0.05)
+    glass = M("p_glass", (0.7, 0.85, 0.95), 0.05, 0.0, coat=1.0); box = M("kitbox", (0.08, 0.18, 0.40), 0.55, 0.05)
+    stripe = M("boxstripe", (0.55, 0.06, 0.06), 0.5, 0.0); lampm = M("lampbody", (0.06, 0.07, 0.06), 0.4, 0.05)
+    before = set(bpy.data.objects)
+    # mug
+    cyl("mug", 0.30, 0, (-1.5, 0.78, 0.0), (-1.5, 0.78, 0.62), cer); cyl("coffee", 0.26, 0, (-1.5, 0.78, 0.60), (-1.5, 0.78, 0.625), coffee)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.17, minor_radius=0.035, location=(-1.22, 0.78, 0.31), rotation=(math.radians(90), 0, 0))
+    h = bpy.context.active_object; h.data.materials.append(cer); smooth(h)
+    # magnifier lying on the mat
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.34, minor_radius=0.025, location=(-0.95, 0.74, 0.028), major_segments=48)
+    r = bpy.context.active_object; r.data.materials.append(steel); smooth(r)
+    cyl("lens", 0.33, 0, (-0.95, 0.74, 0.020), (-0.95, 0.74, 0.030), glass)
+    cyl("mag_handle", 0.035, 0, (-0.95 + 0.34, 0.74 - 0.05, 0.03), (-0.95 + 0.95, 0.74 - 0.18, 0.03), woodm)
+    # tweezers
+    for sg in (-1, 1):
+        box_ = box
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(-0.50 + 0.55, 0.93 + sg * 0.012, 0.012)); o = bpy.context.active_object
+        o.scale = (1.1, 0.014, 0.008); o.rotation_euler = (0, 0, math.radians(sg * 1.2)); o.data.materials.append(steel)
+    # paint brush
+    cyl("brush_handle", 0.014, 0, (0.45, 0.88, 0.016), (0.45 + 0.9, 0.9, 0.016), woodm); cyl("ferrule", 0.017, 0, (0.45 - 0.1, 0.88, 0.016), (0.45, 0.88, 0.016), steel)
+    cyl("bristles", 0.012, 0, (0.45 - 0.22, 0.88, 0.016), (0.45 - 0.1, 0.88, 0.016), coffee)
+    # plant
+    cyl("pot", 0.20, 0, (1.0, 0.86, 0.0), (1.0, 0.86, 0.30), clay)
+    for k in range(6):
+        a = math.radians(60 * k + 10)
+        ellipsoid("leaf", (0.07, 0.20, 0.025), (1.0 + math.cos(a) * 0.17, 0.86 + math.sin(a) * 0.17, 0.46), leaf, rot=(math.radians(-35), 0, a - math.radians(90)), seg=24)
+    # kit box
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(1.5, 0.70, 0.16)); b = bpy.context.active_object
+    b.scale = (1.1, 0.7, 0.32); b.rotation_euler = (0, 0, math.radians(8)); b.data.materials.append(box); smooth(b)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(1.5, 0.70, 0.321)); st = bpy.context.active_object
+    st.scale = (1.0, 0.18, 0.004); st.rotation_euler = (0, 0, math.radians(8)); st.data.materials.append(stripe)
+    new = [o for o in bpy.data.objects if o not in before]
+    gl = bpy.data.objects.new("props_left", None); gr = bpy.data.objects.new("props_right", None)
+    for g, x in ((gl, -0.6), (gr, 0.4)):
+        bpy.context.collection.objects.link(g); g.location = (x, 0.85, 0.0); g.scale = (0.5, 0.5, 0.5)
+    for o in new:
+        o.parent = gl if o.location.x < -0.2 else gr      # parent without inverse: local coords scaled by 0.5
+    # desk lamp on the wood, back left: base, arm, glowing shade, warm spot light on the mat
+    cyl("lamp_base", 0.24, 0, (-1.9, 1.3, -0.012), (-1.9, 1.3, 0.04), lampm)
+    cyl("lamp_arm", 0.025, 0, (-1.9, 1.3, 0.04), (-1.62, 1.12, 1.15), lampm)
+    bpy.ops.mesh.primitive_cone_add(radius1=0.34, radius2=0.10, depth=0.38, location=(-1.52, 1.07, 1.12), rotation=(math.radians(25), math.radians(-18), 0))
+    sh = bpy.context.active_object; sh.data.materials.append(lampm); smooth(sh)
+    em = bpy.data.materials.new("bulb"); em.use_nodes = True; nb = em.node_tree.nodes["Principled BSDF"]
+    nb.inputs["Emission Color"].default_value = (1.0, 0.72, 0.38, 1); nb.inputs["Emission Strength"].default_value = 18.0
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.09, location=(-1.5, 1.0, 0.98)); bu = bpy.context.active_object; bu.data.materials.append(em)
+    sp = bpy.data.lights.new("lamp", "SPOT"); sp.energy = 900; sp.spot_size = math.radians(85); sp.spot_blend = 0.9; sp.color = (1.0, 0.62, 0.32)
+    so = bpy.data.objects.new("lamp", sp); bpy.context.collection.objects.link(so); so.location = (-1.5, 1.0, 0.98)
+    tgt = bpy.data.objects.new("lamp_tgt", None); bpy.context.collection.objects.link(tgt); tgt.location = (0.1, 0.0, 0.0)
+    c = so.constraints.new("TRACK_TO"); c.target = tgt; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
+
+
 # ----------------------------------------------------------------------------- scene build
 class World3D:
     def __init__(self, T, res=(1280, 720), samples=24):
@@ -158,6 +214,8 @@ class World3D:
         mt.scale = (3.8, 2.1, 0.012); bpy.ops.object.transform_apply(scale=True)
         md = mt.modifiers.new("bev", "BEVEL"); md.width = 0.008; md.segments = 3
         mt.data.materials.append(m)
+        if not os.environ.get("SPIT_PLAIN"):
+            add_props()
 
     def build_parts(self):
         if os.environ.get("SPIT_PLAIN"):      # old grey look (unpainted)
@@ -234,8 +292,8 @@ class World3D:
             o = bpy.data.objects.new(name, d); bpy.context.collection.objects.link(o); o.location = loc
             c = o.constraints.new("TRACK_TO"); c.target = self.tgt; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
         self.tgt = bpy.data.objects.new("ltgt", None); bpy.context.collection.objects.link(self.tgt); self.tgt.location = (0.4, 0, 0)
-        area("key", (-1.8, -1.4, 2.2), 330, 2.2, (1.0, 0.93, 0.85))
-        area("fill", (2.4, -1.0, 1.6), 70, 3.0, (0.8, 0.88, 1.0))
+        area("key", (-1.8, -1.4, 2.2), 200, 2.2, (1.0, 0.86, 0.68))
+        area("fill", (2.4, -1.0, 1.6), 50, 3.0, (0.8, 0.88, 1.0))
         area("rim", (0.2, 2.0, 1.2), 60, 1.5, (1.0, 1.0, 1.0))
 
     # ------------------------------------------------------------------ animation as a pure function of time
