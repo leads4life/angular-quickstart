@@ -1,0 +1,168 @@
+{
+ "o3d": {
+  "id": "o3d",
+  "duration": 11.66,
+  "phrases": [
+   {
+    "id": "a",
+    "text": "That's the wings and the cockpit done, in three easy steps.",
+    "say": "That's the wings and the cockpit done, in three easy steps.",
+    "start": 0.3,
+    "end": 3.5,
+    "words": [
+     {
+      "word": "that's",
+      "start": 0.0,
+      "end": 0.25
+     },
+     {
+      "word": "the",
+      "start": 0.25,
+      "end": 0.35
+     },
+     {
+      "word": "wings",
+      "start": 0.35,
+      "end": 0.73
+     },
+     {
+      "word": "and",
+      "start": 0.73,
+      "end": 0.82
+     },
+     {
+      "word": "the",
+      "start": 0.82,
+      "end": 0.88
+     },
+     {
+      "word": "cockpit",
+      "start": 0.88,
+      "end": 1.31
+     },
+     {
+      "word": "done",
+      "start": 1.31,
+      "end": 1.63
+     },
+     {
+      "word": "in",
+      "start": 1.83,
+      "end": 1.99
+     },
+     {
+      "word": "three",
+      "start": 1.99,
+      "end": 2.39
+     },
+     {
+      "word": "easy",
+      "start": 2.39,
+      "end": 2.69
+     },
+     {
+      "word": "steps",
+      "start": 2.69,
+      "end": 3.19
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "b",
+    "text": "Up next: the fuselage, the wheels, the propeller, and the decals.",
+    "say": "Up next: the fuselage, the wheels, the propeller, and the decals.",
+    "start": 3.9,
+    "end": 7.53,
+    "words": [
+     {
+      "word": "up",
+      "start": 0.0,
+      "end": 0.16
+     },
+     {
+      "word": "next",
+      "start": 0.16,
+      "end": 0.69
+     },
+     {
+      "word": "the",
+      "start": 0.69,
+      "end": 0.87
+     },
+     {
+      "word": "fuselage",
+      "start": 0.87,
+      "end": 1.51
+     },
+     {
+      "word": "the",
+      "start": 1.51,
+      "end": 1.6
+     },
+     {
+      "word": "wheels",
+      "start": 1.6,
+      "end": 2.12
+     },
+     {
+      "word": "the",
+      "start": 2.12,
+      "end": 2.23
+     },
+     {
+      "word": "propeller",
+      "start": 2.23,
+      "end": 2.77
+     },
+     {
+      "word": "and",
+      "start": 2.77,
+      "end": 2.91
+     },
+     {
+      "word": "the",
+      "start": 2.91,
+      "end": 2.97
+     },
+     {
+      "word": "decals",
+      "start": 2.97,
+      "end": 3.62
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "c",
+    "text": "Thanks for building along!",
+    "say": "Thanks for building along!",
+    "start": 7.98,
+    "end": 9.26,
+    "words": [
+     {
+      "word": "thanks",
+      "start": 0.0,
+      "end": 0.29
+     },
+     {
+      "word": "for",
+      "start": 0.29,
+      "end": 0.4
+     },
+     {
+      "word": "building",
+      "start": 0.4,
+      "end": 0.79
+     },
+     {
+      "word": "along",
+      "start": 0.79,
+      "end": 1.27
+     }
+    ],
+    "estimated": false
+   }
+  ]
+ }
+}

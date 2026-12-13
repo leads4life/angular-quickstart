@@ -22,3 +22,10 @@ spitfire_3d/__pycache__/
 spitfire_3d/dbg.py
 spitfire_3d/out/partial_3d_preview.mp4
 spitfire_3d/out/chk.png
+spitfire_3d/out/all/
+spitfire_3d/out/meta/
+spitfire_3d/out/meta_test/
+spitfire_3d/out/final/
+spitfire_3d/out/render_full.log
+spitfire_3d/out/sheet_ov.png
+spitfire_3d/audio/narration/
