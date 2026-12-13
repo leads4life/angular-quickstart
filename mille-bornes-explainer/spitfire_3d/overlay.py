@@ -137,6 +137,11 @@ def render_overlay(G, f, meta):
         badge(cv, A["pilot"], 8, window(t, T["l8"], T["land2"] + 0.8, 0.2) * prog(t, T["l8"], 0.3, "back"), off=(60, -40))
         badge(cv, A["seat"], 9, window(t, T["l9"], T["land2"] + 0.8, 0.2) * prog(t, T["l9"], 0.3, "back"), off=(-60, 40))
         tip(cv, window(t, T["tip0"], T["tip1"], 0.25), "Paint the pilot and cockpit before gluing")
+        nz = A.get("nose")
+        if nz and 0 < nz[0] < W and 30 < nz[1] < H - 40:
+            na_ = window(t, T["land2"] + 0.2, T["dur"] - 0.2, 0.3)
+            if na_ > 0.01 and t > T["step3"] - 1.5:
+                label(cv, nz[0], nz[1] - 30, "NOSE", na_)
     else:
         rows = ["Upper wing panels", "Pilot into seat", "Seat into wing base"]
         ra = window(t, 0.1, T["nxt"] - 0.15, 0.3)
