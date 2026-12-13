@@ -735,11 +735,11 @@
      {
       "word": "four",
       "start": 0.34,
-      "end": 0.81
+      "end": 0.8
      },
      {
       "word": "take",
-      "start": 1.03,
+      "start": 1.04,
       "end": 1.31
      },
      {
@@ -924,7 +924,7 @@
      },
      {
       "word": "and",
-      "start": 3.24,
+      "start": 3.22,
       "end": 3.38
      },
      {
@@ -995,7 +995,7 @@
      {
       "word": "wing",
       "start": 2.6,
-      "end": 3.06
+      "end": 3.05
      },
      {
       "word": "right",
@@ -1079,14 +1079,14 @@
  },
  "o3d": {
   "id": "o3d",
-  "duration": 15.1,
+  "duration": 15.43,
   "phrases": [
    {
     "id": "a",
-    "text": "That's the wings and the cockpit done. Three easy steps.",
-    "say": "That's the wings and the cockpit done. Three easy steps.",
+    "text": "That's the wings, the cockpit, and the fuselage done. Five easy steps.",
+    "say": "That's the wings, the cockpit, and the fuselage done. Five easy steps.",
     "start": 0.6,
-    "end": 4.33,
+    "end": 5.55,
     "words": [
      {
       "word": "that's",
@@ -1101,52 +1101,62 @@
      {
       "word": "wings",
       "start": 0.41,
-      "end": 0.92
-     },
-     {
-      "word": "and",
-      "start": 0.92,
-      "end": 1.01
+      "end": 1.05
      },
      {
       "word": "the",
-      "start": 1.01,
-      "end": 1.07
+      "start": 1.05,
+      "end": 1.17
      },
      {
       "word": "cockpit",
-      "start": 1.07,
-      "end": 1.6
+      "start": 1.17,
+      "end": 1.77
+     },
+     {
+      "word": "and",
+      "start": 1.77,
+      "end": 1.88
+     },
+     {
+      "word": "the",
+      "start": 1.88,
+      "end": 1.94
+     },
+     {
+      "word": "fuselage",
+      "start": 1.94,
+      "end": 2.6
      },
      {
       "word": "done",
-      "start": 1.6,
-      "end": 1.97
+      "start": 2.6,
+      "end": 2.97
      },
      {
-      "word": "three",
-      "start": 2.33,
-      "end": 2.8
+      "word": "five",
+      "start": 3.41,
+      "end": 3.87
      },
      {
       "word": "easy",
-      "start": 2.8,
-      "end": 3.14
+      "start": 3.87,
+      "end": 4.34
      },
      {
       "word": "steps",
-      "start": 3.14,
-      "end": 3.72
+      "start": 4.34,
+      "end": 4.94
      }
     ],
     "estimated": false
    },
    {
     "id": "b",
-    "text": "Next time: the fuselage, the wheels, the propeller, and the decals.",
-    "say": "Next time: the fuselage, the wheels, the propeller, and the decals.",
-    "start": 5.33,
-    "end": 9.79,
+    "text": "Next time: the wheels, the propeller, and the decals.",
+    "say": "Next time: the wheels, the propeller, and the decals.",
+    "start": 6.55,
+    "end": 10.12,
     "words": [
      {
       "word": "next",
@@ -1156,52 +1166,42 @@
      {
       "word": "time",
       "start": 0.37,
-      "end": 0.83
+      "end": 0.79
      },
      {
       "word": "the",
-      "start": 1.2,
-      "end": 1.28
-     },
-     {
-      "word": "fuselage",
-      "start": 1.28,
-      "end": 2.06
-     },
-     {
-      "word": "the",
-      "start": 2.06,
-      "end": 2.16
+      "start": 0.79,
+      "end": 1.24
      },
      {
       "word": "wheels",
-      "start": 2.16,
-      "end": 2.8
+      "start": 1.24,
+      "end": 1.92
      },
      {
       "word": "the",
-      "start": 2.8,
-      "end": 2.91
+      "start": 1.92,
+      "end": 2.01
      },
      {
       "word": "propeller",
-      "start": 2.91,
-      "end": 3.5
+      "start": 2.01,
+      "end": 2.57
      },
      {
       "word": "and",
-      "start": 3.5,
-      "end": 3.64
+      "start": 2.57,
+      "end": 2.71
      },
      {
       "word": "the",
-      "start": 3.64,
-      "end": 3.7
+      "start": 2.71,
+      "end": 2.78
      },
      {
       "word": "decals",
-      "start": 3.7,
-      "end": 4.45
+      "start": 2.78,
+      "end": 3.56
      }
     ],
     "estimated": false
@@ -1210,8 +1210,8 @@
     "id": "c",
     "text": "Thanks for building along.",
     "say": "Thanks for building along.",
-    "start": 10.79,
-    "end": 12.3,
+    "start": 11.12,
+    "end": 12.63,
     "words": [
      {
       "word": "thanks",

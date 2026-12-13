@@ -31,11 +31,23 @@ def _sp00(tl):
                 cem=w("b", "cement"), paints=s("c"), p1=w("c", "light"), p2=w("c", "olive"), p3=w("c", "earth"))
 
 
+def _sp02(tl):
+    w, s = tl.word, tl.start
+    return dict(dur=tl.duration, s4=s("a"), halves=w("a", "halves"), tip0=s("b"), tip1=tl.end("b"), fit=w("b", "fit"),
+                edges=w("b", "edges"), brush=w("b2", "brush"), cement=w("b2", "cement"), edge2=w("b2", "edge"), press=w("b2", "press"),
+                s5=s("c"), lower=w("c", "lower"), seat=w("c", "seat"), down=w("d", "press"), gently=w("d", "gently"))
+
+
 def _o3d(tl):
     w, s = tl.word, tl.start
     a = tl.ph["a"]
-    return dict(dur=tl.duration, a0=a["start"], a1=a["end"], nxt=s("b"), fus=w("b", "fuselage"), wheels=w("b", "wheels"),
-                prop=w("b", "propeller"), dec=w("b", "decals"), thanks=s("c"))
+    T = dict(dur=tl.duration, a0=a["start"], a1=a["end"], nxt=s("b"), wheels=w("b", "wheels"),
+             prop=w("b", "propeller"), dec=w("b", "decals"), thanks=s("c"))
+    try:
+        T["fus"] = w("b", "fuselage")
+    except KeyError:
+        pass
+    return T
 
 
 def load_all():
@@ -45,8 +57,10 @@ def load_all():
         n2 = n3 = os.path.join(d, "narration")
     else:
         m2 = json.load(open(MAN2D)); m3 = json.load(open(MAN3D)); n2, n3 = NARR2D, NARR3D
-    spec = [("sp00", SceneTimeline(m2["sp00"]), _sp00, n2), ("sp01", SceneTimeline(m2["sp01"]), _sp01, n2),
-            ("o3d", SceneTimeline(m3["o3d"]), _o3d, n3)]
+    spec = [("sp00", SceneTimeline(m2["sp00"]), _sp00, n2), ("sp01", SceneTimeline(m2["sp01"]), _sp01, n2)]
+    if "sp02" in m2:
+        spec.append(("sp02", SceneTimeline(m2["sp02"]), _sp02, n2))
+    spec.append(("o3d", SceneTimeline(m3["o3d"]), _o3d, n3))
     out, f0 = [], 0
     for sid, tl, fn, nd in spec:
         n = int(round(tl.duration * FPS))
@@ -70,12 +84,3 @@ def load():
     s = G["scenes"][1]
     return s["tl"], s["T"]
 
-
-def load_step45(audio="audio_calm_heart"):
-    """Steps 4-5 scene (calm narration): (SceneTimeline, T). Not part of load_all() yet."""
-    d = os.path.join(HERE, audio); m = json.load(open(os.path.join(d, "manifest.json")))
-    tl = SceneTimeline(m["sp02"]); w, s = tl.word, tl.start
-    T = dict(dur=tl.duration, s4=s("a"), halves=w("a", "halves"), tip0=s("b"), fit=w("b", "fit"), edges=w("b", "edges"),
-             brush=w("b2", "brush"), cement=w("b2", "cement"), edge2=w("b2", "edge"), press=w("b2", "press"),
-             s5=s("c"), lower=w("c", "lower"), seat=w("c", "seat"), down=w("d", "press"), gently=w("d", "gently"))
-    return tl, T, os.path.join(d, "narration", "sp02.wav")

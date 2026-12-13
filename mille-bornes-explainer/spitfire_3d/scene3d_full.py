@@ -18,7 +18,7 @@ class Full(S3.World3D):
         self.res = res
         super().__init__(G["scenes"][1]["T"], res, samples)
         self.build_items()
-        self.T0 = G["scenes"][0]["T"]; self.T3 = G["scenes"][2]["T"]
+        self.T0 = G["scenes"][0]["T"]; self.T3 = [s for s in G["scenes"] if s["id"] == "o3d"][0]["T"]
         self.cam_intro = Track([
             (0.0, (-1.00, -1.35, 0.62, 0.0, 0.0, 0.04)),
             (self.T0["tool"] - 0.1, (0.0, -2.20, 1.15, 0.0, -0.30, 0.04), "inout"),
@@ -162,11 +162,13 @@ class Full(S3.World3D):
         else:
             T = self.T3
             self.seated_state()
-            self.place("fus", t, T["fus"] - 0.45); self.place("wheels", t, T["wheels"] - 0.45)
+            self.place("wheels", t, T["wheels"] - 0.45)
+            if "fus" in T: self.place("fus", t, T["fus"] - 0.45)
             self.place("prop", t, T["prop"] - 0.45); self.place("dec", t, T["dec"] - 0.45)
             self.set_cam(self.cam_outro(t)); bpy.context.view_layer.update()
             meta["anchors"]["nose"] = self.proj((0.0, 0.37, 0.04))
             for k in ("fus", "wheels", "prop", "dec"):
+                if k == "fus" and "fus" not in T: continue
                 meta["anchors"][k] = self.proj((self.items[k].location.x, ROW_Y, 0.0))
         bpy.context.view_layer.update()
         return meta
@@ -191,7 +193,10 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]   # works under `blender -b -P ... -- args`
     a = ap.parse_args(argv)
     G = timeline.load_all()
-    W = Full(G, (a.w, a.h), a.samples)
+    cls = Full
+    if any(s["id"] == "sp02" for s in G["scenes"]):
+        from scene_step45 import All as cls
+    W = cls(G, (a.w, a.h), a.samples)
     os.makedirs(a.out, exist_ok=True); os.makedirs(a.meta, exist_ok=True)
     # reuse frames already rendered for steps 1-3
     old = os.path.join(HERE, "out", "frames"); s1 = G["scenes"][1]

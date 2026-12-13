@@ -29,8 +29,8 @@ SCENES = [
         P("d", "Press down gently, and the airframe is taking shape.", pause=0.6),
     ]),
     dict(id="o3d", title="Outro", lead=0.6, tail=2.4, phrases=[
-        P("a", "That's the wings and the cockpit done. Three easy steps.", pause=1.0),
-        P("b", "Next time: the fuselage, the wheels, the propeller, and the decals.", pause=1.0),
+        P("a", "That's the wings, the cockpit, and the fuselage done. Five easy steps.", pause=1.0),
+        P("b", "Next time: the wheels, the propeller, and the decals.", pause=1.0),
         P("c", "Thanks for building along.", pause=0.4),
     ]),
 ]

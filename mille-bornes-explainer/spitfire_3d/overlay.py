@@ -142,13 +142,31 @@ def render_overlay(G, f, meta):
             na_ = window(t, T["land2"] + 0.2, T["dur"] - 0.2, 0.3)
             if na_ > 0.01 and t > T["step3"] - 1.5:
                 label(cv, nz[0], nz[1] - 30, "NOSE", na_)
+    elif sc["id"] == "sp02":
+        for (t0, t1, n, title) in ((T["s4"] - 0.2, T["s5"], 4, "Fuselage halves"), (T["s5"] + 0.3, T["dur"] - 0.1, 5, "Fuselage onto wing")):
+            chip(cv, window(t, t0, t1, 0.25), n, title)
+        for i in range(5):
+            done = i < 3 or (i == 3 and t >= T["press"] + 0.9) or (i == 4 and t >= T["seat"] + 0.3)
+            cv.circle((W - 170 + i * 30, 44), 9, GOOD if done else (255, 255, 255), 1.0 if done else 0.28)
+        bA = window(t, T["halves"], T["fit"] - 0.2, 0.2) * prog(t, T["halves"], 0.3, "back")
+        badge(cv, A["halfL"], 10, bA, off=(-60, -40)); badge(cv, A["halfR"], 11, bA, off=(60, -40))
+        tip(cv, window(t, T["tip0"], T["tip1"], 0.25), "Test-fit first, glue second")
+        ok = window(t, T["fit"] + 0.9, T["edges"] + 0.9, 0.2)
+        if ok > 0.01:
+            cv.rrect((W / 2 - 120, 132, W / 2 + 120, 176), 22, CREAM, ok)
+            cv.circle((W / 2 - 92, 154), 14, GOOD, ok); cv.text((W / 2 - 92, 154), "✓", "Black", 16, (255, 255, 255), ok, shadow=False)
+            cv.text((W / 2 - 68, 154), "EDGES MEET", "ExtraBold", 19, INK, ok, anchor="lm", shadow=False)
+        cm = window(t, T["brush"], T["press"] + 0.2, 0.25)
+        if cm > 0.01:
+            cv.rrect((W / 2 - 150, 132, W / 2 + 150, 176), 22, CREAM, cm)
+            cv.text((W / 2, 154), "THIN LINE OF CEMENT", "ExtraBold", 19, INK, cm, shadow=False)
     else:
-        rows = ["Upper wing panels", "Pilot into seat", "Seat into wing base"]
+        rows = ["Upper wing panels", "Pilot into seat", "Seat into wing base", "Fuselage halves", "Fuselage onto wing"]
         ra = window(t, 0.1, T["nxt"] - 0.15, 0.3)
         if ra > 0.01:
             cv.text((200, 54), "WHAT YOU'VE BUILT", "Black", 20, ACC, ra, anchor="mm")
             for i, nm in enumerate(rows):
-                t0 = lerp(T["a0"] + 0.3, T["a1"] - 0.6, i / 3)
+                t0 = lerp(T["a0"] + 0.3, T["a1"] - 0.6, i / 5)
                 p = prog(t, t0, 0.35, "back")
                 if p <= 0.01:
                     continue
@@ -160,14 +178,14 @@ def render_overlay(G, f, meta):
         na = window(t, T["nxt"], T["thanks"] - 0.1, 0.3)
         if na > 0.01:
             cv.text((W / 2, 70), "UP NEXT", "Black", 42, (255, 255, 255), na)
-        for key, nm, t0 in (("fus", "FUSELAGE", T["fus"]), ("wheels", "WHEELS", T["wheels"]), ("prop", "PROPELLER", T["prop"]), ("dec", "DECALS", T["dec"])):
+        for key, nm, t0 in (("wheels", "WHEELS", T["wheels"]), ("prop", "PROPELLER", T["prop"]), ("dec", "DECALS", T["dec"])):
             if key in A:
                 label(cv, A[key][0], A[key][1] + 44, nm, prog(t, t0 + 0.05, 0.3, "out") * window(t, T["nxt"], T["dur"], 0.3))
         th = prog(t, T["thanks"], 0.5, "out")
         if th > 0.01:
             cv.rrect((0, 0, W, H), 0, (11, 15, 24), 0.62 * th)
             cv.text((W / 2, 330), "THANKS FOR BUILDING ALONG!", "Black", 52, (255, 255, 255), th)
-            cv.text((W / 2, 392), "SPITFIRE Mk II  ·  STEPS 1–3", "ExtraBold", 24, ACC, th * prog(t, T["thanks"] + 0.3, 0.5))
+            cv.text((W / 2, 392), "SPITFIRE Mk II  ·  STEPS 1–5", "ExtraBold", 24, ACC, th * prog(t, T["thanks"] + 0.3, 0.5))
     footer(cv)
     return cv.im.resize((W, H), Image.LANCZOS)
 

@@ -30,7 +30,7 @@ def bool_apply(o, cutter, op):
 class Step45(F.Full):
     def __init__(self, G, res=(1280, 720), samples=12):
         super().__init__(G, res, samples)
-        self.tl, self.T45, _ = timeline.load_step45()
+        self.T45 = [s for s in G["scenes"] if s["id"] == "sp02"][0]["T"]
         for g in self.items.values(): self._set_vis(g, False)
         self.seated_state()
         # whole wing assembly under one empty so it can slide in
@@ -111,6 +111,43 @@ class Step45(F.Full):
         self.pose45(frame / FPS)
         self.sc.render.filepath = path
         bpy.ops.render.render(write_still=True)
+
+
+class All(Step45):
+    """Whole calm video: intro, steps 1-3, steps 4-5, outro."""
+    def _show_halves(self, v):
+        for side in ("L", "R"):
+            for o in self.half[side]: o.hide_render = not v
+        if not v: self.glue.hide_render = True
+
+    def pose_global(self, frame):
+        sc, t = timeline.locate(self.G, frame)
+        if sc["id"] == "sp02":
+            for g in self.items.values(): self._set_vis(g, False)
+            self.seated_state(); self._show_halves(True)
+            self.pose45(t)
+            meta = dict(scene="sp02", t=round(t, 4), anchors={})
+            for side in ("L", "R"):
+                p = self.piv[side].matrix_world @ Vector((0, -0.12, 0.0))
+                meta["anchors"]["half" + side] = self.proj((p.x, p.y, p.z))
+            meta["anchors"]["fuse"] = self.proj((0.0, -0.12, 0.10))
+            return meta
+        self.wa.location = (0, 0, 0)
+        self._show_halves(False)
+        meta = super().pose_global(frame)
+        if sc["id"] == "o3d":            # fuselage is already on the wing by now
+            self._show_halves(True)
+            for side in ("L", "R"):
+                pv = self.piv[side]; pv.rotation_euler = (0, 0, 0); pv.location = (0, 0, SEAM_Z)
+            self.glue.hide_render = True
+            bpy.context.view_layer.update()
+        return meta
+
+    def render_frame(self, frame, path):
+        meta = self.pose_global(frame)
+        self.sc.render.filepath = path
+        bpy.ops.render.render(write_still=True)
+        return meta
 
 
 def main():

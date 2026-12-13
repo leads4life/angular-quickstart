@@ -70,13 +70,34 @@ def sp01_events(T):
     return ev
 
 
+def sp02_events(T):
+    """Steps 4-5: halves set down, dry-fit close and open, cement brush, press, wing slide, fuselage landing."""
+    ev = []
+    ev += [(0.55, tap(200), -0.45, 0.6), (0.68, tap(201), 0.45, 0.6)]                      # halves set down on the mat
+    ev += [(T["halves"] + 0.1, rustle(0.5, 202), 0.0, 0.3)]                                 # picking them up
+    ev += [(T["fit"] - 0.1, slide(0.9, 203), 0.0, 0.45)]                                    # halves swing together
+    ev += [(T["fit"] + 0.82, click(204, 0.55), 0.0, 0.7), (T["fit"] + 0.88, tap(205), 0.0, 0.4)]   # edges meet: soft tck
+    ev += [(T["edges"] + 0.25, slide(0.9, 206), 0.0, 0.4)]                                  # opened again
+    k, t0 = 0, T["brush"] + 0.1
+    while t0 < T["edge2"] + 0.2:                                                            # brush strokes along the seam
+        ev += [(t0, brush(0.5 + 0.1 * (k % 2), 210 + k), 0.2 + 0.1 * (k % 3), 0.6)]; t0 += 0.62; k += 1
+    ev += [(T["press"] - 0.1, slide(0.8, 220), 0.0, 0.45)]
+    ev += [(T["press"] + 0.68, click(221, 0.9), 0.0, 0.95), (T["press"] + 0.72, tap(222), 0.0, 0.6), (T["press"] + 0.95, rustle(0.4, 223), 0.0, 0.25)]
+    ev += [(T["s5"] + 0.1, slide(1.3, 224), 0.5, 0.45)]                                     # wing slides in
+    ev += [(T["s5"] + 0.2, rustle(0.6, 225), 0.0, 0.3), (T["lower"] + 0.5, slide(1.8, 226), 0.0, 0.4)]   # fuselage rises, centres, lowers
+    ev += [(T["seat"] - 0.02, click(227, 1.0), 0.0, 1.0), (T["seat"] + 0.04, tap(228), 0.0, 0.8), (T["seat"] + 0.1, thud_soft(229), 0.0, 0.5)]
+    ev += [(T["down"] + 0.15, tap(230), 0.0, 0.35), (T["down"] + 0.5, click(231, 0.6), 0.0, 0.5)]
+    return ev
+
+
 def outro_events(T):
     ev = []
     for i in range(3):
         ev += [(T["a0"] + 0.3 + (T["a1"] - T["a0"] - 0.9) * i / 3 + 0.05, tap(120 + i), -0.6, 0.35)]
     ev += [(T["nxt"] - 0.3, slide(1.2, 71), 0.0, 0.35)]
     land = lambda w: w + 0.05
-    ev += [(land(T["fus"]), thud_soft(1), xpan(-0.78), 0.8), (land(T["fus"]) + 0.02, click(7, 0.5), xpan(-0.78), 0.5)]
+    if "fus" in T:
+        ev += [(land(T["fus"]), thud_soft(1), xpan(-0.78), 0.8), (land(T["fus"]) + 0.02, click(7, 0.5), xpan(-0.78), 0.5)]
     ev += [(land(T["wheels"]), thud_soft(2), xpan(-0.26), 0.95), (land(T["wheels"]) + 0.16, thud_soft(3), xpan(-0.26), 0.35)]
     ev += [(land(T["prop"]), tap(130), xpan(0.26), 0.7)] + [(land(T["prop"]) + 0.07 * k, tink(140 + k, 3600 + 300 * k), xpan(0.26), 0.35) for k in (1, 2, 3)]
     ev += [(land(T["dec"]), rustle(0.35, 150), xpan(0.78), 0.55), (land(T["dec"]) + 0.02, tap(151), xpan(0.78), 0.3)]
@@ -95,7 +116,7 @@ def build(out_path="out/asmr_full_soundtrack.wav"):
     dur = G["total"] / G["fps"]
     n = int((dur + 0.3) * SR)
     foley = np.zeros((n, 2), np.float32); vst = np.zeros((n, 2), np.float32)
-    fn = {"sp00": intro_events, "sp01": sp01_events, "o3d": outro_events}
+    fn = {"sp00": intro_events, "sp01": sp01_events, "sp02": sp02_events, "o3d": outro_events}
     for sc in G["scenes"]:
         for t, snd, p, g in fn[sc["id"]](sc["T"]):
             put(foley, pan(snd * g, p), sc["start"] + t)
