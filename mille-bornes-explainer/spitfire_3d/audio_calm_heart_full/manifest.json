@@ -1,0 +1,3420 @@
+{
+ "sp00": {
+  "id": "sp00",
+  "duration": 30.45,
+  "phrases": [
+   {
+    "id": "a",
+    "text": "Welcome. Today, we're going to build a little Spitfire, slowly, in a very relaxing way. Quiet, and calm, and unhurried.",
+    "say": "Welcome. Today, we're going to build a little Spitfire, slowly, in a very relaxing way. Quiet, and calm, and unhurried.",
+    "start": 0.9,
+    "end": 9.38,
+    "words": [
+     {
+      "word": "welcome",
+      "start": 0.0,
+      "end": 0.606
+     },
+     {
+      "word": "today",
+      "start": 0.606,
+      "end": 1.06
+     },
+     {
+      "word": "we're",
+      "start": 1.06,
+      "end": 1.514
+     },
+     {
+      "word": "going",
+      "start": 1.514,
+      "end": 1.969
+     },
+     {
+      "word": "to",
+      "start": 1.969,
+      "end": 2.196
+     },
+     {
+      "word": "build",
+      "start": 2.196,
+      "end": 2.65
+     },
+     {
+      "word": "a",
+      "start": 2.65,
+      "end": 2.801
+     },
+     {
+      "word": "little",
+      "start": 2.801,
+      "end": 3.331
+     },
+     {
+      "word": "spitfire",
+      "start": 3.331,
+      "end": 4.013
+     },
+     {
+      "word": "slowly",
+      "start": 4.013,
+      "end": 4.543
+     },
+     {
+      "word": "in",
+      "start": 4.543,
+      "end": 4.77
+     },
+     {
+      "word": "a",
+      "start": 4.77,
+      "end": 4.921
+     },
+     {
+      "word": "very",
+      "start": 4.921,
+      "end": 5.3
+     },
+     {
+      "word": "relaxing",
+      "start": 5.3,
+      "end": 5.981
+     },
+     {
+      "word": "way",
+      "start": 5.981,
+      "end": 6.284
+     },
+     {
+      "word": "quiet",
+      "start": 6.284,
+      "end": 6.739
+     },
+     {
+      "word": "and",
+      "start": 6.739,
+      "end": 7.041
+     },
+     {
+      "word": "calm",
+      "start": 7.041,
+      "end": 7.42
+     },
+     {
+      "word": "and",
+      "start": 7.42,
+      "end": 7.723
+     },
+     {
+      "word": "unhurried",
+      "start": 7.723,
+      "end": 8.48
+     }
+    ],
+    "estimated": true
+   },
+   {
+    "id": "b",
+    "text": "On the table, we have our cutters, a craft knife, and a little cement. Nothing to rush. Nothing to worry about.",
+    "say": "On the table, we have our cutters, a craft knife, and a little cement. Nothing to rush. Nothing to worry about.",
+    "start": 10.98,
+    "end": 18.32,
+    "words": [
+     {
+      "word": "on",
+      "start": 0.0,
+      "end": 0.22
+     },
+     {
+      "word": "the",
+      "start": 0.22,
+      "end": 0.3
+     },
+     {
+      "word": "table",
+      "start": 0.3,
+      "end": 0.77
+     },
+     {
+      "word": "we",
+      "start": 0.77,
+      "end": 0.94
+     },
+     {
+      "word": "have",
+      "start": 0.94,
+      "end": 1.16
+     },
+     {
+      "word": "our",
+      "start": 1.16,
+      "end": 1.28
+     },
+     {
+      "word": "cutters",
+      "start": 1.28,
+      "end": 1.91
+     },
+     {
+      "word": "a",
+      "start": 1.91,
+      "end": 1.99
+     },
+     {
+      "word": "craft",
+      "start": 1.99,
+      "end": 2.42
+     },
+     {
+      "word": "knife",
+      "start": 2.42,
+      "end": 2.85
+     },
+     {
+      "word": "and",
+      "start": 2.85,
+      "end": 3.03
+     },
+     {
+      "word": "a",
+      "start": 3.03,
+      "end": 3.07
+     },
+     {
+      "word": "little",
+      "start": 3.07,
+      "end": 3.26
+     },
+     {
+      "word": "cement",
+      "start": 3.26,
+      "end": 3.8
+     },
+     {
+      "word": "nothing",
+      "start": 4.41,
+      "end": 4.91
+     },
+     {
+      "word": "to",
+      "start": 4.91,
+      "end": 5.02
+     },
+     {
+      "word": "rush",
+      "start": 5.02,
+      "end": 5.57
+     },
+     {
+      "word": "nothing",
+      "start": 5.87,
+      "end": 6.39
+     },
+     {
+      "word": "to",
+      "start": 6.39,
+      "end": 6.49
+     },
+     {
+      "word": "worry",
+      "start": 6.49,
+      "end": 6.86
+     },
+     {
+      "word": "about",
+      "start": 6.86,
+      "end": 7.33
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "c",
+    "text": "And three soft colours: light blue, olive green, and earth. Soft, and calm, and easy.",
+    "say": "And three soft colours: light blue, olive green, and earth. Soft, and calm, and easy.",
+    "start": 19.62,
+    "end": 25.96,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.23
+     },
+     {
+      "word": "three",
+      "start": 0.23,
+      "end": 0.49
+     },
+     {
+      "word": "soft",
+      "start": 0.49,
+      "end": 0.87
+     },
+     {
+      "word": "colours",
+      "start": 0.87,
+      "end": 1.43
+     },
+     {
+      "word": "light",
+      "start": 1.74,
+      "end": 2.0
+     },
+     {
+      "word": "blue",
+      "start": 2.0,
+      "end": 2.4
+     },
+     {
+      "word": "olive",
+      "start": 2.4,
+      "end": 2.85
+     },
+     {
+      "word": "green",
+      "start": 2.85,
+      "end": 3.21
+     },
+     {
+      "word": "and",
+      "start": 3.21,
+      "end": 3.33
+     },
+     {
+      "word": "earth",
+      "start": 3.33,
+      "end": 3.82
+     },
+     {
+      "word": "soft",
+      "start": 4.27,
+      "end": 4.89
+     },
+     {
+      "word": "and",
+      "start": 4.89,
+      "end": 5.06
+     },
+     {
+      "word": "calm",
+      "start": 5.06,
+      "end": 5.61
+     },
+     {
+      "word": "and",
+      "start": 5.61,
+      "end": 5.77
+     },
+     {
+      "word": "easy",
+      "start": 5.77,
+      "end": 6.33
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "d",
+    "text": "Now, let's begin.",
+    "say": "Now, let's begin.",
+    "start": 27.36,
+    "end": 28.65,
+    "words": [
+     {
+      "word": "now",
+      "start": 0.0,
+      "end": 0.49
+     },
+     {
+      "word": "let's",
+      "start": 0.49,
+      "end": 0.72
+     },
+     {
+      "word": "begin",
+      "start": 0.72,
+      "end": 1.28
+     }
+    ],
+    "estimated": false
+   }
+  ]
+ },
+ "sp01": {
+  "id": "sp01",
+  "duration": 36.67,
+  "phrases": [
+   {
+    "id": "b",
+    "text": "Let's begin with step one. Two wing panels, parts 13 and 12. Nice and slow.",
+    "say": "Let's begin with step one. Two wing panels, parts thirteen and twelve. Nice and slow.",
+    "start": 0.6,
+    "end": 6.82,
+    "words": [
+     {
+      "word": "let's",
+      "start": 0.0,
+      "end": 0.34
+     },
+     {
+      "word": "begin",
+      "start": 0.34,
+      "end": 0.71
+     },
+     {
+      "word": "with",
+      "start": 0.71,
+      "end": 0.86
+     },
+     {
+      "word": "step",
+      "start": 0.86,
+      "end": 1.2
+     },
+     {
+      "word": "one",
+      "start": 1.2,
+      "end": 1.58
+     },
+     {
+      "word": "two",
+      "start": 2.04,
+      "end": 2.3
+     },
+     {
+      "word": "wing",
+      "start": 2.3,
+      "end": 2.54
+     },
+     {
+      "word": "panels",
+      "start": 2.54,
+      "end": 3.14
+     },
+     {
+      "word": "parts",
+      "start": 3.14,
+      "end": 3.51
+     },
+     {
+      "word": "thirteen",
+      "start": 3.51,
+      "end": 3.98
+     },
+     {
+      "word": "and",
+      "start": 3.98,
+      "end": 4.1
+     },
+     {
+      "word": "twelve",
+      "start": 4.1,
+      "end": 4.62
+     },
+     {
+      "word": "nice",
+      "start": 4.95,
+      "end": 5.51
+     },
+     {
+      "word": "and",
+      "start": 5.51,
+      "end": 5.64
+     },
+     {
+      "word": "slow",
+      "start": 5.64,
+      "end": 6.21
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "c",
+    "text": "Lower them down, gently, onto the wing base. One on each side. And let them rest.",
+    "say": "Lower them down, gently, onto the wing base. One on each side. And let them rest.",
+    "start": 8.02,
+    "end": 13.74,
+    "words": [
+     {
+      "word": "lower",
+      "start": 0.0,
+      "end": 0.4
+     },
+     {
+      "word": "them",
+      "start": 0.4,
+      "end": 0.58
+     },
+     {
+      "word": "down",
+      "start": 0.58,
+      "end": 1.13
+     },
+     {
+      "word": "gently",
+      "start": 1.18,
+      "end": 1.74
+     },
+     {
+      "word": "onto",
+      "start": 1.74,
+      "end": 1.96
+     },
+     {
+      "word": "the",
+      "start": 1.96,
+      "end": 2.05
+     },
+     {
+      "word": "wing",
+      "start": 2.05,
+      "end": 2.31
+     },
+     {
+      "word": "base",
+      "start": 2.31,
+      "end": 2.78
+     },
+     {
+      "word": "one",
+      "start": 3.29,
+      "end": 3.61
+     },
+     {
+      "word": "on",
+      "start": 3.61,
+      "end": 3.74
+     },
+     {
+      "word": "each",
+      "start": 3.74,
+      "end": 3.95
+     },
+     {
+      "word": "side",
+      "start": 3.95,
+      "end": 4.47
+     },
+     {
+      "word": "and",
+      "start": 4.72,
+      "end": 4.87
+     },
+     {
+      "word": "let",
+      "start": 4.87,
+      "end": 5.02
+     },
+     {
+      "word": "them",
+      "start": 5.02,
+      "end": 5.18
+     },
+     {
+      "word": "rest",
+      "start": 5.18,
+      "end": 5.71
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "d",
+    "text": "And now, step two. The pilot, part 8, settles into the seat, part 9.",
+    "say": "And now, step two. The pilot, part eight, settles into the seat, part nine.",
+    "start": 15.64,
+    "end": 20.78,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.24
+     },
+     {
+      "word": "now",
+      "start": 0.24,
+      "end": 0.59
+     },
+     {
+      "word": "step",
+      "start": 0.59,
+      "end": 0.94
+     },
+     {
+      "word": "two",
+      "start": 0.94,
+      "end": 1.4
+     },
+     {
+      "word": "the",
+      "start": 1.88,
+      "end": 1.97
+     },
+     {
+      "word": "pilot",
+      "start": 1.97,
+      "end": 2.48
+     },
+     {
+      "word": "part",
+      "start": 2.48,
+      "end": 2.78
+     },
+     {
+      "word": "eight",
+      "start": 2.78,
+      "end": 3.16
+     },
+     {
+      "word": "settles",
+      "start": 3.23,
+      "end": 3.7
+     },
+     {
+      "word": "into",
+      "start": 3.7,
+      "end": 3.87
+     },
+     {
+      "word": "the",
+      "start": 3.87,
+      "end": 3.95
+     },
+     {
+      "word": "seat",
+      "start": 3.95,
+      "end": 4.37
+     },
+     {
+      "word": "part",
+      "start": 4.37,
+      "end": 4.66
+     },
+     {
+      "word": "nine",
+      "start": 4.66,
+      "end": 5.13
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "d2",
+    "text": "A gentle tip: paint the pilot and the cockpit first, before anything is glued shut.",
+    "say": "A gentle tip: paint the pilot and the cockpit first, before anything is glued shut.",
+    "start": 21.88,
+    "end": 27.58,
+    "words": [
+     {
+      "word": "a",
+      "start": 0.0,
+      "end": 0.13
+     },
+     {
+      "word": "gentle",
+      "start": 0.13,
+      "end": 0.58
+     },
+     {
+      "word": "tip",
+      "start": 0.58,
+      "end": 1.0
+     },
+     {
+      "word": "paint",
+      "start": 1.42,
+      "end": 1.7
+     },
+     {
+      "word": "the",
+      "start": 1.7,
+      "end": 1.79
+     },
+     {
+      "word": "pilot",
+      "start": 1.79,
+      "end": 2.27
+     },
+     {
+      "word": "and",
+      "start": 2.27,
+      "end": 2.38
+     },
+     {
+      "word": "the",
+      "start": 2.38,
+      "end": 2.44
+     },
+     {
+      "word": "cockpit",
+      "start": 2.44,
+      "end": 2.96
+     },
+     {
+      "word": "first",
+      "start": 2.96,
+      "end": 3.56
+     },
+     {
+      "word": "before",
+      "start": 3.75,
+      "end": 4.07
+     },
+     {
+      "word": "anything",
+      "start": 4.07,
+      "end": 4.63
+     },
+     {
+      "word": "is",
+      "start": 4.63,
+      "end": 4.77
+     },
+     {
+      "word": "glued",
+      "start": 4.77,
+      "end": 5.15
+     },
+     {
+      "word": "shut",
+      "start": 5.15,
+      "end": 5.69
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "e",
+    "text": "And for step three, softly, we drop the seat into the slot, right in the middle of the wing base.",
+    "say": "And for step three, softly, we drop the seat into the slot, right in the middle of the wing base.",
+    "start": 28.88,
+    "end": 34.97,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.19
+     },
+     {
+      "word": "for",
+      "start": 0.19,
+      "end": 0.32
+     },
+     {
+      "word": "step",
+      "start": 0.32,
+      "end": 0.61
+     },
+     {
+      "word": "three",
+      "start": 0.61,
+      "end": 1.1
+     },
+     {
+      "word": "softly",
+      "start": 1.13,
+      "end": 1.83
+     },
+     {
+      "word": "we",
+      "start": 2.2,
+      "end": 2.31
+     },
+     {
+      "word": "drop",
+      "start": 2.31,
+      "end": 2.61
+     },
+     {
+      "word": "the",
+      "start": 2.61,
+      "end": 2.7
+     },
+     {
+      "word": "seat",
+      "start": 2.7,
+      "end": 3.05
+     },
+     {
+      "word": "into",
+      "start": 3.05,
+      "end": 3.24
+     },
+     {
+      "word": "the",
+      "start": 3.24,
+      "end": 3.33
+     },
+     {
+      "word": "slot",
+      "start": 3.33,
+      "end": 3.92
+     },
+     {
+      "word": "right",
+      "start": 4.25,
+      "end": 4.61
+     },
+     {
+      "word": "in",
+      "start": 4.61,
+      "end": 4.73
+     },
+     {
+      "word": "the",
+      "start": 4.73,
+      "end": 4.79
+     },
+     {
+      "word": "middle",
+      "start": 4.79,
+      "end": 5.13
+     },
+     {
+      "word": "of",
+      "start": 5.13,
+      "end": 5.22
+     },
+     {
+      "word": "the",
+      "start": 5.22,
+      "end": 5.31
+     },
+     {
+      "word": "wing",
+      "start": 5.31,
+      "end": 5.6
+     },
+     {
+      "word": "base",
+      "start": 5.6,
+      "end": 6.08
+     }
+    ],
+    "estimated": false
+   }
+  ]
+ },
+ "sp02": {
+  "id": "sp02",
+  "duration": 35.37,
+  "phrases": [
+   {
+    "id": "a",
+    "text": "Next, step four. Two fuselage halves, parts 10 and 11. Smooth, and quiet.",
+    "say": "Next, step four. Two fuselage halves, parts ten and eleven. Smooth, and quiet.",
+    "start": 0.6,
+    "end": 6.67,
+    "words": [
+     {
+      "word": "next",
+      "start": 0.0,
+      "end": 0.48
+     },
+     {
+      "word": "step",
+      "start": 0.48,
+      "end": 0.79
+     },
+     {
+      "word": "four",
+      "start": 0.79,
+      "end": 1.27
+     },
+     {
+      "word": "two",
+      "start": 1.61,
+      "end": 1.83
+     },
+     {
+      "word": "fuselage",
+      "start": 1.83,
+      "end": 2.44
+     },
+     {
+      "word": "halves",
+      "start": 2.44,
+      "end": 2.96
+     },
+     {
+      "word": "parts",
+      "start": 2.96,
+      "end": 3.32
+     },
+     {
+      "word": "ten",
+      "start": 3.32,
+      "end": 3.57
+     },
+     {
+      "word": "and",
+      "start": 3.57,
+      "end": 3.66
+     },
+     {
+      "word": "eleven",
+      "start": 3.66,
+      "end": 4.19
+     },
+     {
+      "word": "smooth",
+      "start": 4.67,
+      "end": 5.28
+     },
+     {
+      "word": "and",
+      "start": 5.28,
+      "end": 5.47
+     },
+     {
+      "word": "quiet",
+      "start": 5.47,
+      "end": 6.06
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "b",
+    "text": "A gentle tip: fit them together first, with no glue, and watch the edges meet.",
+    "say": "A gentle tip: fit them together first, with no glue, and watch the edges meet.",
+    "start": 7.87,
+    "end": 13.04,
+    "words": [
+     {
+      "word": "a",
+      "start": 0.0,
+      "end": 0.11
+     },
+     {
+      "word": "gentle",
+      "start": 0.11,
+      "end": 0.55
+     },
+     {
+      "word": "tip",
+      "start": 0.55,
+      "end": 0.98
+     },
+     {
+      "word": "fit",
+      "start": 1.35,
+      "end": 1.54
+     },
+     {
+      "word": "them",
+      "start": 1.54,
+      "end": 1.68
+     },
+     {
+      "word": "together",
+      "start": 1.68,
+      "end": 2.05
+     },
+     {
+      "word": "first",
+      "start": 2.05,
+      "end": 2.66
+     },
+     {
+      "word": "with",
+      "start": 2.66,
+      "end": 2.83
+     },
+     {
+      "word": "no",
+      "start": 2.83,
+      "end": 3.07
+     },
+     {
+      "word": "glue",
+      "start": 3.07,
+      "end": 3.57
+     },
+     {
+      "word": "and",
+      "start": 3.65,
+      "end": 3.81
+     },
+     {
+      "word": "watch",
+      "start": 3.81,
+      "end": 4.21
+     },
+     {
+      "word": "the",
+      "start": 4.21,
+      "end": 4.35
+     },
+     {
+      "word": "edges",
+      "start": 4.35,
+      "end": 4.77
+     },
+     {
+      "word": "meet",
+      "start": 4.77,
+      "end": 5.16
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "b2",
+    "text": "Then, slowly, brush a thin line of cement along the edge, and press the halves together.",
+    "say": "Then, slowly, brush a thin line of cement along the edge, and press the halves together.",
+    "start": 14.64,
+    "end": 20.25,
+    "words": [
+     {
+      "word": "then",
+      "start": 0.0,
+      "end": 0.5
+     },
+     {
+      "word": "slowly",
+      "start": 0.5,
+      "end": 1.25
+     },
+     {
+      "word": "brush",
+      "start": 1.52,
+      "end": 1.85
+     },
+     {
+      "word": "a",
+      "start": 1.85,
+      "end": 1.92
+     },
+     {
+      "word": "thin",
+      "start": 1.92,
+      "end": 2.31
+     },
+     {
+      "word": "line",
+      "start": 2.31,
+      "end": 2.51
+     },
+     {
+      "word": "of",
+      "start": 2.51,
+      "end": 2.57
+     },
+     {
+      "word": "cement",
+      "start": 2.57,
+      "end": 3.03
+     },
+     {
+      "word": "along",
+      "start": 3.03,
+      "end": 3.36
+     },
+     {
+      "word": "the",
+      "start": 3.36,
+      "end": 3.49
+     },
+     {
+      "word": "edge",
+      "start": 3.49,
+      "end": 3.92
+     },
+     {
+      "word": "and",
+      "start": 4.25,
+      "end": 4.4
+     },
+     {
+      "word": "press",
+      "start": 4.4,
+      "end": 4.67
+     },
+     {
+      "word": "the",
+      "start": 4.67,
+      "end": 4.74
+     },
+     {
+      "word": "halves",
+      "start": 4.74,
+      "end": 5.11
+     },
+     {
+      "word": "together",
+      "start": 5.11,
+      "end": 5.6
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "c",
+    "text": "And now, step five. Lower the fuselage, slowly, onto the wing, right over the seat.",
+    "say": "And now, step five. Lower the fuselage, slowly, onto the wing, right over the seat.",
+    "start": 22.05,
+    "end": 27.99,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.18
+     },
+     {
+      "word": "now",
+      "start": 0.18,
+      "end": 0.51
+     },
+     {
+      "word": "step",
+      "start": 0.51,
+      "end": 0.83
+     },
+     {
+      "word": "five",
+      "start": 0.83,
+      "end": 1.39
+     },
+     {
+      "word": "lower",
+      "start": 1.94,
+      "end": 2.28
+     },
+     {
+      "word": "the",
+      "start": 2.28,
+      "end": 2.37
+     },
+     {
+      "word": "fuselage",
+      "start": 2.37,
+      "end": 3.17
+     },
+     {
+      "word": "slowly",
+      "start": 3.17,
+      "end": 3.81
+     },
+     {
+      "word": "onto",
+      "start": 3.81,
+      "end": 4.02
+     },
+     {
+      "word": "the",
+      "start": 4.02,
+      "end": 4.11
+     },
+     {
+      "word": "wing",
+      "start": 4.11,
+      "end": 4.58
+     },
+     {
+      "word": "right",
+      "start": 4.78,
+      "end": 5.11
+     },
+     {
+      "word": "over",
+      "start": 5.11,
+      "end": 5.3
+     },
+     {
+      "word": "the",
+      "start": 5.3,
+      "end": 5.4
+     },
+     {
+      "word": "seat",
+      "start": 5.4,
+      "end": 5.93
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "d",
+    "text": "Press down, gently, and the airframe is taking shape, quietly.",
+    "say": "Press down, gently, and the airframe is taking shape, quietly.",
+    "start": 29.49,
+    "end": 33.67,
+    "words": [
+     {
+      "word": "press",
+      "start": 0.0,
+      "end": 0.3
+     },
+     {
+      "word": "down",
+      "start": 0.3,
+      "end": 0.82
+     },
+     {
+      "word": "gently",
+      "start": 0.82,
+      "end": 1.41
+     },
+     {
+      "word": "and",
+      "start": 1.76,
+      "end": 1.87
+     },
+     {
+      "word": "the",
+      "start": 1.87,
+      "end": 1.99
+     },
+     {
+      "word": "airframe",
+      "start": 1.99,
+      "end": 2.55
+     },
+     {
+      "word": "is",
+      "start": 2.55,
+      "end": 2.68
+     },
+     {
+      "word": "taking",
+      "start": 2.68,
+      "end": 3.05
+     },
+     {
+      "word": "shape",
+      "start": 3.05,
+      "end": 3.46
+     },
+     {
+      "word": "quietly",
+      "start": 3.46,
+      "end": 4.17
+     }
+    ],
+    "estimated": false
+   }
+  ]
+ },
+ "c03": {
+  "id": "c03",
+  "duration": 53.53,
+  "phrases": [
+   {
+    "id": "a",
+    "text": "Next, step six. The two tailplanes, parts 14 and 15, rest onto the tail. Soft, and steady.",
+    "say": "Next, step six. The two tailplanes, parts fourteen and fifteen, rest onto the tail. Soft, and steady.",
+    "start": 0.6,
+    "end": 8.15,
+    "words": [
+     {
+      "word": "next",
+      "start": 0.0,
+      "end": 0.397
+     },
+     {
+      "word": "step",
+      "start": 0.397,
+      "end": 0.795
+     },
+     {
+      "word": "six",
+      "start": 0.795,
+      "end": 1.113
+     },
+     {
+      "word": "the",
+      "start": 1.113,
+      "end": 1.431
+     },
+     {
+      "word": "two",
+      "start": 1.431,
+      "end": 1.748
+     },
+     {
+      "word": "tailplanes",
+      "start": 1.748,
+      "end": 2.623
+     },
+     {
+      "word": "parts",
+      "start": 2.623,
+      "end": 3.099
+     },
+     {
+      "word": "fourteen",
+      "start": 3.099,
+      "end": 3.815
+     },
+     {
+      "word": "and",
+      "start": 3.815,
+      "end": 4.133
+     },
+     {
+      "word": "fifteen",
+      "start": 4.133,
+      "end": 4.768
+     },
+     {
+      "word": "rest",
+      "start": 4.768,
+      "end": 5.166
+     },
+     {
+      "word": "onto",
+      "start": 5.166,
+      "end": 5.563
+     },
+     {
+      "word": "the",
+      "start": 5.563,
+      "end": 5.881
+     },
+     {
+      "word": "tail",
+      "start": 5.881,
+      "end": 6.278
+     },
+     {
+      "word": "soft",
+      "start": 6.278,
+      "end": 6.676
+     },
+     {
+      "word": "and",
+      "start": 6.676,
+      "end": 6.994
+     },
+     {
+      "word": "steady",
+      "start": 6.994,
+      "end": 7.55
+     }
+    ],
+    "estimated": true
+   },
+   {
+    "id": "b",
+    "text": "And the little exhaust stacks, parts 19 and 20, settle along each side of the nose.",
+    "say": "And the little exhaust stacks, parts nineteen and twenty, settle along each side of the nose.",
+    "start": 9.45,
+    "end": 15.26,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.16
+     },
+     {
+      "word": "the",
+      "start": 0.16,
+      "end": 0.22
+     },
+     {
+      "word": "little",
+      "start": 0.22,
+      "end": 0.44
+     },
+     {
+      "word": "exhaust",
+      "start": 0.44,
+      "end": 1.0
+     },
+     {
+      "word": "stacks",
+      "start": 1.0,
+      "end": 1.61
+     },
+     {
+      "word": "parts",
+      "start": 1.9,
+      "end": 2.24
+     },
+     {
+      "word": "nineteen",
+      "start": 2.24,
+      "end": 2.66
+     },
+     {
+      "word": "and",
+      "start": 2.66,
+      "end": 2.78
+     },
+     {
+      "word": "twenty",
+      "start": 2.78,
+      "end": 3.32
+     },
+     {
+      "word": "settle",
+      "start": 3.67,
+      "end": 4.07
+     },
+     {
+      "word": "along",
+      "start": 4.07,
+      "end": 4.41
+     },
+     {
+      "word": "each",
+      "start": 4.41,
+      "end": 4.72
+     },
+     {
+      "word": "side",
+      "start": 4.72,
+      "end": 5.03
+     },
+     {
+      "word": "of",
+      "start": 5.03,
+      "end": 5.11
+     },
+     {
+      "word": "the",
+      "start": 5.11,
+      "end": 5.18
+     },
+     {
+      "word": "nose",
+      "start": 5.18,
+      "end": 5.8
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "c",
+    "text": "A gentle tip: cut small parts from the sprue slowly, and smooth the little nub with the knife.",
+    "say": "A gentle tip: cut small parts from the sprue slowly, and smooth the little nub with the knife.",
+    "start": 16.66,
+    "end": 22.63,
+    "words": [
+     {
+      "word": "a",
+      "start": 0.0,
+      "end": 0.13
+     },
+     {
+      "word": "gentle",
+      "start": 0.13,
+      "end": 0.584
+     },
+     {
+      "word": "tip",
+      "start": 0.584,
+      "end": 0.844
+     },
+     {
+      "word": "cut",
+      "start": 0.844,
+      "end": 1.103
+     },
+     {
+      "word": "small",
+      "start": 1.103,
+      "end": 1.492
+     },
+     {
+      "word": "parts",
+      "start": 1.492,
+      "end": 1.882
+     },
+     {
+      "word": "from",
+      "start": 1.882,
+      "end": 2.206
+     },
+     {
+      "word": "the",
+      "start": 2.206,
+      "end": 2.466
+     },
+     {
+      "word": "sprue",
+      "start": 2.466,
+      "end": 2.855
+     },
+     {
+      "word": "slowly",
+      "start": 2.855,
+      "end": 3.309
+     },
+     {
+      "word": "and",
+      "start": 3.309,
+      "end": 3.569
+     },
+     {
+      "word": "smooth",
+      "start": 3.569,
+      "end": 4.023
+     },
+     {
+      "word": "the",
+      "start": 4.023,
+      "end": 4.283
+     },
+     {
+      "word": "little",
+      "start": 4.283,
+      "end": 4.737
+     },
+     {
+      "word": "nub",
+      "start": 4.737,
+      "end": 4.997
+     },
+     {
+      "word": "with",
+      "start": 4.997,
+      "end": 5.321
+     },
+     {
+      "word": "the",
+      "start": 5.321,
+      "end": 5.581
+     },
+     {
+      "word": "knife",
+      "start": 5.581,
+      "end": 5.97
+     }
+    ],
+    "estimated": true
+   },
+   {
+    "id": "d",
+    "text": "And now, step seven. We turn the model over. Part 17 fits under the wing, and part 21, the tail wheel, goes beneath the tail.",
+    "say": "And now, step seven. We turn the model over. Part seventeen fits under the wing, and part twenty-one, the tail wheel, goes beneath the tail.",
+    "start": 24.23,
+    "end": 33.8,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.21
+     },
+     {
+      "word": "now",
+      "start": 0.21,
+      "end": 0.62
+     },
+     {
+      "word": "step",
+      "start": 0.62,
+      "end": 0.96
+     },
+     {
+      "word": "seven",
+      "start": 0.96,
+      "end": 1.47
+     },
+     {
+      "word": "we",
+      "start": 1.84,
+      "end": 1.94
+     },
+     {
+      "word": "turn",
+      "start": 1.94,
+      "end": 2.21
+     },
+     {
+      "word": "the",
+      "start": 2.21,
+      "end": 2.28
+     },
+     {
+      "word": "model",
+      "start": 2.28,
+      "end": 2.71
+     },
+     {
+      "word": "over",
+      "start": 2.71,
+      "end": 3.14
+     },
+     {
+      "word": "part",
+      "start": 3.76,
+      "end": 4.07
+     },
+     {
+      "word": "seventeen",
+      "start": 4.07,
+      "end": 4.7
+     },
+     {
+      "word": "fits",
+      "start": 4.7,
+      "end": 5.02
+     },
+     {
+      "word": "under",
+      "start": 5.02,
+      "end": 5.19
+     },
+     {
+      "word": "the",
+      "start": 5.19,
+      "end": 5.29
+     },
+     {
+      "word": "wing",
+      "start": 5.29,
+      "end": 5.77
+     },
+     {
+      "word": "and",
+      "start": 5.77,
+      "end": 6.13
+     },
+     {
+      "word": "part",
+      "start": 6.13,
+      "end": 6.41
+     },
+     {
+      "word": "twenty",
+      "start": 6.41,
+      "end": 6.74
+     },
+     {
+      "word": "one",
+      "start": 6.74,
+      "end": 7.13
+     },
+     {
+      "word": "the",
+      "start": 7.13,
+      "end": 7.36
+     },
+     {
+      "word": "tail",
+      "start": 7.36,
+      "end": 7.72
+     },
+     {
+      "word": "wheel",
+      "start": 7.72,
+      "end": 8.12
+     },
+     {
+      "word": "goes",
+      "start": 8.12,
+      "end": 8.61
+     },
+     {
+      "word": "beneath",
+      "start": 8.61,
+      "end": 8.96
+     },
+     {
+      "word": "the",
+      "start": 8.96,
+      "end": 9.08
+     },
+     {
+      "word": "tail",
+      "start": 9.08,
+      "end": 9.56
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "e",
+    "text": "Step eight. Parts 26, 16 and 18 find their places, underneath the wing. Quietly, one by one.",
+    "say": "Step eight. Parts twenty-six, sixteen and eighteen find their places, underneath the wing. Quietly, one by one.",
+    "start": 35.4,
+    "end": 43.36,
+    "words": [
+     {
+      "word": "step",
+      "start": 0.0,
+      "end": 0.38
+     },
+     {
+      "word": "eight",
+      "start": 0.38,
+      "end": 0.76
+     },
+     {
+      "word": "parts",
+      "start": 0.96,
+      "end": 1.31
+     },
+     {
+      "word": "twenty",
+      "start": 1.31,
+      "end": 1.64
+     },
+     {
+      "word": "six",
+      "start": 1.64,
+      "end": 2.15
+     },
+     {
+      "word": "sixteen",
+      "start": 2.39,
+      "end": 2.94
+     },
+     {
+      "word": "and",
+      "start": 2.94,
+      "end": 3.04
+     },
+     {
+      "word": "eighteen",
+      "start": 3.04,
+      "end": 3.59
+     },
+     {
+      "word": "find",
+      "start": 3.59,
+      "end": 3.98
+     },
+     {
+      "word": "their",
+      "start": 3.98,
+      "end": 4.08
+     },
+     {
+      "word": "places",
+      "start": 4.08,
+      "end": 4.72
+     },
+     {
+      "word": "underneath",
+      "start": 4.72,
+      "end": 5.31
+     },
+     {
+      "word": "the",
+      "start": 5.31,
+      "end": 5.41
+     },
+     {
+      "word": "wing",
+      "start": 5.41,
+      "end": 5.84
+     },
+     {
+      "word": "quietly",
+      "start": 6.37,
+      "end": 6.99
+     },
+     {
+      "word": "one",
+      "start": 6.99,
+      "end": 7.29
+     },
+     {
+      "word": "by",
+      "start": 7.29,
+      "end": 7.52
+     },
+     {
+      "word": "one",
+      "start": 7.52,
+      "end": 7.95
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "f",
+    "text": "And for step nine, there is a choice. Wheels down, or wheels up, tucked away. Whichever feels right.",
+    "say": "And for step nine, there is a choice. Wheels down, or wheels up, tucked away. Whichever feels right.",
+    "start": 44.86,
+    "end": 51.73,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.17
+     },
+     {
+      "word": "for",
+      "start": 0.17,
+      "end": 0.3
+     },
+     {
+      "word": "step",
+      "start": 0.3,
+      "end": 0.6
+     },
+     {
+      "word": "nine",
+      "start": 0.6,
+      "end": 1.13
+     },
+     {
+      "word": "there",
+      "start": 1.13,
+      "end": 1.3
+     },
+     {
+      "word": "is",
+      "start": 1.3,
+      "end": 1.43
+     },
+     {
+      "word": "a",
+      "start": 1.43,
+      "end": 1.47
+     },
+     {
+      "word": "choice",
+      "start": 1.47,
+      "end": 2.19
+     },
+     {
+      "word": "wheels",
+      "start": 2.71,
+      "end": 3.23
+     },
+     {
+      "word": "down",
+      "start": 3.23,
+      "end": 3.71
+     },
+     {
+      "word": "or",
+      "start": 3.71,
+      "end": 3.91
+     },
+     {
+      "word": "wheels",
+      "start": 3.91,
+      "end": 4.29
+     },
+     {
+      "word": "up",
+      "start": 4.29,
+      "end": 4.52
+     },
+     {
+      "word": "tucked",
+      "start": 4.52,
+      "end": 4.83
+     },
+     {
+      "word": "away",
+      "start": 4.83,
+      "end": 5.27
+     },
+     {
+      "word": "whichever",
+      "start": 5.64,
+      "end": 6.09
+     },
+     {
+      "word": "feels",
+      "start": 6.09,
+      "end": 6.43
+     },
+     {
+      "word": "right",
+      "start": 6.43,
+      "end": 6.86
+     }
+    ],
+    "estimated": false
+   }
+  ]
+ },
+ "c04": {
+  "id": "c04",
+  "duration": 43.63,
+  "phrases": [
+   {
+    "id": "a",
+    "text": "Now, step ten. A wheel, from parts 1, 2 and 3. The leg, the tire, and the hub cap. No cement, so it can turn.",
+    "say": "Now, step ten. A wheel, from parts one, two and three. The leg, the tire, and the hub cap. No cement, so it can turn.",
+    "start": 0.6,
+    "end": 8.96,
+    "words": [
+     {
+      "word": "now",
+      "start": 0.0,
+      "end": 0.38
+     },
+     {
+      "word": "step",
+      "start": 0.38,
+      "end": 0.73
+     },
+     {
+      "word": "ten",
+      "start": 0.73,
+      "end": 1.16
+     },
+     {
+      "word": "a",
+      "start": 1.63,
+      "end": 1.69
+     },
+     {
+      "word": "wheel",
+      "start": 1.69,
+      "end": 2.15
+     },
+     {
+      "word": "from",
+      "start": 2.15,
+      "end": 2.35
+     },
+     {
+      "word": "parts",
+      "start": 2.35,
+      "end": 2.71
+     },
+     {
+      "word": "one",
+      "start": 2.71,
+      "end": 3.05
+     },
+     {
+      "word": "two",
+      "start": 3.05,
+      "end": 3.28
+     },
+     {
+      "word": "and",
+      "start": 3.28,
+      "end": 3.41
+     },
+     {
+      "word": "three",
+      "start": 3.41,
+      "end": 3.84
+     },
+     {
+      "word": "the",
+      "start": 4.24,
+      "end": 4.34
+     },
+     {
+      "word": "leg",
+      "start": 4.34,
+      "end": 4.82
+     },
+     {
+      "word": "the",
+      "start": 4.82,
+      "end": 4.93
+     },
+     {
+      "word": "tire",
+      "start": 4.93,
+      "end": 5.5
+     },
+     {
+      "word": "and",
+      "start": 5.5,
+      "end": 5.63
+     },
+     {
+      "word": "the",
+      "start": 5.63,
+      "end": 5.69
+     },
+     {
+      "word": "hub",
+      "start": 5.69,
+      "end": 5.91
+     },
+     {
+      "word": "cap",
+      "start": 5.91,
+      "end": 6.33
+     },
+     {
+      "word": "no",
+      "start": 6.67,
+      "end": 6.91
+     },
+     {
+      "word": "cement",
+      "start": 6.91,
+      "end": 7.4
+     },
+     {
+      "word": "so",
+      "start": 7.4,
+      "end": 7.58
+     },
+     {
+      "word": "it",
+      "start": 7.58,
+      "end": 7.67
+     },
+     {
+      "word": "can",
+      "start": 7.67,
+      "end": 7.83
+     },
+     {
+      "word": "turn",
+      "start": 7.83,
+      "end": 8.35
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "b",
+    "text": "Slow, and smooth. Let it roll, just a little.",
+    "say": "Slow, and smooth. Let it roll, just a little.",
+    "start": 10.46,
+    "end": 13.43,
+    "words": [
+     {
+      "word": "slow",
+      "start": 0.0,
+      "end": 0.54
+     },
+     {
+      "word": "and",
+      "start": 0.54,
+      "end": 0.67
+     },
+     {
+      "word": "smooth",
+      "start": 0.67,
+      "end": 1.34
+     },
+     {
+      "word": "let",
+      "start": 1.7,
+      "end": 1.83
+     },
+     {
+      "word": "it",
+      "start": 1.83,
+      "end": 1.92
+     },
+     {
+      "word": "roll",
+      "start": 1.92,
+      "end": 2.27
+     },
+     {
+      "word": "just",
+      "start": 2.27,
+      "end": 2.57
+     },
+     {
+      "word": "a",
+      "start": 2.57,
+      "end": 2.61
+     },
+     {
+      "word": "little",
+      "start": 2.61,
+      "end": 2.96
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "c",
+    "text": "Step eleven, for wheels down. The leg slides into its socket, beneath the wing.",
+    "say": "Step eleven, for wheels down. The leg slides into its socket, beneath the wing.",
+    "start": 14.93,
+    "end": 20.46,
+    "words": [
+     {
+      "word": "step",
+      "start": 0.0,
+      "end": 0.33
+     },
+     {
+      "word": "eleven",
+      "start": 0.33,
+      "end": 0.94
+     },
+     {
+      "word": "for",
+      "start": 1.01,
+      "end": 1.17
+     },
+     {
+      "word": "wheels",
+      "start": 1.17,
+      "end": 1.58
+     },
+     {
+      "word": "down",
+      "start": 1.58,
+      "end": 2.06
+     },
+     {
+      "word": "the",
+      "start": 2.58,
+      "end": 2.66
+     },
+     {
+      "word": "leg",
+      "start": 2.66,
+      "end": 3.01
+     },
+     {
+      "word": "slides",
+      "start": 3.01,
+      "end": 3.56
+     },
+     {
+      "word": "into",
+      "start": 3.56,
+      "end": 3.77
+     },
+     {
+      "word": "its",
+      "start": 3.77,
+      "end": 3.98
+     },
+     {
+      "word": "socket",
+      "start": 3.98,
+      "end": 4.55
+     },
+     {
+      "word": "beneath",
+      "start": 4.55,
+      "end": 4.98
+     },
+     {
+      "word": "the",
+      "start": 4.98,
+      "end": 5.08
+     },
+     {
+      "word": "wing",
+      "start": 5.08,
+      "end": 5.52
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "d",
+    "text": "And for step twelve, the second wheel, parts 4, 5 and 6. Again, no cement.",
+    "say": "And for step twelve, the second wheel, parts four, five and six. Again, no cement.",
+    "start": 21.86,
+    "end": 27.79,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.19
+     },
+     {
+      "word": "for",
+      "start": 0.19,
+      "end": 0.32
+     },
+     {
+      "word": "step",
+      "start": 0.32,
+      "end": 0.63
+     },
+     {
+      "word": "twelve",
+      "start": 0.63,
+      "end": 1.23
+     },
+     {
+      "word": "the",
+      "start": 1.42,
+      "end": 1.51
+     },
+     {
+      "word": "second",
+      "start": 1.51,
+      "end": 1.9
+     },
+     {
+      "word": "wheel",
+      "start": 1.9,
+      "end": 2.3
+     },
+     {
+      "word": "parts",
+      "start": 2.3,
+      "end": 2.66
+     },
+     {
+      "word": "four",
+      "start": 2.66,
+      "end": 2.97
+     },
+     {
+      "word": "five",
+      "start": 2.97,
+      "end": 3.33
+     },
+     {
+      "word": "and",
+      "start": 3.33,
+      "end": 3.45
+     },
+     {
+      "word": "six",
+      "start": 3.45,
+      "end": 3.97
+     },
+     {
+      "word": "again",
+      "start": 4.56,
+      "end": 5.12
+     },
+     {
+      "word": "no",
+      "start": 5.12,
+      "end": 5.35
+     },
+     {
+      "word": "cement",
+      "start": 5.35,
+      "end": 5.92
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "e",
+    "text": "Step thirteen. It slides into the other wing, so both legs match. Even, and calm.",
+    "say": "Step thirteen. It slides into the other wing, so both legs match. Even, and calm.",
+    "start": 29.09,
+    "end": 35.1,
+    "words": [
+     {
+      "word": "step",
+      "start": 0.0,
+      "end": 0.35
+     },
+     {
+      "word": "thirteen",
+      "start": 0.35,
+      "end": 0.99
+     },
+     {
+      "word": "it",
+      "start": 1.38,
+      "end": 1.53
+     },
+     {
+      "word": "slides",
+      "start": 1.53,
+      "end": 2.04
+     },
+     {
+      "word": "into",
+      "start": 2.04,
+      "end": 2.22
+     },
+     {
+      "word": "the",
+      "start": 2.22,
+      "end": 2.36
+     },
+     {
+      "word": "other",
+      "start": 2.36,
+      "end": 2.58
+     },
+     {
+      "word": "wing",
+      "start": 2.58,
+      "end": 2.94
+     },
+     {
+      "word": "so",
+      "start": 2.94,
+      "end": 3.12
+     },
+     {
+      "word": "both",
+      "start": 3.12,
+      "end": 3.44
+     },
+     {
+      "word": "legs",
+      "start": 3.44,
+      "end": 3.77
+     },
+     {
+      "word": "match",
+      "start": 3.77,
+      "end": 4.3
+     },
+     {
+      "word": "even",
+      "start": 4.77,
+      "end": 5.26
+     },
+     {
+      "word": "and",
+      "start": 5.26,
+      "end": 5.45
+     },
+     {
+      "word": "calm",
+      "start": 5.45,
+      "end": 6.0
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "f",
+    "text": "Step fourteen is for wheels up, if you chose that one. Tucked away, out of sight.",
+    "say": "Step fourteen is for wheels up, if you chose that one. Tucked away, out of sight.",
+    "start": 36.6,
+    "end": 41.83,
+    "words": [
+     {
+      "word": "step",
+      "start": 0.0,
+      "end": 0.34
+     },
+     {
+      "word": "fourteen",
+      "start": 0.34,
+      "end": 0.99
+     },
+     {
+      "word": "is",
+      "start": 0.99,
+      "end": 1.26
+     },
+     {
+      "word": "for",
+      "start": 1.26,
+      "end": 1.37
+     },
+     {
+      "word": "wheels",
+      "start": 1.37,
+      "end": 1.74
+     },
+     {
+      "word": "up",
+      "start": 1.74,
+      "end": 2.0
+     },
+     {
+      "word": "if",
+      "start": 2.0,
+      "end": 2.22
+     },
+     {
+      "word": "you",
+      "start": 2.22,
+      "end": 2.34
+     },
+     {
+      "word": "chose",
+      "start": 2.34,
+      "end": 2.72
+     },
+     {
+      "word": "that",
+      "start": 2.72,
+      "end": 2.94
+     },
+     {
+      "word": "one",
+      "start": 2.94,
+      "end": 3.27
+     },
+     {
+      "word": "tucked",
+      "start": 3.79,
+      "end": 4.08
+     },
+     {
+      "word": "away",
+      "start": 4.08,
+      "end": 4.51
+     },
+     {
+      "word": "out",
+      "start": 4.51,
+      "end": 4.64
+     },
+     {
+      "word": "of",
+      "start": 4.64,
+      "end": 4.71
+     },
+     {
+      "word": "sight",
+      "start": 4.71,
+      "end": 5.22
+     }
+    ],
+    "estimated": false
+   }
+  ]
+ },
+ "c05": {
+  "id": "c05",
+  "duration": 46.42,
+  "phrases": [
+   {
+    "id": "a",
+    "text": "Next, step fifteen. The canopy, part 22, rests over the cockpit, and the little aerial mast, part 25, just behind it.",
+    "say": "Next, step fifteen. The canopy, part twenty-two, rests over the cockpit, and the little aerial mast, part twenty-five, just behind it.",
+    "start": 0.6,
+    "end": 10.13,
+    "words": [
+     {
+      "word": "next",
+      "start": 0.0,
+      "end": 0.61
+     },
+     {
+      "word": "step",
+      "start": 0.61,
+      "end": 0.91
+     },
+     {
+      "word": "fifteen",
+      "start": 0.91,
+      "end": 1.56
+     },
+     {
+      "word": "the",
+      "start": 2.2,
+      "end": 2.29
+     },
+     {
+      "word": "canopy",
+      "start": 2.29,
+      "end": 3.03
+     },
+     {
+      "word": "part",
+      "start": 3.03,
+      "end": 3.34
+     },
+     {
+      "word": "twenty",
+      "start": 3.34,
+      "end": 3.69
+     },
+     {
+      "word": "two",
+      "start": 3.69,
+      "end": 4.14
+     },
+     {
+      "word": "rests",
+      "start": 4.14,
+      "end": 4.55
+     },
+     {
+      "word": "over",
+      "start": 4.55,
+      "end": 4.7
+     },
+     {
+      "word": "the",
+      "start": 4.7,
+      "end": 4.78
+     },
+     {
+      "word": "cockpit",
+      "start": 4.78,
+      "end": 5.5
+     },
+     {
+      "word": "and",
+      "start": 5.72,
+      "end": 5.86
+     },
+     {
+      "word": "the",
+      "start": 5.86,
+      "end": 5.92
+     },
+     {
+      "word": "little",
+      "start": 5.92,
+      "end": 6.2
+     },
+     {
+      "word": "aerial",
+      "start": 6.2,
+      "end": 6.58
+     },
+     {
+      "word": "mast",
+      "start": 6.58,
+      "end": 7.18
+     },
+     {
+      "word": "part",
+      "start": 7.27,
+      "end": 7.56
+     },
+     {
+      "word": "twenty",
+      "start": 7.56,
+      "end": 7.85
+     },
+     {
+      "word": "five",
+      "start": 7.85,
+      "end": 8.38
+     },
+     {
+      "word": "just",
+      "start": 8.48,
+      "end": 8.81
+     },
+     {
+      "word": "behind",
+      "start": 8.81,
+      "end": 9.25
+     },
+     {
+      "word": "it",
+      "start": 9.25,
+      "end": 9.52
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "b",
+    "text": "A gentle tip: only a tiny dab of cement here, so the clear plastic stays clear.",
+    "say": "A gentle tip: only a tiny dab of cement here, so the clear plastic stays clear.",
+    "start": 11.63,
+    "end": 17.25,
+    "words": [
+     {
+      "word": "a",
+      "start": 0.0,
+      "end": 0.13
+     },
+     {
+      "word": "gentle",
+      "start": 0.13,
+      "end": 0.58
+     },
+     {
+      "word": "tip",
+      "start": 0.58,
+      "end": 1.0
+     },
+     {
+      "word": "only",
+      "start": 1.44,
+      "end": 1.79
+     },
+     {
+      "word": "a",
+      "start": 1.79,
+      "end": 1.84
+     },
+     {
+      "word": "tiny",
+      "start": 1.84,
+      "end": 2.36
+     },
+     {
+      "word": "dab",
+      "start": 2.36,
+      "end": 2.65
+     },
+     {
+      "word": "of",
+      "start": 2.65,
+      "end": 2.73
+     },
+     {
+      "word": "cement",
+      "start": 2.73,
+      "end": 3.12
+     },
+     {
+      "word": "here",
+      "start": 3.12,
+      "end": 3.45
+     },
+     {
+      "word": "so",
+      "start": 3.7,
+      "end": 3.85
+     },
+     {
+      "word": "the",
+      "start": 3.85,
+      "end": 3.93
+     },
+     {
+      "word": "clear",
+      "start": 3.93,
+      "end": 4.23
+     },
+     {
+      "word": "plastic",
+      "start": 4.23,
+      "end": 4.8
+     },
+     {
+      "word": "stays",
+      "start": 4.8,
+      "end": 5.14
+     },
+     {
+      "word": "clear",
+      "start": 5.14,
+      "end": 5.61
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "c",
+    "text": "And now, step sixteen. The spinner, part 30, settles onto the propeller, part 27.",
+    "say": "And now, step sixteen. The spinner, part thirty, settles onto the propeller, part twenty-seven.",
+    "start": 18.85,
+    "end": 25.3,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.21
+     },
+     {
+      "word": "now",
+      "start": 0.21,
+      "end": 0.58
+     },
+     {
+      "word": "step",
+      "start": 0.58,
+      "end": 0.91
+     },
+     {
+      "word": "sixteen",
+      "start": 0.91,
+      "end": 1.62
+     },
+     {
+      "word": "the",
+      "start": 2.21,
+      "end": 2.28
+     },
+     {
+      "word": "spinner",
+      "start": 2.28,
+      "end": 2.9
+     },
+     {
+      "word": "part",
+      "start": 2.9,
+      "end": 3.24
+     },
+     {
+      "word": "thirty",
+      "start": 3.24,
+      "end": 3.77
+     },
+     {
+      "word": "settles",
+      "start": 3.91,
+      "end": 4.34
+     },
+     {
+      "word": "onto",
+      "start": 4.34,
+      "end": 4.53
+     },
+     {
+      "word": "the",
+      "start": 4.53,
+      "end": 4.61
+     },
+     {
+      "word": "propeller",
+      "start": 4.61,
+      "end": 5.28
+     },
+     {
+      "word": "part",
+      "start": 5.31,
+      "end": 5.61
+     },
+     {
+      "word": "twenty",
+      "start": 5.61,
+      "end": 5.94
+     },
+     {
+      "word": "seven",
+      "start": 5.94,
+      "end": 6.44
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "d",
+    "text": "Step seventeen. Parts 28 and 29 slide onto the shaft. No cement, so it can spin, freely.",
+    "say": "Step seventeen. Parts twenty-eight and twenty-nine slide onto the shaft. No cement, so it can spin, freely.",
+    "start": 26.7,
+    "end": 34.46,
+    "words": [
+     {
+      "word": "step",
+      "start": 0.0,
+      "end": 0.34
+     },
+     {
+      "word": "seventeen",
+      "start": 0.34,
+      "end": 1.17
+     },
+     {
+      "word": "parts",
+      "start": 1.59,
+      "end": 1.93
+     },
+     {
+      "word": "twenty",
+      "start": 1.93,
+      "end": 2.33
+     },
+     {
+      "word": "eight",
+      "start": 2.33,
+      "end": 2.55
+     },
+     {
+      "word": "and",
+      "start": 2.55,
+      "end": 2.7
+     },
+     {
+      "word": "twenty",
+      "start": 2.7,
+      "end": 3.02
+     },
+     {
+      "word": "nine",
+      "start": 3.02,
+      "end": 3.38
+     },
+     {
+      "word": "slide",
+      "start": 3.38,
+      "end": 3.87
+     },
+     {
+      "word": "onto",
+      "start": 3.87,
+      "end": 4.07
+     },
+     {
+      "word": "the",
+      "start": 4.07,
+      "end": 4.15
+     },
+     {
+      "word": "shaft",
+      "start": 4.15,
+      "end": 4.79
+     },
+     {
+      "word": "no",
+      "start": 5.29,
+      "end": 5.53
+     },
+     {
+      "word": "cement",
+      "start": 5.53,
+      "end": 6.09
+     },
+     {
+      "word": "so",
+      "start": 6.17,
+      "end": 6.35
+     },
+     {
+      "word": "it",
+      "start": 6.35,
+      "end": 6.44
+     },
+     {
+      "word": "can",
+      "start": 6.44,
+      "end": 6.59
+     },
+     {
+      "word": "spin",
+      "start": 6.59,
+      "end": 7.17
+     },
+     {
+      "word": "freely",
+      "start": 7.17,
+      "end": 7.75
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "e",
+    "text": "And for step eighteen, the propeller goes into the nose. Slowly. Softly.",
+    "say": "And for step eighteen, the propeller goes into the nose. Slowly. Softly.",
+    "start": 35.96,
+    "end": 41.11,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.19
+     },
+     {
+      "word": "for",
+      "start": 0.19,
+      "end": 0.32
+     },
+     {
+      "word": "step",
+      "start": 0.32,
+      "end": 0.68
+     },
+     {
+      "word": "eighteen",
+      "start": 0.68,
+      "end": 1.33
+     },
+     {
+      "word": "the",
+      "start": 1.33,
+      "end": 1.43
+     },
+     {
+      "word": "propeller",
+      "start": 1.43,
+      "end": 1.93
+     },
+     {
+      "word": "goes",
+      "start": 1.93,
+      "end": 2.25
+     },
+     {
+      "word": "into",
+      "start": 2.25,
+      "end": 2.4
+     },
+     {
+      "word": "the",
+      "start": 2.4,
+      "end": 2.48
+     },
+     {
+      "word": "nose",
+      "start": 2.48,
+      "end": 3.11
+     },
+     {
+      "word": "slowly",
+      "start": 3.6,
+      "end": 4.32
+     },
+     {
+      "word": "softly",
+      "start": 4.49,
+      "end": 5.14
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "f",
+    "text": "And the little airframe is complete.",
+    "say": "And the little airframe is complete.",
+    "start": 42.61,
+    "end": 44.62,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.16
+     },
+     {
+      "word": "the",
+      "start": 0.16,
+      "end": 0.22
+     },
+     {
+      "word": "little",
+      "start": 0.22,
+      "end": 0.47
+     },
+     {
+      "word": "airframe",
+      "start": 0.47,
+      "end": 1.12
+     },
+     {
+      "word": "is",
+      "start": 1.12,
+      "end": 1.29
+     },
+     {
+      "word": "complete",
+      "start": 1.29,
+      "end": 2.0
+     }
+    ],
+    "estimated": false
+   }
+  ]
+ },
+ "c06": {
+  "id": "c06",
+  "duration": 31.81,
+  "phrases": [
+   {
+    "id": "a",
+    "text": "Now, the finish. Light blue underneath, soft and pale.",
+    "say": "Now, the finish. Light blue underneath, soft and pale.",
+    "start": 0.6,
+    "end": 4.54,
+    "words": [
+     {
+      "word": "now",
+      "start": 0.0,
+      "end": 0.41
+     },
+     {
+      "word": "the",
+      "start": 0.41,
+      "end": 0.5
+     },
+     {
+      "word": "finish",
+      "start": 0.5,
+      "end": 1.09
+     },
+     {
+      "word": "light",
+      "start": 1.54,
+      "end": 1.86
+     },
+     {
+      "word": "blue",
+      "start": 1.86,
+      "end": 2.1
+     },
+     {
+      "word": "underneath",
+      "start": 2.1,
+      "end": 2.72
+     },
+     {
+      "word": "soft",
+      "start": 2.75,
+      "end": 3.29
+     },
+     {
+      "word": "and",
+      "start": 3.29,
+      "end": 3.43
+     },
+     {
+      "word": "pale",
+      "start": 3.43,
+      "end": 3.93
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "b",
+    "text": "And on top, olive green and earth, in a gentle camouflage pattern.",
+    "say": "And on top, olive green and earth, in a gentle camouflage pattern.",
+    "start": 5.84,
+    "end": 10.39,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.19
+     },
+     {
+      "word": "on",
+      "start": 0.19,
+      "end": 0.36
+     },
+     {
+      "word": "top",
+      "start": 0.36,
+      "end": 0.88
+     },
+     {
+      "word": "olive",
+      "start": 1.14,
+      "end": 1.55
+     },
+     {
+      "word": "green",
+      "start": 1.55,
+      "end": 1.91
+     },
+     {
+      "word": "and",
+      "start": 1.91,
+      "end": 2.05
+     },
+     {
+      "word": "earth",
+      "start": 2.05,
+      "end": 2.49
+     },
+     {
+      "word": "in",
+      "start": 2.69,
+      "end": 2.8
+     },
+     {
+      "word": "a",
+      "start": 2.8,
+      "end": 2.86
+     },
+     {
+      "word": "gentle",
+      "start": 2.86,
+      "end": 3.27
+     },
+     {
+      "word": "camouflage",
+      "start": 3.27,
+      "end": 3.99
+     },
+     {
+      "word": "pattern",
+      "start": 3.99,
+      "end": 4.54
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "c",
+    "text": "A gentle tip: paint the parts while they're still on the sprue, where you can.",
+    "say": "A gentle tip: paint the parts while they're still on the sprue, where you can.",
+    "start": 11.79,
+    "end": 16.15,
+    "words": [
+     {
+      "word": "a",
+      "start": 0.0,
+      "end": 0.115
+     },
+     {
+      "word": "gentle",
+      "start": 0.115,
+      "end": 0.516
+     },
+     {
+      "word": "tip",
+      "start": 0.516,
+      "end": 0.746
+     },
+     {
+      "word": "paint",
+      "start": 0.746,
+      "end": 1.09
+     },
+     {
+      "word": "the",
+      "start": 1.09,
+      "end": 1.319
+     },
+     {
+      "word": "parts",
+      "start": 1.319,
+      "end": 1.664
+     },
+     {
+      "word": "while",
+      "start": 1.664,
+      "end": 2.008
+     },
+     {
+      "word": "they're",
+      "start": 2.008,
+      "end": 2.467
+     },
+     {
+      "word": "still",
+      "start": 2.467,
+      "end": 2.811
+     },
+     {
+      "word": "on",
+      "start": 2.811,
+      "end": 2.983
+     },
+     {
+      "word": "the",
+      "start": 2.983,
+      "end": 3.213
+     },
+     {
+      "word": "sprue",
+      "start": 3.213,
+      "end": 3.557
+     },
+     {
+      "word": "where",
+      "start": 3.557,
+      "end": 3.901
+     },
+     {
+      "word": "you",
+      "start": 3.901,
+      "end": 4.131
+     },
+     {
+      "word": "can",
+      "start": 4.131,
+      "end": 4.36
+     }
+    ],
+    "estimated": true
+   },
+   {
+    "id": "d",
+    "text": "And the decals. Cut each one out, dip it in water, and slide it into place. Nice and slow.",
+    "say": "And the decals. Cut each one out, dip it in water, and slide it into place. Nice and slow.",
+    "start": 17.75,
+    "end": 24.09,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.21
+     },
+     {
+      "word": "the",
+      "start": 0.21,
+      "end": 0.27
+     },
+     {
+      "word": "decals",
+      "start": 0.27,
+      "end": 1.03
+     },
+     {
+      "word": "cut",
+      "start": 1.37,
+      "end": 1.57
+     },
+     {
+      "word": "each",
+      "start": 1.57,
+      "end": 1.77
+     },
+     {
+      "word": "one",
+      "start": 1.77,
+      "end": 1.91
+     },
+     {
+      "word": "out",
+      "start": 1.91,
+      "end": 2.24
+     },
+     {
+      "word": "dip",
+      "start": 2.24,
+      "end": 2.52
+     },
+     {
+      "word": "it",
+      "start": 2.52,
+      "end": 2.64
+     },
+     {
+      "word": "in",
+      "start": 2.64,
+      "end": 2.76
+     },
+     {
+      "word": "water",
+      "start": 2.76,
+      "end": 3.21
+     },
+     {
+      "word": "and",
+      "start": 3.21,
+      "end": 3.36
+     },
+     {
+      "word": "slide",
+      "start": 3.36,
+      "end": 3.82
+     },
+     {
+      "word": "it",
+      "start": 3.82,
+      "end": 3.9
+     },
+     {
+      "word": "into",
+      "start": 3.9,
+      "end": 4.08
+     },
+     {
+      "word": "place",
+      "start": 4.08,
+      "end": 4.63
+     },
+     {
+      "word": "nice",
+      "start": 5.11,
+      "end": 5.61
+     },
+     {
+      "word": "and",
+      "start": 5.61,
+      "end": 5.76
+     },
+     {
+      "word": "slow",
+      "start": 5.76,
+      "end": 6.33
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "e",
+    "text": "Press softly, and blot it dry. And the little Spitfire is finished.",
+    "say": "Press softly, and blot it dry. And the little Spitfire is finished.",
+    "start": 25.69,
+    "end": 30.01,
+    "words": [
+     {
+      "word": "press",
+      "start": 0.0,
+      "end": 0.399
+     },
+     {
+      "word": "softly",
+      "start": 0.399,
+      "end": 0.864
+     },
+     {
+      "word": "and",
+      "start": 0.864,
+      "end": 1.13
+     },
+     {
+      "word": "blot",
+      "start": 1.13,
+      "end": 1.462
+     },
+     {
+      "word": "it",
+      "start": 1.462,
+      "end": 1.662
+     },
+     {
+      "word": "dry",
+      "start": 1.662,
+      "end": 1.927
+     },
+     {
+      "word": "and",
+      "start": 1.927,
+      "end": 2.193
+     },
+     {
+      "word": "the",
+      "start": 2.193,
+      "end": 2.459
+     },
+     {
+      "word": "little",
+      "start": 2.459,
+      "end": 2.924
+     },
+     {
+      "word": "spitfire",
+      "start": 2.924,
+      "end": 3.522
+     },
+     {
+      "word": "is",
+      "start": 3.522,
+      "end": 3.722
+     },
+     {
+      "word": "finished",
+      "start": 3.722,
+      "end": 4.32
+     }
+    ],
+    "estimated": true
+   }
+  ]
+ },
+ "o3d": {
+  "id": "o3d",
+  "duration": 13.91,
+  "phrases": [
+   {
+    "id": "a",
+    "text": "And there it is. Your Spitfire. Built slowly, and calmly, one little step at a time.",
+    "say": "And there it is. Your Spitfire. Built slowly, and calmly, one little step at a time.",
+    "start": 0.6,
+    "end": 6.66,
+    "words": [
+     {
+      "word": "and",
+      "start": 0.0,
+      "end": 0.303
+     },
+     {
+      "word": "there",
+      "start": 0.303,
+      "end": 0.758
+     },
+     {
+      "word": "it",
+      "start": 0.758,
+      "end": 0.985
+     },
+     {
+      "word": "is",
+      "start": 0.985,
+      "end": 1.212
+     },
+     {
+      "word": "your",
+      "start": 1.212,
+      "end": 1.591
+     },
+     {
+      "word": "spitfire",
+      "start": 1.591,
+      "end": 2.272
+     },
+     {
+      "word": "built",
+      "start": 2.272,
+      "end": 2.727
+     },
+     {
+      "word": "slowly",
+      "start": 2.727,
+      "end": 3.257
+     },
+     {
+      "word": "and",
+      "start": 3.257,
+      "end": 3.56
+     },
+     {
+      "word": "calmly",
+      "start": 3.56,
+      "end": 4.09
+     },
+     {
+      "word": "one",
+      "start": 4.09,
+      "end": 4.393
+     },
+     {
+      "word": "little",
+      "start": 4.393,
+      "end": 4.924
+     },
+     {
+      "word": "step",
+      "start": 4.924,
+      "end": 5.302
+     },
+     {
+      "word": "at",
+      "start": 5.302,
+      "end": 5.53
+     },
+     {
+      "word": "a",
+      "start": 5.53,
+      "end": 5.681
+     },
+     {
+      "word": "time",
+      "start": 5.681,
+      "end": 6.06
+     }
+    ],
+    "estimated": true
+   },
+   {
+    "id": "b",
+    "text": "Thank you for building along. Rest easy.",
+    "say": "Thank you for building along. Rest easy.",
+    "start": 8.16,
+    "end": 10.81,
+    "words": [
+     {
+      "word": "thank",
+      "start": 0.0,
+      "end": 0.36
+     },
+     {
+      "word": "you",
+      "start": 0.36,
+      "end": 0.46
+     },
+     {
+      "word": "for",
+      "start": 0.46,
+      "end": 0.61
+     },
+     {
+      "word": "building",
+      "start": 0.61,
+      "end": 0.99
+     },
+     {
+      "word": "along",
+      "start": 0.99,
+      "end": 1.48
+     },
+     {
+      "word": "rest",
+      "start": 1.78,
+      "end": 2.07
+     },
+     {
+      "word": "easy",
+      "start": 2.07,
+      "end": 2.64
+     }
+    ],
+    "estimated": false
+   }
+  ]
+ }
+}
