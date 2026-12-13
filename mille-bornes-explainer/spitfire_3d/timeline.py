@@ -39,9 +39,14 @@ def _o3d(tl):
 
 
 def load_all():
-    m2 = json.load(open(MAN2D)); m3 = json.load(open(MAN3D))
-    spec = [("sp00", SceneTimeline(m2["sp00"]), _sp00, NARR2D), ("sp01", SceneTimeline(m2["sp01"]), _sp01, NARR2D),
-            ("o3d", SceneTimeline(m3["o3d"]), _o3d, NARR3D)]
+    calm = os.environ.get("SPIT_AUDIO")            # e.g. "audio_calm": calm narration set (all three scenes)
+    if calm:
+        d = os.path.join(HERE, calm); m2 = m3 = json.load(open(os.path.join(d, "manifest.json")))
+        n2 = n3 = os.path.join(d, "narration")
+    else:
+        m2 = json.load(open(MAN2D)); m3 = json.load(open(MAN3D)); n2, n3 = NARR2D, NARR3D
+    spec = [("sp00", SceneTimeline(m2["sp00"]), _sp00, n2), ("sp01", SceneTimeline(m2["sp01"]), _sp01, n2),
+            ("o3d", SceneTimeline(m3["o3d"]), _o3d, n3)]
     out, f0 = [], 0
     for sid, tl, fn, nd in spec:
         n = int(round(tl.duration * FPS))

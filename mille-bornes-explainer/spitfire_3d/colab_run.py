@@ -3,7 +3,10 @@ Renders with Blender's own Python (`blender -b -P`), then overlays + encodes wit
 import os, subprocess, sys, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 BLENDER = os.environ.get("BLENDER", "blender")
-FPS, TOTAL = 24, 1055
+os.environ.setdefault("SPIT_AUDIO", "audio_calm_heart")      # calm narration set (voice af_heart)
+sys.path.insert(0, HERE)
+import timeline
+FPS, TOTAL = 24, timeline.load_all()["total"]
 
 def sh(*c): subprocess.run([str(x) for x in c], check=True)
 
@@ -29,6 +32,6 @@ if __name__ == "__main__":
     if mode == "preview":      # first 4 seconds: intro with tools and title
         render(0, 95, 8); encode(0, 95, "out/colab_preview.mp4")
     elif mode == "full":
-        render(0, TOTAL - 1, 12); encode(0, TOTAL - 1, "out/spitfire_3d_full_preview.mp4")
+        render(0, TOTAL - 1, 12); encode(0, TOTAL - 1, "out/spitfire_3d_calm_preview.mp4")
     else:
         sys.exit("usage: colab_run.py preview|full")
