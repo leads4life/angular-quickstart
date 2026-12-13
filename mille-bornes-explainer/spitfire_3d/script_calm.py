@@ -10,7 +10,7 @@ SCENES = [
         P("a", "Welcome. Today, we're going to build a little Spitfire, slowly, in a very relaxing way. Quiet, and calm, and unhurried.", pause=1.6),
         P("b", "On the table, we have our cutters, a craft knife, and a little cement. Nothing to rush. Nothing to worry about.", pause=1.3),
         P("c", "And three soft colours: light blue, olive green, and earth. Soft, and calm, and easy.", pause=1.4),
-        P("d", "This old sheet has hardly any words, so we'll read the drawings slowly, like a detective. And where it's only a best guess, I'll let you know. Now, let's begin.", pause=0.8),
+        P("d", "Now, let's begin.", pause=0.8),
     ]),
     dict(id="sp01", title="Steps 1-3", lead=0.6, tail=1.0, phrases=[
         P("b", "Let's begin with step one. Two wing panels, parts 13 and 12. Nice and slow.",
