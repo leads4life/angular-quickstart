@@ -27,6 +27,17 @@ deterministic builds (same inputs give the same output).
 - Render with Cycles on CPU with OpenImageDenoise, AgX view transform. Previews: 1280x720 at 4 to 12 samples. Final: 1920x1080.
 - Run long renders detached (`setsid nohup ...`) and make them resumable by reusing finished frames.
 
+## Ask before building
+Before any work beyond reading the PDF, ask the user these questions in one message and wait for the answers
+(offer a sensible default for each so they can reply "defaults"):
+1. Video length and structure: about 5 minutes for this kit alone, or a different target? Will it be joined with other kits?
+2. Voice and tone: calm female voice with soft step lead-ins (default), or something else?
+3. Look: painted-first on a cozy desk (default), or plain parts, or a reference image they will supply?
+4. Output: preview animatics only, or also the final render? Where will the final render run (Colab, another machine)?
+5. Anything to avoid or include (brand names, disclaimers, music, captions)?
+If an answer changes the plan, restate the plan in a few lines and get a yes before building. Ask again at
+each approval point (step list, look, each preview) instead of guessing.
+
 ## Pipeline
 1. **Read the PDF.** Render pages to images, list the steps, part numbers, paint and decal information. Show the user the step list and part list with your confidence per part before building.
 2. **Narration script.** Calm and hypnotic. Words only; no physical or breathing instructions. Soft step lead-ins ("Let's begin with step one", "And now, step two"). Short unhurried sentences. Scenes: intro, build steps in groups of about 4 to 5, paint and decals, reveal.
@@ -53,7 +64,7 @@ deterministic builds (same inputs give the same output).
 - Commit regularly. Do not open a pull request unless asked.
 
 ## Suggested order
-1. Read the PDF; show the step and part list.
+1. Read the PDF; ask the questions above; show the step and part list.
 2. Write and voice the narration; report durations only.
 3. Build the model and the intro scene; preview it and get the look approved.
 4. Build the remaining scenes, overlays and sound; preview each.
