@@ -148,16 +148,16 @@
      {
       "word": "blue",
       "start": 1.88,
-      "end": 2.23
+      "end": 2.22
      },
      {
       "word": "matt",
       "start": 2.27,
-      "end": 2.59
+      "end": 2.58
      },
      {
       "word": "olive",
-      "start": 2.59,
+      "start": 2.58,
       "end": 2.92
      },
      {
@@ -187,7 +187,7 @@
  },
  "sp01": {
   "id": "sp01",
-  "duration": 17.14,
+  "duration": 21.02,
   "phrases": [
    {
     "id": "b",
@@ -405,11 +405,81 @@
     "estimated": false
    },
    {
+    "id": "d2",
+    "text": "Tip: paint the pilot and the cockpit before you glue anything shut.",
+    "say": "Tip: paint the pilot and the cockpit before you glue anything shut.",
+    "start": 12.84,
+    "end": 16.32,
+    "words": [
+     {
+      "word": "tip",
+      "start": 0.0,
+      "end": 0.38
+     },
+     {
+      "word": "paint",
+      "start": 0.38,
+      "end": 0.78
+     },
+     {
+      "word": "the",
+      "start": 0.78,
+      "end": 0.85
+     },
+     {
+      "word": "pilot",
+      "start": 0.85,
+      "end": 1.32
+     },
+     {
+      "word": "and",
+      "start": 1.32,
+      "end": 1.53
+     },
+     {
+      "word": "the",
+      "start": 1.53,
+      "end": 1.59
+     },
+     {
+      "word": "cockpit",
+      "start": 1.59,
+      "end": 2.08
+     },
+     {
+      "word": "before",
+      "start": 2.08,
+      "end": 2.33
+     },
+     {
+      "word": "you",
+      "start": 2.33,
+      "end": 2.46
+     },
+     {
+      "word": "glue",
+      "start": 2.46,
+      "end": 2.68
+     },
+     {
+      "word": "anything",
+      "start": 2.68,
+      "end": 3.03
+     },
+     {
+      "word": "shut",
+      "start": 3.03,
+      "end": 3.47
+     }
+    ],
+    "estimated": false
+   },
+   {
     "id": "e",
     "text": "Step three. Drop the seat into the slot in the middle of the wing base.",
     "say": "Step three. Drop the seat into the slot in the middle of the wing base.",
-    "start": 12.94,
-    "end": 16.44,
+    "start": 16.82,
+    "end": 20.32,
     "words": [
      {
       "word": "step",
@@ -493,7 +563,7 @@
  },
  "sp02": {
   "id": "sp02",
-  "duration": 16.89,
+  "duration": 21.72,
   "phrases": [
    {
     "id": "a",
@@ -520,11 +590,11 @@
      {
       "word": "the",
       "start": 1.17,
-      "end": 1.24
+      "end": 1.25
      },
      {
       "word": "two",
-      "start": 1.24,
+      "start": 1.25,
       "end": 1.48
      },
      {
@@ -562,80 +632,170 @@
    },
    {
     "id": "b",
-    "text": "Brush a thin line of cement along the edge, then press the halves together.",
-    "say": "Brush a thin line of cement along the edge, then press the halves together.",
+    "text": "Tip: test-fit them first, with no glue, to be sure the edges meet cleanly.",
+    "say": "Tip: test-fit them first, with no glue, to be sure the edges meet cleanly.",
     "start": 4.58,
-    "end": 8.5,
+    "end": 8.83,
     "words": [
      {
-      "word": "brush",
+      "word": "tip",
       "start": 0.0,
-      "end": 0.31
+      "end": 0.32
      },
      {
-      "word": "a",
-      "start": 0.31,
-      "end": 0.37
+      "word": "test",
+      "start": 0.32,
+      "end": 0.74
      },
      {
-      "word": "thin",
-      "start": 0.37,
-      "end": 0.76
+      "word": "fit",
+      "start": 0.74,
+      "end": 0.87
      },
      {
-      "word": "line",
-      "start": 0.76,
-      "end": 0.95
-     },
-     {
-      "word": "of",
-      "start": 0.95,
+      "word": "them",
+      "start": 0.87,
       "end": 1.01
      },
      {
-      "word": "cement",
+      "word": "first",
       "start": 1.01,
       "end": 1.46
      },
      {
-      "word": "along",
-      "start": 1.46,
-      "end": 1.77
-     },
-     {
-      "word": "the",
-      "start": 1.77,
+      "word": "with",
+      "start": 1.74,
       "end": 1.9
      },
      {
-      "word": "edge",
+      "word": "no",
       "start": 1.9,
-      "end": 2.26
+      "end": 2.15
      },
      {
-      "word": "then",
-      "start": 2.55,
-      "end": 2.74
+      "word": "glue",
+      "start": 2.15,
+      "end": 2.54
      },
      {
-      "word": "press",
-      "start": 2.74,
-      "end": 3.01
+      "word": "to",
+      "start": 2.54,
+      "end": 2.66
+     },
+     {
+      "word": "be",
+      "start": 2.66,
+      "end": 2.77
+     },
+     {
+      "word": "sure",
+      "start": 2.77,
+      "end": 2.97
      },
      {
       "word": "the",
-      "start": 3.01,
-      "end": 3.09
+      "start": 2.97,
+      "end": 3.1
+     },
+     {
+      "word": "edges",
+      "start": 3.1,
+      "end": 3.5
+     },
+     {
+      "word": "meet",
+      "start": 3.5,
+      "end": 3.7
+     },
+     {
+      "word": "cleanly",
+      "start": 3.7,
+      "end": 4.24
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "b2",
+    "text": "Then brush a thin line of cement along the edge, and press the halves together.",
+    "say": "Then brush a thin line of cement along the edge, and press the halves together.",
+    "start": 9.28,
+    "end": 13.33,
+    "words": [
+     {
+      "word": "then",
+      "start": 0.0,
+      "end": 0.22
+     },
+     {
+      "word": "brush",
+      "start": 0.22,
+      "end": 0.55
+     },
+     {
+      "word": "a",
+      "start": 0.55,
+      "end": 0.6
+     },
+     {
+      "word": "thin",
+      "start": 0.6,
+      "end": 1.0
+     },
+     {
+      "word": "line",
+      "start": 1.0,
+      "end": 1.19
+     },
+     {
+      "word": "of",
+      "start": 1.19,
+      "end": 1.26
+     },
+     {
+      "word": "cement",
+      "start": 1.26,
+      "end": 1.72
+     },
+     {
+      "word": "along",
+      "start": 1.72,
+      "end": 2.03
+     },
+     {
+      "word": "the",
+      "start": 2.03,
+      "end": 2.16
+     },
+     {
+      "word": "edge",
+      "start": 2.16,
+      "end": 2.52
+     },
+     {
+      "word": "and",
+      "start": 2.8,
+      "end": 2.94
+     },
+     {
+      "word": "press",
+      "start": 2.94,
+      "end": 3.2
+     },
+     {
+      "word": "the",
+      "start": 3.2,
+      "end": 3.28
      },
      {
       "word": "halves",
-      "start": 3.09,
-      "end": 3.46
+      "start": 3.28,
+      "end": 3.59
      },
      {
       "word": "together",
-      "start": 3.46,
-      "end": 3.91
+      "start": 3.59,
+      "end": 4.04
      }
     ],
     "estimated": false
@@ -644,8 +804,8 @@
     "id": "c",
     "text": "Step five. Lower the fuselage onto the wing, right over the seat.",
     "say": "Step five. Lower the fuselage onto the wing, right over the seat.",
-    "start": 9.0,
-    "end": 12.87,
+    "start": 13.83,
+    "end": 17.7,
     "words": [
      {
       "word": "step",
@@ -680,16 +840,16 @@
      {
       "word": "the",
       "start": 2.21,
-      "end": 2.3
+      "end": 2.29
      },
      {
       "word": "wing",
-      "start": 2.3,
+      "start": 2.29,
       "end": 2.66
      },
      {
       "word": "right",
-      "start": 2.85,
+      "start": 2.86,
       "end": 3.18
      },
      {
@@ -714,8 +874,8 @@
     "id": "d",
     "text": "Press down gently, and the airframe is taking shape.",
     "say": "Press down gently, and the airframe is taking shape.",
-    "start": 13.32,
-    "end": 16.19,
+    "start": 18.15,
+    "end": 21.02,
     "words": [
      {
       "word": "press",
@@ -796,11 +956,11 @@
      {
       "word": "wings",
       "start": 1.07,
-      "end": 1.43
+      "end": 1.44
      },
      {
       "word": "and",
-      "start": 1.43,
+      "start": 1.44,
       "end": 1.55
      },
      {

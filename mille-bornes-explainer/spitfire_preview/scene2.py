@@ -4,7 +4,7 @@ import skia
 from engine import gfx
 from engine.gfx import Group, text, rrect, circle, paint, line, poly, W, H
 from engine.ease import prog, window, clamp, lerp, Track
-from scene import (mat, part, paths, draw_base, draw_wing, seat_plan, label, chip, ring, check, footer,
+from scene import (mat, part, paths, draw_base, draw_wing, seat_plan, label, chip, ring, check, footer, tip, pulse,
                    PANEL, PANEL_HI, BASE, INK, ACCENT, GOOD, CX, CY, S)
 
 FUS = "#8f9bb0"
@@ -32,6 +32,23 @@ def draw_fuselage_plan(c, a=1.0, shadow=0.0, tail=True):
     rrect(c, -19, -72, 38, 108, 16, "#10151f", 0.85 * a, stroke=3)
     line(c, -19, -20, 19, -20, "#10151f", 3, 0.6 * a); line(c, -19, 14, 19, 14, "#10151f", 3, 0.6 * a)
     circle(c, 0, -228, 15, "#2b3140", a)
+
+
+def _half(side):
+    r = skia.Path(); r.addRect(skia.Rect.MakeXYWH(-100 if side == "L" else 0, -300, 100, 700))
+    return skia.Op(fuselage_plan_path(), r, skia.PathOp.kIntersect_PathOp)
+
+
+def draw_half(c, side, fill, hi, a=1.0, shadow=0.0, canopy=True):
+    hp = _half(side)
+    part(c, hp, fill, hi, a, shadow=shadow)
+    if canopy:
+        c.save(); c.clipPath(hp, doAntiAlias=True)
+        rrect(c, -19, -72, 38, 108, 16, CANOPY, 0.9 * a)
+        rrect(c, -19, -72, 38, 108, 16, "#10151f", 0.85 * a, stroke=3)
+        line(c, -19, -20, 19, -20, "#10151f", 3, 0.6 * a); line(c, -19, 14, 19, 14, "#10151f", 3, 0.6 * a)
+        c.restore()
+    c.drawPath(hp, paint("#10151f", 0.85 * a, stroke=3))
 
 
 def side_path(flip=False):
@@ -153,8 +170,10 @@ class Fuse:
         self.dur = tl.duration
         T = {}
         T["l10"] = w("a", "ten"); T["l11"] = w("a", "eleven")
-        T["brush"] = w("b", "brush"); T["edge"] = w("b", "edge"); T["press"] = w("b", "press")
-        T["join"] = T["press"] + 0.1; T["joined"] = T["join"] + 0.9
+        T["dry"] = w("b", "test"); T["dryout"] = w("b", "cleanly") + 0.1
+        T["tip0"] = s("b"); T["tip1"] = tl.end("b")
+        T["brush"] = w("b2", "brush"); T["edge"] = w("b2", "edge"); T["press"] = w("b2", "press")
+        T["join"] = T["press"] + 0.1; T["joined"] = T["join"] + 0.7
         T["step5"] = s("c") - 0.2
         T["drop"] = w("c", "lower") + 0.3; T["land"] = T["drop"] + 1.0
         T["end"] = self.dur
@@ -162,54 +181,76 @@ class Fuse:
 
     def sfx(self):
         T = self.T
-        return [(0.2, "whoosh", -6), (T["l10"], "pop", -4), (T["l11"], "pop", -4), (T["brush"], "swish", -6, 21),
-                (T["join"] + 0.55, "thud", -3), (T["joined"] + 0.1, "ding", -6), (T["step5"] + 0.1, "whoosh", -6),
-                (T["drop"], "swish", -5, 22), (T["land"], "thud", -2), (T["land"] + 0.4, "ding", -3)]
+        return [(0.2, "whoosh", -6), (T["l10"], "pop", -4), (T["l11"], "pop", -4),
+                (T["dry"] + 0.55, "tick", -2), (T["dry"] + 0.7, "ding", -8), (T["dryout"], "swish", -6, 23),
+                (T["brush"], "swish", -6, 21), (T["join"] + 0.55, "thud", -3), (T["joined"] + 0.1, "ding", -6),
+                (T["step5"] + 0.1, "whoosh", -6), (T["drop"], "swish", -5, 22), (T["land"], "thud", -2),
+                (T["land"] + 0.4, "ding", -3)]
 
     def draw(self, c, t):
         T = self.T
         mat(c)
         z = 1.0 + 0.02 * (t / self.dur)
         c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2)
-        # ---------- step 4: side view clamshell
+        # ---------- step 4: top-down, the two halves slide together left-to-right
         a4 = window(t, 0.15, T["step5"] - 0.05, 0.3)
         if a4 > 0.01:
-            sp = side_path()
-            gap = Track([(0.2, 200.0), (0.8, 200.0, "out"), (T["join"], 200.0), (T["join"] + 0.8, 0.0, "in")])(t)
-            bob = math.sin(t * 2.4) * 5 if gap > 100 else 0
-            with Group(c, CX, CY + 40, 0, 1.2, a=a4):
-                # half 10 (near, lower)
-                with Group(c, 0, 0):
-                    part(c, sp, FUS, FUS_HI, 1.0, shadow=10)
-                    rrect(c, 40, -84, 100, 40, 14, CANOPY, 0.9); rrect(c, 40, -84, 100, 40, 14, "#10151f", 0.8, stroke=3)
-                    line(c, -440, 20, 440, 20, "#10151f", 2, 0.18)
-                # cement bead on the lower half's edge
+            F = 1.5
+            gk = Track([(0.2, 330.0), (0.9, 250.0, "out"), (T["dry"], 250.0), (T["dry"] + 0.7, 0.0, "inout"),
+                        (T["dryout"], 0.0), (T["dryout"] + 0.6, 250.0, "inout"), (T["join"], 250.0),
+                        (T["join"] + 0.7, 0.0, "in")])
+            g = gk(t)
+            bob = math.sin(t * 2.4) * 5 if g > 150 else 0
+            pl = 1 + pulse(t, T["join"] + 0.7)
+            with Group(c, CX, CY - 5, 0, F * pl, a=a4):
+                with Group(c, -g, bob):
+                    draw_half(c, "L", FUS, FUS_HI, 1.0, shadow=min(g, 120) * 0.12 + 6)
+                with Group(c, g, -bob):
+                    draw_half(c, "R", "#707c93", "#a8b4c7", 1.0, shadow=min(g, 120) * 0.12 + 6)
+                # tailplane appears once joined
+                # cement bead along the left half's inner edge
                 cp = prog(t, T["brush"], T["edge"] - T["brush"] + 0.2, "linear")
-                if cp > 0.01 and t < T["join"] + 0.6:
-                    for k in range(int(40 * cp)):
-                        x = -430 + k * 22
-                        circle(c, x, 6 + 0.012 * (x + 450) * 0, 5, "#fff3a8", 0.95 * window(t, T["brush"], T["join"] + 0.4, 0.1))
-                # half 11 (far, hovering above then closing)
-                with Group(c, 0, -gap + (bob if gap > 100 else 0) * 1.0, 0, 1.0, a=1.0):
-                    part(c, sp, "#6f7b91", "#a3afc2", 1.0, shadow=min(gap, 200) * 0.2)
-            # labels
+                if cp > 0.01 and t < T["join"] + 0.7:
+                    fade = window(t, T["brush"], T["join"] + 0.45, 0.1)
+                    for k in range(int(26 * cp)):
+                        y = -215 + k * 18
+                        circle(c, -g + 2, y, 3.6, "#fff3a8", 0.95 * fade)
+                # dry-fit glow on the seam
+                dg = window(t, T["dry"] + 0.6, T["dryout"] - 0.1, 0.12) * (1 - prog(t, T["dryout"] - 0.1, 0.1))
+                if dg > 0.01 and g < 4:
+                    line(c, 0, -222, 0, 248, GOOD, 8, 0.9 * dg)
+                # glue-contact flash when the halves close
+                fl = (t - (T["join"] + 0.7)) / 0.6
+                if 0 <= fl <= 1:
+                    line(c, 0, -225, 0, 250, "#ffffff", 12 * (1 - fl) + 2, 0.95 * (1 - fl))
+                    for k in range(9):
+                        yy = -200 + k * 52
+                        circle(c, 0, yy, 4 + 22 * fl, "#fff3a8", 0.7 * (1 - fl), stroke=3)
+                if t >= T["join"] + 0.7:
+                    line(c, 0, -225, 0, 250, "#10151f", 2, 0.35)
+                    for sg in (-1, 1):
+                        e = skia.Path(); e.addOval(skia.Rect.MakeXYWH(sg * 70 - 55, 200, 110, 40))
+                        part(c, e, PANEL, PANEL_HI, 1.0)
+                    draw_half(c, "L", FUS, FUS_HI, 1.0); draw_half(c, "R", "#707c93", "#a8b4c7", 1.0)
+                    line(c, 0, -225, 0, 250, "#10151f", 2, 0.35)
+            # inward arrows while apart
+            if g > 120:
+                ga = clamp((g - 120) / 60) * window(t, 0.9, T["join"] + 0.2, 0.2)
+                for sg in (-1, 1):
+                    xs = CX + sg * 250
+                    line(c, xs, CY, xs - sg * 120, CY, ACCENT, 7, ga * 0.9)
+                    c.drawPath(poly([(xs - sg * 120, CY - 20), (xs - sg * 120, CY + 20), (xs - sg * 152, CY)]), paint(ACCENT, ga))
             la = window(t, T["l10"], T["join"] + 0.2, 0.2)
-            hy = CY + 40 - 200 * 1.2 + 0
-            gap_now = Track([(0.2, 200.0), (0.8, 200.0, "out"), (T["join"], 200.0), (T["join"] + 0.8, 0.0, "in")])(t)
-            label(c, CX - 300, CY + 40 + 20 * 1.2, CX - 520, CY + 330, "10", prog(t, T["l10"], 0.3, "back") * la)
-            label(c, CX + 250, CY + 40 - gap_now * 1.2 - 10 * 1.2, CX + 560, CY - 330, "11", prog(t, T["l11"], 0.3, "back") * la)
-            if gap_now > 100:
-                ga = clamp((gap_now - 100) / 60) * window(t, T["brush"] + 0.5, T["join"] + 0.1, 0.2)
-                line(c, CX - 180, CY - 180, CX - 180, CY - 50, ACCENT, 6, ga * 0.9)
-                c.drawPath(poly([(CX - 198, CY - 62), (CX - 162, CY - 62), (CX - 180, CY - 30)]), paint(ACCENT, ga))
-            ring(c, CX, CY + 40, t, T["join"] + 0.75, "#ffffff", 60, 360)
+            label(c, CX - g * F - 25, CY + 150, CX - 520, CY + 330, "10", prog(t, T["l10"], 0.3, "back") * la)
+            label(c, CX + g * F + 25, CY + 150, CX + 520, CY + 330, "11", prog(t, T["l11"], 0.3, "back") * la)
+            ring(c, CX, CY, t, T["join"] + 0.7, "#ffffff", 60, 380)
             if T["joined"] < t < T["step5"]:
-                check(c, CX, CY - 300, t, T["joined"] + 0.1)
+                check(c, CX + 330, CY - 250, t, T["joined"] + 0.1)
         # ---------- step 5: plan view, fuselage lowers onto wing assembly
         a5 = prog(t, T["step5"] + 0.1, 0.5, "out")
         if a5 > 0.01:
             h = Track([(T["step5"] + 0.3, 220.0), (T["step5"] + 0.9, 220.0), (T["drop"], 220.0), (T["land"], 0.0, "in")])(t)
-            with Group(c, CX, CY, 0, S, a=a5):
+            with Group(c, CX, CY, 0, S * (1 + pulse(t, T["land"])), a=a5):
                 draw_base(c)
                 with Group(c, 0, -21):
                     seat_plan(c, 1.0, 1.0)
@@ -226,6 +267,7 @@ class Fuse:
             if t > T["land"] + 0.3:
                 check(c, CX + 330, CY - 250, t, T["land"] + 0.35)
         c.restore()
+        tip(c, window(t, T["tip0"], T["tip1"], 0.25), "Test-fit first, glue second")
         chip(c, window(t, 0.2, T["step5"], 0.25), 4, "Join the fuselage halves")
         chip(c, window(t, T["step5"] + 0.3, self.dur - 0.1, 0.25), 5, "Fuselage onto the wings")
         dots(c, t, [-1, -1, -1, T["joined"] + 0.1, T["land"]])

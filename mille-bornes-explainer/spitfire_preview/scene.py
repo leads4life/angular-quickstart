@@ -183,6 +183,7 @@ class Scene:
         T["l9"] = w("d", "seat"); T["l8"] = w("d", "eight")
         T["drop2"] = w("d", "into"); T["land2"] = T["drop2"] + 0.8
         T["step3"] = s("e") - 0.15
+        T["tip0"] = s("d2"); T["tip1"] = tl.end("d2")
         T["seatup"] = w("e", "drop")
         T["slot"] = w("e", "slot")
         T["drop3"] = w("e", "middle") - 0.25; T["land3"] = T["drop3"] + 0.8
@@ -227,7 +228,7 @@ class Scene:
                            (T["drop1"] - 0.05, 190.0), (T["land1"], 0.0, "in")])
             h = hover(t)
             pre = t < T["lift"] - 0.3
-            with Group(c, CX + dx, CY + dy, 0, S * sc, a=al):
+            with Group(c, CX + dx, CY + dy, 0, S * sc * (1 + pulse(t, T["land1"]) + pulse(t, T["land3"])), a=al):
                 glow = window(t, T["slot"], T["land3"], 0.2) if t > T["step3"] else 0.0
                 draw_base(c, glow=glow)
                 # seat dropped in during step 3
@@ -308,6 +309,7 @@ class Scene:
                                    (T["step2"] + 0.3, T["step3"], 2, "Pilot into seat"),
                                    (T["step3"] + 0.3, self.dur - 0.1, 3, "Seat into wing base")):
             chip(c, window(t, t0, t1, 0.25), n, title)
+        tip(c, window(t, T["tip0"], T["tip1"], 0.25), "Paint the pilot and cockpit before gluing")
         # progress dots
         for i in range(5):
             done = [T["land1"], T["land2"], T["land3"], 1e9, 1e9][i]
@@ -329,6 +331,25 @@ class Scene:
                     line(c, fx - 200 - k * 70, 760 + (k - 2) * 26, fx - 120 - k * 70, 760 + (k - 2) * 26, "#ffffff", 5, 0.25)
         # footer
         footer(c)
+
+
+def tip(c, a, msg):
+    """Beginner tip pill along the bottom of the mat."""
+    if a <= 0.01:
+        return
+    w = gfx.text_width(msg, 30, "extrabold") + 200
+    with Group(c, W / 2, 950 + 16 * (1 - a), 0, 1, a=a):
+        gfx.shadow_rrect(c, -w / 2, -36, w, 72, 36, 0.45, 12, 6)
+        rrect(c, -w / 2, -36, w, 72, 36, "#fbf7ee")
+        rrect(c, -w / 2 + 8, -28, 96, 56, 28, ACCENT)
+        text(c, "TIP", -w / 2 + 56, 0, 28, INK, "black", tracking=3)
+        text(c, msg, -w / 2 + 116, 0, 30, INK, "extrabold", align="left")
+
+
+def pulse(t, t0):
+    """Small settle bounce after a part lands (scale offset)."""
+    d = t - t0
+    return 0.022 * math.exp(-d * 9) * math.sin(d * 28) if d >= 0 else 0.0
 
 
 def footer(c):
