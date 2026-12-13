@@ -96,6 +96,20 @@ class World3D:
         sc = bpy.context.scene
         sc.render.engine = "CYCLES"
         sc.cycles.device = "CPU"; sc.cycles.samples = samples; sc.cycles.use_denoising = True
+        if os.environ.get("SPIT_GPU"):
+            try:
+                pr = bpy.context.preferences.addons["cycles"].preferences
+                for kind in ("OPTIX", "CUDA"):
+                    try:
+                        pr.compute_device_type = kind; pr.get_devices()
+                        if any(d.type == kind for d in pr.devices):
+                            for d in pr.devices:
+                                d.use = d.type == kind
+                            sc.cycles.device = "GPU"; print("cycles device:", kind); break
+                    except Exception:
+                        continue
+            except Exception as e:
+                print("GPU setup failed, using CPU:", e)
         try:
             sc.cycles.denoiser = "OPENIMAGEDENOISE"
         except Exception:
