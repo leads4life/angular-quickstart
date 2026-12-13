@@ -85,9 +85,26 @@ Headless Blender: use the PyPI `bpy` wheel in a venv (needs the Python version i
 ## Stage 5: sound, captions, mix
 Build the chosen effects and music, mix under the voice, normalize with ffmpeg loudnorm to the chosen target with true peak at or below -1 dBTP. Generate an SRT from the alignment and check it against the narration text.
 
-## Stage 6: previews, then final
-Previews: a low-quality animatic per scene (every few frames, low samples, with overlays and sound). Inspect several frames of each, send the clip to the user with an honest note on what you checked, and follow their chosen review cadence. Delete a scene's preview frames after any look change, because old frames are reused.
-Final: render at the chosen resolution on the chosen machine. For Colab, package a zip of code, assets and audio with a notebook that has an unzip-and-hash check, a one-scene test cell, a preview cell and a full-render cell.
+## Stage 6: previews, stitched animatic, Colab package
+The production runs through fixed gates. Do not skip ahead; stop at each gate and wait for the user's approval.
+
+**Gate A: look test.** One still (or a few seconds) in the agreed style. Approve before building scenes.
+**Gate B: scene previews at manageable points.** Split the video into scenes of about 30 to 60 seconds, grouped into chapters
+(roughly 3 to 8 scenes per chapter). For each scene render a low-quality animatic (every few frames, low samples, overlays and sound mixed in).
+Inspect several frames of each, send the clip with an honest note on what you checked and what you did not, and follow the
+user's chosen review cadence (every scene, every chapter, or only the key ones). Say how long each preview takes so the user can plan.
+Delete a scene's preview frames after any look change, because old frames are reused.
+**Gate C: stitched full animatic.** Join all approved scene previews, with the bridges or transitions, into ONE continuous
+animatic with the full soundtrack. Check the joins (no jumps in picture or sound), the total duration against the plan, captions, and loudness
+numbers. Send it for a full-length review.
+**Gate D: production package for Colab.** Build one zip with the code, assets, fonts, audio, the final settings and a notebook. The notebook must have:
+an unzip-and-hash check (every file verified against a manifest), an environment cell that installs headless Blender or the needed libraries,
+a one-scene test cell, a short preview cell, and a full-render cell with progress and resume (reuse finished frames; write output to a path the user can download).
+Also give: the expected frame count and rough render time, a list of what was tested here and what was not (for example the Colab install
+and GPU use), and exact steps for the user to upload and run. Test the zip here: integrity check, manifest check, load every scene's timeline,
+render and encode one frame from the unzipped copy. Rebuild the zip after any change; never send a zip that predates approved changes.
+**Gate E: final.** After the user runs the Colab render, help verify the output (duration, resolution, loudness, captions, a frame
+sample from every chapter) and deliver the final files plus the title, description with chapters, and tags if asked.
 Run long renders detached (`setsid nohup ...`) and make them resumable.
 
 ## Working method
