@@ -47,10 +47,10 @@ def build_airframe(paint=True):
     parts = {}
     # fuselage (part 10+11 joined), a long ellipsoid tapering into the tail
     fus = S3.ellipsoid("fuselage", (0.066, 0.44, 0.070), (0, 0.02, 0.075), body_m, parent=af)
-    tail = S3.ellipsoid("tail_cone", (0.040, 0.46, 0.042), (0, -0.60, 0.095), body_m, rot=(math.radians(-3), 0, 0), parent=af)
+    tail = S3.ellipsoid("tail_cone", (0.042, 0.36, 0.044), (0, -0.44, 0.092), body_m, rot=(math.radians(-3), 0, 0), parent=af)
     nose = S3.ellipsoid("nose", (0.060, 0.12, 0.062), (0, 0.42, 0.072), body_m, parent=af)
-    fin = S3.ellipsoid("fin", (0.008, 0.10, 0.11), (0, -0.92, 0.19), body_m, rot=(math.radians(-14), 0, 0), parent=af)
-    tp = [S3.ellipsoid("tailplane", (0.17, 0.065, 0.008), (sx * 0.15, -0.90, 0.115), body_m, parent=af) for sx in (-1, 1)]
+    fin = S3.ellipsoid("fin", (0.008, 0.09, 0.10), (0, -0.74, 0.17), body_m, rot=(math.radians(-14), 0, 0), parent=af)
+    tp = [S3.ellipsoid("tailplane", (0.15, 0.06, 0.008), (sx * 0.13, -0.72, 0.105), body_m, parent=af) for sx in (-1, 1)]
     canopy = S3.ellipsoid("canopy", (0.040, 0.13, 0.036), (0, 0.04, 0.142), glass, parent=af)
     parts["fuselage"] = [fus, tail, nose, fin] + tp
     parts["canopy"] = [canopy]
@@ -69,12 +69,12 @@ def build_airframe(paint=True):
     for sx in (-1, 1):
         g = bpy.data.objects.new("gear", None); bpy.context.collection.objects.link(g); g.parent = af
         g.location = (sx * 0.205, 0.02, 0.0)
-        S3.cyl("leg", 0.010, 0, (0, 0, 0.060), (0, 0, 0.034), leg, parent=g)
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.026, minor_radius=0.011, location=(0, 0, 0.0), major_segments=48, minor_segments=24,
+        S3.cyl("leg", 0.010, 0, (0, 0, 0.040), (0, 0, -0.035), leg, parent=g)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.026, minor_radius=0.011, location=(0, 0, -0.040), major_segments=48, minor_segments=24,
                                          rotation=(0, math.radians(90), 0))
-        t = bpy.context.active_object; t.location = (0, 0, 0.0); t.data.materials.append(rubber); S3.smooth(t); t.parent = g
+        t = bpy.context.active_object; t.location = (0, 0, -0.040); t.data.materials.append(rubber); S3.smooth(t); t.parent = g
         w = bpy.data.objects.new("wheel", None); bpy.context.collection.objects.link(w); w.parent = g
-        t.parent = w; hb = S3.cyl("hubcap", 0.016, 0, (sx * -0.0, 0, 0), (0, 0, 0), hub, parent=w)
+        t.parent = w; hb = S3.cyl("hubcap", 0.016, 0, (-0.012, 0, -0.040), (0.012, 0, -0.040), hub, parent=w)
         gear[sx] = (g, w, t)
     parts["gear"] = gear
     af.location = (0, 0, LIFT)

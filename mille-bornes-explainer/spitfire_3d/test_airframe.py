@@ -21,6 +21,11 @@ for o in bpy.data.objects:
 W.sg.location.z += airframe.LIFT; W.pilot.location.z += airframe.LIFT
 out = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else "out/af"
 os.makedirs(out, exist_ok=True)
-shots = {"hero": (-0.9, -1.55, 0.75, 0.0, -0.1, 0.1), "side": (-1.9, -0.2, 0.45, 0.0, -0.1, 0.1), "top": (0.0, -0.8, 2.3, 0.0, -0.1, 0.0)}
+shots = {"hero": (-0.9, -1.55, 0.75, 0.0, -0.1, 0.1), "side": (-1.9, -0.2, 0.45, 0.0, -0.1, 0.1)}
 for k, v in shots.items():
     W.set_cam(v); W.sc.render.filepath = os.path.abspath(f"{out}/{k}.png"); bpy.ops.render.render(write_still=True)
+bpy.context.view_layer.update()
+for o in bpy.data.objects:
+    if o.name.startswith(("part7_wing", "part_1", "gear", "wheel", "fuselage", "airframe", "leg")):
+        print("ZDBG", o.name, tuple(round(v, 3) for v in o.matrix_world.translation))
+W.set_cam((0.0, -2.0, 0.12, 0.0, 0.0, 0.08)); W.sc.render.filepath = os.path.abspath(f"{out}/front.png"); bpy.ops.render.render(write_still=True)
