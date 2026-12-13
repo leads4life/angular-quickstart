@@ -1,0 +1,35 @@
+# Spitfire Mk II: full 3D guide plan
+
+Script: `script_full.py` (8 scenes, 454 spoken words, about 4 min of video with pauses and ASMR gaps). Nothing below has been built or rendered yet except steps 1-5 and the intro and outro.
+
+## Scene list
+| Scene | Content | 3D parts that already exist | New modelling needed |
+|---|---|---|---|
+| f00 Intro | tools, paints | yes | none |
+| f01 Steps 1-3 | wings, pilot, seat | yes | none |
+| f02 Steps 4-5 | fuselage halves, join | fuselage in 3D is one piece; split into halves | halves, top-down join, dry-fit |
+| f03 Steps 6-9 | small parts, underside, gear choice | no | parts 14-21, 26, upside-down turn |
+| f04 Steps 10-14 | wheels and legs | one wheel prop | wheel, leg, hub, tire (x2), gear-up |
+| f05 Steps 15-18 | canopy, propeller, spinner | propeller prop | canopy, spinner, parts 28/29, nose |
+| f06 Paint, decals | camouflage, decals | pots only | paint pass, decal slide-in |
+| f07 Outro | finished model | no | finished-model hero shot |
+
+## Things to check before final
+- The sheet does not name parts 14-21, 26. Narration uses numbers only. Confirm against the pictures.
+- Step 14 (B) and step 9 (A/B) are read as wheels-up and wheels-down options. The "?" icon means optional.
+- "No cement" icon appears on steps 10, 12 and 17 (wheels, propeller parts). The script says so.
+- Kit is H-50. The camouflage pattern is read from the top-view diagram.
+
+## Render budget (honest numbers)
+Measured here: 1280x720, 12 samples, CPU, 4 cores, about 6-10 s per frame.
+| Setting | Frames (4 min, 24 fps) | Estimated time on this machine |
+|---|---|---|
+| 720p | about 5,800 | about 10-16 hours |
+| 1080p | about 5,800 | about 25-36 hours (2.25x pixels, my estimate) |
+A GPU would be much faster. The overlay is hard-coded to 1280x720, so 1080p needs the overlay scaled too. That is a small change but not made yet.
+
+## Order of work
+1. Model steps 6-18 parts and write their poses.
+2. Generate narration audio from `script_full.py` and align it.
+3. Add foley events for new steps.
+4. Test frames for every new scene, then the full render.
