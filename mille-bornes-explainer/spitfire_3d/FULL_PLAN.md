@@ -43,3 +43,13 @@ Relaxing words only: no body or breathing instructions (no "take a breath", "dro
 ## Bridge between kits (20-minute compilation)
 Decision: a plain fade, with a short generic line over it (`script_bridge.py`, about 10 s). It says nothing about the next kit, since we
 don't know what's next. No separate bridge scene and no per-kit box prop. Relaxing words only; no body or breathing instructions.
+
+## Reveal scene (final outro, `o3d` in the full video)
+Rewards the viewer with the finished model. Built after steps 6-18 and paint/decals, because it needs the final airframe.
+- Finished painted model on the mat: wheels, canopy, mast, propeller with spinner, decals, in the warm lamp light.
+- Camera: one slow steady orbit (about 10 s) while the narration says "And there it is. Your Spitfire. Built slowly, and calmly,
+  one little step at a time.", then settles on a front-three-quarter hero shot for "Thank you for building along. Rest easy."
+- Sound: a soft bell at the reveal, same quiet style as the other foley; room tone continues under the tail.
+- Narration unchanged (`script_calm_full.py`, scene `o3d`, 13.9 s). Overlay: title card "YOUR SPITFIRE", no progress dots.
+- Build order: steps 6-9, 10-14, 15-18, paint and decals, then this reveal; then overlays and foley for each; then Colab render.
+Replaces the preview outro ("next time: wheels, propeller, decals"), which stays only in the 2-minute preview.
