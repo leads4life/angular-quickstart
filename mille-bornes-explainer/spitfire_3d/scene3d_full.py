@@ -112,7 +112,7 @@ class Full(S3.World3D):
             d = t - (t0 + dur)
             if d >= 0:
                 bounce = 0.006 * math.exp(-d * 10) * abs(math.sin(d * 22))
-            g.location.z = (1 - p) * 0.28 + bounce
+            g.location.z = (1 - p) * 0.12 + bounce
             g.rotation_euler.z = math.radians(spin * (1 - p))
 
     # ------------------------------------------------------------------ assembly states
@@ -156,7 +156,7 @@ class Full(S3.World3D):
             a = meta["anchors"]
             for side, sg in (("L", -1), ("R", 1)):
                 o = self.wing[side]; a["wing" + side] = self.proj((sg * 0.55 + o.location.x, 0, o.location.z + 0.02))
-            a["base"] = self.proj((0.0, -0.40, 0.04))
+            a["base"] = self.proj((0.0, -0.40, 0.04)); a["nose"] = self.proj((0.0, 0.37, 0.04))
             a["seat"] = self.proj((self.sg.location.x - 0.06, self.sg.location.y, self.sg.location.z + 0.02))
             a["pilot"] = self.proj((self.pilot.location.x, self.pilot.location.y, self.pilot.location.z + 0.19))
         else:
@@ -165,6 +165,7 @@ class Full(S3.World3D):
             self.place("fus", t, T["fus"] - 0.45); self.place("wheels", t, T["wheels"] - 0.45)
             self.place("prop", t, T["prop"] - 0.45); self.place("dec", t, T["dec"] - 0.45)
             self.set_cam(self.cam_outro(t)); bpy.context.view_layer.update()
+            meta["anchors"]["nose"] = self.proj((0.0, 0.37, 0.04))
             for k in ("fus", "wheels", "prop", "dec"):
                 meta["anchors"][k] = self.proj((self.items[k].location.x, ROW_Y, 0.0))
         bpy.context.view_layer.update()
@@ -184,6 +185,7 @@ def main():
     ap.add_argument("--w", type=int, default=1280); ap.add_argument("--h", type=int, default=720)
     ap.add_argument("--samples", type=int, default=12)
     ap.add_argument("--only", help="comma list of frames (test)")
+    ap.add_argument("--reuse", action="store_true", help="reuse old steps 1-3 frames (stale after look changes)")
     ap.add_argument("--meta-only", action="store_true", help="write overlay metadata for every frame, no rendering")
     a = ap.parse_args()
     G = timeline.load_all()
@@ -191,7 +193,7 @@ def main():
     os.makedirs(a.out, exist_ok=True); os.makedirs(a.meta, exist_ok=True)
     # reuse frames already rendered for steps 1-3
     old = os.path.join(HERE, "out", "frames"); s1 = G["scenes"][1]
-    for f in range(s1["n"]):
+    for f in (range(s1["n"]) if a.reuse else []):
         src = os.path.join(old, f"f{f:04d}.png"); dst = os.path.join(a.out, f"a{s1['f0'] + f:04d}.png")
         if os.path.exists(src) and not os.path.exists(dst):
             os.link(src, dst)

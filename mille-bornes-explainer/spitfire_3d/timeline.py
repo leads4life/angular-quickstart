@@ -18,6 +18,7 @@ def _sp01(tl):
              drop1=w("c", "onto"), step2=s("d") - 0.2, drop2=w("d", "into"), tip0=s("d2"), tip1=tl.end("d2"),
              step3=s("e") - 0.15, seatup=w("e", "drop"), slot=w("e", "slot"), drop3=w("e", "middle") - 0.25)
     T["l9"] = w("d", "seat"); T["l8"] = w("d", "eight")
+    T["drop3"] += 0.5     # land on the end of "...middle of the wing base"
     T["land1"] = T["drop1"] + 0.85
     T["land2"] = T["drop2"] + 0.8
     T["land3"] = T["drop3"] + 0.8

@@ -146,7 +146,7 @@ class World3D:
         mt.data.materials.append(m)
 
     def build_parts(self):
-        light = mat_plastic("light", (0.50, 0.53, 0.58), 0.36, 0.12, coat=0.05, panels=True)
+        light = mat_plastic("light", (0.29, 0.32, 0.37), 0.42, 0.12, spec=0.35, coat=0.0, panels=True)
         base = mat_plastic("base", (0.17, 0.19, 0.24), 0.42, 0.12, panels=True)
         dark = mat_plastic("dark", (0.05, 0.055, 0.07), 0.5, 0.05)
         olive = mat_plastic("olive", (0.13, 0.16, 0.07), 0.55, 0.1)
