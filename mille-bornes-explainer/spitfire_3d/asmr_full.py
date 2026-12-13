@@ -105,6 +105,74 @@ def outro_events(T):
     return ev
 
 
+def c03_events(T):
+    ev = []
+    for sx, k in ((-1, "l14"), (1, "l15")):
+        t0 = T[k] - 0.2
+        ev += [(t0, slide(0.6, 300 + sx), sx * 0.5, 0.45), (t0 + 0.95, click(301 + sx, 0.7), sx * 0.5, 0.85), (t0 + 1.0, tap(302 + sx), sx * 0.5, 0.5)]
+    for sx, k in ((-1, "l19"), (1, "l20")):
+        t0 = T[k] - 0.2
+        ev += [(t0, slide(0.5, 310 + sx), sx * 0.45, 0.4), (t0 + 0.85, tink(311 + sx, 3300 + 200 * sx), sx * 0.45, 0.6), (t0 + 0.86, tap(312 + sx), sx * 0.45, 0.35)]
+    ev += [(T["tip0"] + 0.2 + 0.5, tap(320), -0.7, 0.7), (T["sprue"] + 0.9, snip(321), -0.6, 0.9), (T["sprue"] + 1.0, tink(322, 3600), -0.6, 0.35),
+           (T["knife"] - 0.5 + 0.5, tap(323), -0.45, 0.6), (T["knife"] + 0.3, brush(0.5, 324), -0.5, 0.45)]
+    ev += [(T["s7"] + 0.2, slide(1.2, 325), 0.0, 0.4), (T["flip"] - 1.0, slide(2.4, 326), 0.0, 0.5), (T["flip"] + 1.35, thud_soft(327), 0.0, 0.55), (T["flip"] + 1.4, click(328, 0.6), 0.0, 0.5)]
+    for k, p in (("l17", 0.0), ("l21", 0.0), ("l26", -0.5), ("l16", -0.4), ("l18", 0.4)):
+        t0 = T[k] - 0.3
+        ev += [(t0, slide(0.5, 330 + int(T[k])), p, 0.35), (t0 + 0.85, click(331 + int(T[k]), 0.8), p, 0.8), (t0 + 0.9, tap(332 + int(T[k])), p, 0.45)]
+    ev += [(T["s9"] + 0.9, slide(2.3, 340), 0.0, 0.5), (T["s9"] + 3.15, thud_soft(341), 0.0, 0.4), (T["s9"] + 2.6, slide(1.3, 342), 0.0, 0.3),
+           (T["down"], tink(343, 2600), -0.3, 0.3), (T["up"], tink(344, 3000), 0.3, 0.3)]
+    return ev
+
+
+def c04_events(T):
+    ev = []
+    for sx, k, ti in ((-1, "l1", T["slide"] - 0.6), (1, "l4", T["slide2"] - 0.6)):
+        t0 = T[k] - 0.3
+        ev += [(t0 + 0.6, tap(350 + sx), 0.5, 0.7), (t0 + 0.9, slide(0.7, 351 + sx), 0.5, 0.4), (t0 + 1.55, click(352 + sx, 0.7), 0.5, 0.8),
+               (t0 + 1.9, slide(0.8, 353 + sx), 0.5, 0.35), (t0 + 2.65, click(354 + sx, 0.9), 0.5, 0.9), (t0 + 2.7, tink(355 + sx, 2900), 0.5, 0.4),
+               (ti, slide(1.3, 356 + sx), 0.0, 0.4), (ti + 1.28, click(357 + sx, 1.0), -sx * 0.25, 1.0), (ti + 1.33, tap(358 + sx), -sx * 0.25, 0.6)]
+    ev += [(T["roll"], rustle(1.4, 360), 0.5, 0.3)]
+    ev += [(T["s11"] - 1.8, slide(1.2, 361), 0.0, 0.4), (T["s11"] - 1.6, slide(2.3, 362), 0.0, 0.5), (T["s11"] + 0.65, thud_soft(363), 0.0, 0.55)]
+    ev += [(T["s14"] + 0.3, slide(2.2, 364), 0.0, 0.5), (T["s14"] + 2.55, thud_soft(365), 0.0, 0.45), (T["s14"] + 2.2, slide(1.3, 366), 0.0, 0.3)]
+    ev += [(T["tuck"] - 0.3, slide(1.3, 367), 0.0, 0.45), (T["tuck"] + 0.95, click(368, 0.6), 0.0, 0.7),
+           (T["tuck"] + 1.2, slide(1.2, 369), 0.0, 0.45), (T["tuck"] + 2.35, click(370, 0.9), 0.0, 0.8), (T["tuck"] + 2.4, tap(371), 0.0, 0.5)]
+    return ev
+
+
+def c05_events(T):
+    ev = []
+    t0 = T["canopy"] - 0.4
+    ev += [(t0, slide(1.0, 380), 0.0, 0.4), (t0 + 1.1, tink(381, 2300), 0.0, 0.55), (t0 + 1.1, click(382, 0.6), 0.0, 0.6)]
+    t0 = T["mast"] - 0.3
+    ev += [(t0, slide(0.8, 383), 0.2, 0.35), (t0 + 0.85, tink(384, 4200), 0.2, 0.55), (t0 + 0.88, tap(385), 0.2, 0.4)]
+    ev += [(T["dab"], rustle(0.3, 386), 0.0, 0.35)]
+    ev += [(T["s16"] - 0.3 + 0.8, tap(387), 0.5, 0.7), (T["spin"] - 0.3, slide(1.2, 388), 0.5, 0.4), (T["spin"] + 0.95, click(389, 0.8), 0.5, 0.9), (T["spin"] + 1.0, tink(390, 3300), 0.5, 0.4)]
+    for k in ("l28", "l29"):
+        t0 = T[k] - 0.3
+        ev += [(t0, slide(0.8, 391 + int(T[k])), 0.2, 0.35), (t0 + 0.9, click(392 + int(T[k]), 0.7), 0.2, 0.8), (t0 + 0.92, tink(393 + int(T[k]), 3700), 0.2, 0.4)]
+    ev += [(T["s18"] + 0.2, slide(2.6, 395), 0.0, 0.45), (T["nose"] + 0.3 + 0.9, click(396, 1.0), 0.0, 1.0), (T["nose"] + 1.25, thud_soft(397), 0.0, 0.4),
+           (T["nose"] + 1.2, rustle(1.4, 398), 0.0, 0.25), (T["done"], bell(784, 1.6), 0.0, 0.5)]
+    return ev
+
+
+def c06_events(T):
+    ev = []
+    for k, f in (("light", 2600), ("olive", 3000), ("earth", 3400)):
+        ev += [(T[k] - 0.5 + 0.5, tap(400 + f), 0.3, 0.7), (T[k] - 0.5 + 0.52, tink(401 + f, f), 0.3, 0.6)]
+    ev += [(T["tip0"] + 0.2 + 0.5, tap(405), -0.6, 0.6), (T["tip0"] + 1.2, brush(0.5, 406), -0.4, 0.4), (T["tip0"] + 2.6, brush(0.5, 407), -0.4, 0.4)]
+    ev += [(T["d0"], rustle(0.5, 408), -0.4, 0.4), (T["cut"], snip(409), -0.4, 0.8), (T["cut"] + 0.3, snip(410), -0.4, 0.7)]
+    for i, dt in enumerate((0.4, 2.4, 4.4)):
+        t0 = T["cut"] + dt
+        ev += [(t0, slide(0.6, 411 + i), -0.3, 0.35), (t0 + 0.8, rustle(0.25, 414 + i), -0.7, 0.45), (t0 + 1.4, slide(1.0, 417 + i), 0.0, 0.3), (t0 + 2.4, tap(420 + i), 0.0, 0.5)]
+    ev += [(T["press"] + 0.2, tap(423), 0.0, 0.4), (T["press"] + 1.2, tap(424), 0.0, 0.4), (T["blot"], rustle(0.5, 425), 0.0, 0.35), (T["done"], bell(880, 1.6), 0.0, 0.5)]
+    return ev
+
+
+def o3dr_events(T):
+    return [(0.3, slide(6.5, 430), 0.0, 0.18), (T["there"] + 0.1, bell(784, 1.8), 0.0, 0.6), (T["there"] + 0.25, bell(1175, 1.5), 0.0, 0.35),
+            (T["thanks"] + 0.05, bell(660, 2.2), 0.0, 0.5)]
+
+
 def voice(path):
     v = mix.load_24k_as_48k(path).astype(np.float64)
     v = v + 0.45 * lp(v, 220) - 0.15 * hp(v, 6500)
@@ -116,7 +184,10 @@ def build(out_path="out/asmr_full_soundtrack.wav"):
     dur = G["total"] / G["fps"]
     n = int((dur + 0.3) * SR)
     foley = np.zeros((n, 2), np.float32); vst = np.zeros((n, 2), np.float32)
-    fn = {"sp00": intro_events, "sp01": sp01_events, "sp02": sp02_events, "o3d": outro_events}
+    fn = {"sp00": intro_events, "sp01": sp01_events, "sp02": sp02_events, "c03": c03_events, "c04": c04_events, "c05": c05_events,
+          "c06": c06_events, "o3d": outro_events}
+    if any(sc["id"] == "c06" for sc in G["scenes"]):
+        fn["o3d"] = o3dr_events
     for sc in G["scenes"]:
         for t, snd, p, g in fn[sc["id"]](sc["T"]):
             put(foley, pan(snd * g, p), sc["start"] + t)

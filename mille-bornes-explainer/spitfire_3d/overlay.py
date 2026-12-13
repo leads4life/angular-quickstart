@@ -93,6 +93,48 @@ def tip(cv, a, msg):
     cv.text((x0 + 84, y), msg, "ExtraBold", 21, INK, a, anchor="lm", shadow=False)
 
 
+def counter(cv, a, n):
+    if a > 0.01:
+        cv.text((W - 120, 44), f"STEP {n} / 18", "Black", 20, (255, 255, 255), a)
+
+
+def callout(cv, a, msg, y=154, w=None):
+    if a <= 0.01:
+        return
+    w = w or (cv.tw(msg, "ExtraBold", 19) + 60)
+    cv.rrect((W / 2 - w / 2, y - 22, W / 2 + w / 2, y + 22), 22, CREAM, a)
+    cv.text((W / 2, y), msg, "ExtraBold", 19, INK, a, shadow=False)
+
+
+def plane_icon(cv, cx, cy, down, a):
+    """Tiny side-view plane for the wheels-down / wheels-up cards."""
+    cv.rrect((cx - 52, cy - 8, cx + 52, cy + 8), 8, (60, 90, 50), a)             # fuselage
+    cv.rrect((cx - 70, cy + 2, cx + 30, cy + 8), 3, (150, 170, 190), a)           # wing
+    cv.rrect((cx - 62, cy - 22, cx - 50, cy - 4), 3, (60, 90, 50), a)             # fin
+    cv.circle((cx + 56, cy), 4, (30, 30, 35), a)                                  # prop hub
+    if down:
+        cv.line((cx - 10, cy + 8), (cx - 10, cy + 22), (60, 60, 70), 3, a); cv.circle((cx - 10, cy + 25), 7, (20, 20, 24), a)
+        cv.line((cx + 14, cy + 8), (cx + 14, cy + 22), (60, 60, 70), 3, a); cv.circle((cx + 14, cy + 25), 7, (20, 20, 24), a)
+
+
+def choice_card(cv, x, label_, sub, down, a):
+    if a <= 0.01:
+        return
+    cv.rrect((x - 130, 470, x + 130, 610), 20, CREAM, a)
+    cv.circle((x - 100, 497), 16, ACC, a); cv.text((x - 100, 497), label_, "Black", 20, INK, a, shadow=False)
+    cv.text((x + 10, 497), sub, "ExtraBold", 19, INK, a, shadow=False)
+    plane_icon(cv, x, 553, down, a)
+
+
+def swatch(cv, x, y, nm, col, a):
+    if a <= 0.01:
+        return
+    w = cv.tw(nm, "ExtraBold", 17) + 64
+    cv.rrect((x - w / 2, y - 20, x + w / 2, y + 20), 20, CREAM, a)
+    cv.circle((x - w / 2 + 24, y), 11, col, a, outline=INK, width=2)
+    cv.text((x - w / 2 + 44, y), nm, "ExtraBold", 17, INK, a, anchor="lm", shadow=False)
+
+
 def footer(cv):
     cv.text((W / 2, H - 14), "Unofficial animated walkthrough · parts and steps follow Revell kit H-50 instructions · not affiliated with Revell",
             "Medium", 12, (255, 255, 255), 0.6)
@@ -160,6 +202,76 @@ def render_overlay(G, f, meta):
         if cm > 0.01:
             cv.rrect((W / 2 - 150, 132, W / 2 + 150, 176), 22, CREAM, cm)
             cv.text((W / 2, 154), "THIN LINE OF CEMENT", "ExtraBold", 19, INK, cm, shadow=False)
+    elif sc["id"] == "c03":
+        steps = ((T["s6"] - 0.2, T["s7"], 6, "Tailplanes and exhausts"), (T["s7"] + 0.2, T["s8"], 7, "Turn over, tail wheel"),
+                 (T["s8"] + 0.2, T["s9"], 8, "Underwing parts"), (T["s9"] + 0.2, T["dur"] - 0.1, 9, "Wheels down or up"))
+        for t0, t1, n, title in steps:
+            chip(cv, window(t, t0, t1, 0.25), n, title); counter(cv, window(t, t0, t1, 0.25), n)
+        bw = lambda t0, t1: window(t, t0, t1, 0.2) * prog(t, t0, 0.3, "back")
+        badge(cv, A["tpL"], 14, bw(T["l14"], T["l14"] + 2.6), off=(-60, -50)); badge(cv, A["tpR"], 15, bw(T["l15"], T["l15"] + 2.6), off=(60, -50))
+        badge(cv, A["stkL"], 19, bw(T["l19"], T["l19"] + 2.4), off=(-60, -50)); badge(cv, A["stkR"], 20, bw(T["l20"], T["l20"] + 2.4), off=(60, -50))
+        badge(cv, A["u17"], 17, bw(T["l17"], T["l17"] + 3.0), off=(60, -50)); badge(cv, A["u21"], 21, bw(T["l21"], T["l21"] + 3.0), off=(50, -50))
+        badge(cv, A["u26"], 26, bw(T["l26"], T["l26"] + 3.0), off=(-50, -50)); badge(cv, A["u16"], 16, bw(T["l16"], T["l16"] + 3.0), off=(-50, 50))
+        badge(cv, A["u18"], 18, bw(T["l18"], T["l18"] + 3.0), off=(50, 50))
+        tip(cv, window(t, T["tip0"], T["tip1"], 0.25), "Cut small parts slowly, then smooth the nub")
+        choice_card(cv, W / 2 - 160, "A", "WHEELS DOWN", True, window(t, T["down"] - 0.2, T["dur"] - 0.3, 0.3))
+        choice_card(cv, W / 2 + 160, "B", "WHEELS UP", False, window(t, T["up"] - 0.2, T["dur"] - 0.3, 0.3))
+    elif sc["id"] == "c04":
+        steps = ((T["s10"] - 0.2, T["s11"], 10, "Build a wheel"), (T["s11"] + 0.2, T["s12"], 11, "Leg into socket"),
+                 (T["s12"] + 0.2, T["s13"], 12, "Second wheel"), (T["s13"] + 0.2, T["s14"], 13, "Fit the other leg"),
+                 (T["s14"] + 0.2, T["dur"] - 0.1, 14, "Wheels up option"))
+        for t0, t1, n, title in steps:
+            chip(cv, window(t, t0, t1, 0.25), n, title); counter(cv, window(t, t0, t1, 0.25), n)
+        b = A.get("build")
+        if b:
+            bw = lambda t0, t1: window(t, t0, t1, 0.2) * prog(t, t0, 0.3, "back")
+            for (k, num, off) in (("l1", 1, (-70, -70)), ("l2", 2, (-95, 10)), ("l3", 3, (75, -30))):
+                badge(cv, b, num, bw(T[k], T["s11"] - 0.2), off=off)
+            for (k, num, off) in (("l4", 4, (-70, -70)), ("l5", 5, (-95, 10)), ("l6", 6, (75, -30))):
+                badge(cv, b, num, bw(T[k], T["s13"] - 0.2), off=off)
+            callout(cv, window(t, T["nocem"] - 0.2, T["roll"] - 0.2, 0.25), "NO CEMENT, SO IT CAN TURN", 154)
+            callout(cv, window(t, T["l6"], T["s13"] - 0.6, 0.25), "NO CEMENT", 154)
+        callout(cv, window(t, T["up"] + 3.0, T["tuck"] + 2.2, 0.3), "WHEELS UP: TUCKED AWAY", 154)
+    elif sc["id"] == "c05":
+        steps = ((T["s15"] - 0.2, T["s16"], 15, "Canopy and aerial mast"), (T["s16"] + 0.2, T["s17"], 16, "Spinner onto propeller"),
+                 (T["s17"] + 0.2, T["s18"], 17, "Shaft parts"), (T["s18"] + 0.2, T["dur"] - 0.1, 18, "Propeller into the nose"))
+        for t0, t1, n, title in steps:
+            chip(cv, window(t, t0, t1, 0.25), n, title); counter(cv, window(t, t0, t1, 0.25), n)
+        bw = lambda t0, t1: window(t, t0, t1, 0.2) * prog(t, t0, 0.3, "back")
+        badge(cv, A["canopy"], 22, bw(T["l22"], T["mast"] + 0.5), off=(-60, -40)); badge(cv, A["mast"], 25, bw(T["l25"], T["tip0"]), off=(60, -50))
+        tip(cv, window(t, T["tip0"], T["tip1"], 0.25), "A tiny dab of cement keeps clear parts clear")
+        if "prop" in A and t < T["s18"]:
+            badge(cv, A["spin"], 30, bw(T["l30"], T["s17"] - 0.3), off=(60, -60)); badge(cv, A["prop"], 27, bw(T["l27"], T["s17"] - 0.3), off=(-60, 40))
+        if t >= T["s17"] and t < T["s18"] + 0.5 and "nose" in A:
+            badge(cv, A["nose"], 28, bw(T["l28"], T["s18"]), off=(-60, -50)); badge(cv, A["nose"], 29, bw(T["l29"], T["s18"]), off=(60, -50))
+        callout(cv, window(t, T["spin2"] - 0.3, T["s18"] - 0.2, 0.25), "NO CEMENT, SO IT CAN SPIN", 154)
+        done = prog(t, T["done"], 0.5, "out")
+        if done > 0.01:
+            cv.rrect((W / 2 - 190, 132, W / 2 + 190, 176), 22, CREAM, done)
+            cv.circle((W / 2 - 160, 154), 14, GOOD, done); cv.text((W / 2 - 160, 154), "✓", "Black", 16, (255, 255, 255), done, shadow=False)
+            cv.text((W / 2 - 134, 154), "AIRFRAME COMPLETE", "ExtraBold", 19, INK, done, anchor="lm", shadow=False)
+    elif sc["id"] == "c06":
+        chip(cv, window(t, T["a0"] - 0.2, T["d0"] - 0.1, 0.25), "P", "Paint")
+        chip(cv, window(t, T["d0"] + 0.1, T["dur"] - 0.1, 0.25), "D", "Decals")
+        swatch(cv, W / 2 - 230, 650, "LIGHT BLUE", (84, 128, 168), window(t, T["light"] - 0.2, T["tip0"] - 0.2, 0.3))
+        swatch(cv, W / 2, 650, "OLIVE GREEN", (40, 60, 20), window(t, T["olive"] - 0.2, T["tip0"] - 0.2, 0.3))
+        swatch(cv, W / 2 + 230, 650, "EARTH", (92, 69, 33), window(t, T["earth"] - 0.2, T["tip0"] - 0.2, 0.3))
+        tip(cv, window(t, T["tip0"], T["tip1"], 0.25), "Paint parts on the sprue, where you can")
+        callout(cv, window(t, T["cut"] - 0.2, T["dip"] - 0.2, 0.25), "CUT EACH DECAL OUT", 154)
+        callout(cv, window(t, T["dip"] - 0.2, T["slide"] - 0.2, 0.25), "DIP IN WATER", 154)
+        callout(cv, window(t, T["slide"] - 0.2, T["press"] - 0.2, 0.25), "SLIDE INTO PLACE", 154)
+        callout(cv, window(t, T["press"] - 0.2, T["done"] - 0.2, 0.25), "PRESS SOFTLY, BLOT DRY", 154)
+    elif sc["id"] == "o3d" and "there" in T:
+        ta = window(t, 0.2, T["a1"] + 1.0, 0.4)
+        if ta > 0.01:
+            cv.rrect((0, 56, W, 168), 0, (11, 15, 24), 0.45 * ta)
+            cv.text((W / 2, 100), "YOUR SPITFIRE", "Black", 50, (255, 255, 255), ta)
+            cv.text((W / 2, 146), "SUPERMARINE SPITFIRE Mk II  ·  REVELL KIT H-50", "ExtraBold", 20, ACC, ta)
+        th = prog(t, T["thanks"], 0.6, "out")
+        if th > 0.01:
+            cv.rrect((0, 0, W, H), 0, (11, 15, 24), 0.55 * th)
+            cv.text((W / 2, 330), "THANKS FOR BUILDING ALONG", "Black", 50, (255, 255, 255), th)
+            cv.text((W / 2, 392), "REST EASY", "ExtraBold", 26, ACC, th * prog(t, T["thanks"] + 0.4, 0.6))
     else:
         rows = ["Upper wing panels", "Pilot into seat", "Seat into wing base", "Fuselage halves", "Fuselage onto wing"]
         ra = window(t, 0.1, T["nxt"] - 0.15, 0.3)

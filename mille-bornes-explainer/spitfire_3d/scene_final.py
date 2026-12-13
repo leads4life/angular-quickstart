@@ -68,6 +68,13 @@ class Final(S45.All):
     def W(self, local):
         v = self.pl.matrix_world @ Vector(local); return self.proj((v.x, v.y, v.z))
 
+    def anc(self, key, local_pt):
+        """Overlay anchor given as a plane-local point; projected after the camera for this frame is set."""
+        self._anc[key] = (local_pt, False)
+
+    def ancw(self, key, world_pt):
+        self._anc[key] = (world_pt, True)
+
     def hide_new(self):
         for o in self.nv.values(): self.vis(o, False)
         for k in ("p1", "p2", "p3", "cut", "knife", "dec"): self._set_vis(self.items[k], False)
@@ -198,8 +205,12 @@ class Final(S45.All):
                 pv = self.piv[side]; pv.rotation_euler = (0, 0, 0); pv.location = (0, 0, SEAM_Z)
             self.hide_new()
             meta = dict(scene=sid, t=round(t, 4), anchors={})
+            self._anc = {}
             getattr(self, "pose_" + sid)(t, self.TS[sid], meta["anchors"])
             bpy.context.view_layer.update()
+            for k, (pt, world) in self._anc.items():          # project now that the camera and plane are in place
+                p = Vector(pt) if world else self.pl.matrix_world @ Vector(pt)
+                meta["anchors"][k] = self.proj((p.x, p.y, p.z))
             return meta
         self.pl.location = (0, 0, 0); self.pl.rotation_euler = (0, 0, 0)
         self.hide_new()
@@ -237,10 +248,10 @@ class Final(S45.All):
         self.fly("u16", (-0.30, 0.10, 0), t, T["l16"] - 0.3, 0.8, off=(0, 0, 0.28))
         self.fly("u18", (0.30, 0.10, 0), t, T["l18"] - 0.3, 0.8, off=(0, 0, 0.28))
         # anchors
-        A["tpL"] = self.W((-0.15, -0.72, 0.11)); A["tpR"] = self.W((0.15, -0.72, 0.11))
-        A["stkL"] = self.W((-0.063, 0.40, 0.09)); A["stkR"] = self.W((0.063, 0.40, 0.09))
-        A["u17"] = self.W((0, 0.40, 0.0)); A["u21"] = self.W((0, -0.70, 0.03)); A["u26"] = self.W((-0.42, -0.02, 0.0))
-        A["u16"] = self.W((-0.30, 0.10, 0.0)); A["u18"] = self.W((0.30, 0.10, 0.0))
+        self.anc("tpL", (-0.15, -0.72, 0.11)); self.anc("tpR", (0.15, -0.72, 0.11))
+        self.anc("stkL", (-0.063, 0.40, 0.09)); self.anc("stkR", (0.063, 0.40, 0.09))
+        self.anc("u17", (0, 0.40, 0.0)); self.anc("u21", (0, -0.70, 0.03)); self.anc("u26", (-0.42, -0.02, 0.0))
+        self.anc("u16", (-0.30, 0.10, 0.0)); self.anc("u18", (0.30, 0.10, 0.0))
         # camera
         cam = Track([
             (0.0, (-0.80, -1.55, 0.80, 0.0, -0.55, 0.10)),
@@ -305,6 +316,7 @@ class Final(S45.All):
             # build: tyre sits first, hub slides in, leg lowers on top
             pt = prog(t, tb, 0.6, "in"); ph = prog(t, tb + 0.9, 0.7, "inout"); pg = prog(t, tb + 1.9, 0.8, "inout")
             g.matrix_world = Matrix.Translation(mat_xy + Vector((0, 0, 0.077)))
+            self.ancw("build", (mat_xy.x, mat_xy.y, 0.04))
             w["tire"].location = (0, 0, (1 - pt) * 0.15)
             w["hub"].location = ((1 - ph) * 0.12, 0, 0.0)
             w["leg"].location = (0, 0, (1 - pg) * 0.12)
@@ -328,7 +340,7 @@ class Final(S45.All):
             g.matrix_world = Matrix.Translation(pos) @ Euler((0, math.pi * q, 0), "XYZ").to_matrix().to_4x4()
             for k in ("leg", "tire", "hub"): w[k].location = (0, 0, 0)
             w["wh"].rotation_euler = (0, 0, 0)
-        A[f"wh{sx}"] = self.W(sock_local + Vector((0, 0, -0.040)))
+        self.anc(f"wh{sx}", sock_local + Vector((0, 0, -0.040)))
 
     # ------------------------------------------------------------------ c05: steps 15-18
     def pose_c05(self, t, T, A):
@@ -361,7 +373,7 @@ class Final(S45.All):
                 o.parent = self.pl
                 o.location = Vector((0, 0.545, 0.075)) + self.lo((0, 0, 0)) + Vector((0, d * (1 - prog(t, T[k] - 0.3, 0.9, "inout")), 0.0)) + \
                     Vector((0, 0, 0.10 * (1 - prog(t, T[k] - 0.3, 0.9, "inout"))))
-            A["prop"] = self.proj((pos.x, pos.y, 0.05)); A["spin"] = self.proj((pos.x, pos.y, 0.07))
+            self.ancw("prop", (pos.x, pos.y, 0.05)); self.ancw("spin", (pos.x, pos.y, 0.07))
         else:
             # step 18: the propeller travels to the nose, turning upright, and is pushed in; then a gentle spin
             for o in (sh, p28, p29): self.vis(o, True); o.parent = self.pl
@@ -378,9 +390,9 @@ class Final(S45.All):
             if q >= 1.0:
                 for o in (pr, sp): o.parent = self.pl; o.location = (0, 0.545 + 0.10 * (1 - prog(t, T["nose"] + 0.3, 0.9, "inout")), 0.075)
                 pr.rotation_euler = (0, spinr, 0); sp.rotation_euler = (0, spinr, 0)
-            A["prop"] = self.W((0, 0.545 + 0.12, 0.075))
-        A["canopy"] = self.W((0, 0.03, 0.26)); A["mast"] = self.W((0, -0.235, 0.23))
-        A["nose"] = self.W((0, 0.62, 0.075))
+            self.anc("prop", (0, 0.545 + 0.12, 0.075))
+        self.anc("canopy", (0, 0.03, 0.26)); self.anc("mast", (0, -0.235, 0.23))
+        self.anc("nose", (0, 0.62, 0.075))
         cam = Track([
             (0.0, (-0.60, -1.50, 0.95, 0.0, 0.0, 0.14)),
             (T["s15"] + 2.0, (-0.60, -1.50, 0.95, 0.0, 0.03, 0.15), "sine"),
@@ -441,8 +453,8 @@ class Final(S45.All):
             i = int(clamp(u, 0, 1.99)); x, y = tgt_seq[i]
             h = 0.03 + 0.02 * abs(math.sin(math.pi * (u % 1.0)))
             sw.matrix_world = Matrix.Translation((x, y - 0.04, h + 0.06)) @ Euler((math.radians(-35), 0, 0), "XYZ").to_matrix().to_4x4()
-        A["decal"] = self.W((-0.50, -0.02, 0.06)); A["decalR"] = self.W((0.50, -0.02, 0.06))
-        A["under"] = self.W((0.0, 0.0, 0.0))
+        self.anc("decal", (-0.50, -0.02, 0.06)); self.anc("decalR", (0.50, -0.02, 0.06))
+        self.anc("under", (0.0, 0.0, 0.0))
         cam = Track([
             (0.0, (-0.80, -1.30, 0.40, 0.0, 0.0, 0.10)),
             (T["b0"] - 0.2, (-0.80, -1.30, 0.40, 0.0, 0.0, 0.10), "sine"),
@@ -469,7 +481,7 @@ class Final(S45.All):
         self.set_plane(0.0, LIFT)
         self.set_cam((r * math.sin(ang), -r * math.cos(ang), z, 0.0, 0.0, 0.17))
         self.nv["prop"].rotation_euler = (0, math.radians(160) * prog(t, 0.0, T["a1"], "sine"), 0)
-        A["nose"] = self.W((0, 0.62, 0.075))
+        self.anc("nose", (0, 0.62, 0.075))
 
     def render_frame(self, frame, path):
         meta = self.pose_global(frame)
