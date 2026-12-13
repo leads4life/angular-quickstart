@@ -92,7 +92,7 @@ class Final(S45.All):
         hubm = M("hub2", (0.45, 0.46, 0.5), 0.3, 0.05)
         legm = M("leg2", (0.22, 0.24, 0.28), 0.4, 0.05)
         foam = M("foam", (0.62, 0.60, 0.55), 0.85, 0.3)
-        spinm = M("spin2", (0.05, 0.05, 0.06), 0.35, 0.05)
+        spinm = M("spin2", (0.05, 0.05, 0.06), 0.35, 0.05); palem = M("spinpale", (0.55, 0.62, 0.52), 0.35, 0.05); tipm = M("proptip", (0.85, 0.68, 0.08), 0.4, 0.05)
         sprm = M("sprue", (0.40, 0.42, 0.46), 0.5, 0.1)
         pl = self.pl
         # --- step 6: tailplanes (parts 14, 15) and exhaust stacks (19, 20)
@@ -101,7 +101,7 @@ class Final(S45.All):
             S3.ellipsoid("tailplane", (0.15, 0.06, 0.008), (0, 0, 0), camo, parent=g)
             g = self.grp(f"stk{sx}", (sx * 0.0, 0, 0), pl)
             for k in range(3):
-                S3.ellipsoid("stack", (0.008, 0.021, 0.008), (sx * 0.063, 0.34 + 0.05 * k, 0.088), rust, rot=(math.radians(-8), 0, 0), parent=g)
+                S3.ellipsoid("stack", (0.008, 0.021, 0.008), (sx * 0.053, 0.35 + 0.055 * k, 0.088), rust, rot=(math.radians(-8), 0, 0), parent=g)
         # --- step 7: tail wheel (21); steps 7-8: underwing parts 17, 26, 16, 18
         g = self.grp("tailwheel", (0, -0.70, 0.0), pl)
         S3.cyl("fork", 0.004, 0, (0, 0, 0.066), (0, 0, 0.040), legm, parent=g)
@@ -134,28 +134,39 @@ class Final(S45.All):
             hub = S3.cyl("hub", 0.016, 0, (-0.012, 0, 0), (0.012, 0, 0), hubm, parent=wh)
             self.wheel[sx] = dict(g=g, leg=leg, wh=wh, tire=tire, hub=hub)
         # --- step 15: canopy (22), aerial mast (25)
-        self.grp("canopy", (0, 0.03, 0.185), pl); S3.ellipsoid("glass", (0.048, 0.16, 0.10), (0, 0, 0), glass, parent=self.nv["canopy"])
+        self.grp("canopy", (0, 0.03, 0.155), pl); S3.ellipsoid("glass", (0.036, 0.135, 0.056), (0, 0, 0), glass, parent=self.nv["canopy"])
         g = self.grp("mast", (0, -0.22, 0.13), pl)
         S3.cyl("rod", 0.0035, 0, (0, 0, 0), (0, -0.015, 0.10), dark, parent=g)
         S3.ellipsoid("cap", (0.006, 0.006, 0.006), (0, -0.015, 0.10), steel, parent=g)
         # --- steps 16-18: propeller (27), spinner (30), shaft parts (28, 29)
-        g = self.grp("prop", (0, 0.545, 0.075), pl)
+        g = self.grp("prop", (0, 0.575, 0.075), pl)
         for k in range(3):
             a = math.radians(120 * k)
-            S3.ellipsoid("blade", (0.017, 0.012, 0.115), (math.sin(a) * 0.11, 0.0, math.cos(a) * 0.11), spinm, rot=(0, math.radians(14), a), seg=32, parent=g)
-        self.spinner = self.grp("spinner", (0, 0.545, 0.075), pl)
-        S3.ellipsoid("cone", (0.034, 0.075, 0.034), (0, 0.055, 0), spinm, seg=48, parent=self.spinner)
+            # radial in the x-z plane (about the nose axis Y), with a small pitch twist about the blade's own long axis
+            rot = (Euler((0, a, 0)).to_matrix() @ Euler((0, 0, math.radians(14))).to_matrix()).to_euler()
+            d = (math.sin(a), 0.0, math.cos(a))
+            S3.ellipsoid("blade", (0.017, 0.012, 0.115), (d[0] * 0.11, 0.0, d[2] * 0.11), spinm, rot=tuple(rot), seg=32, parent=g)
+            S3.ellipsoid("bladetip", (0.0175, 0.0125, 0.030), (d[0] * 0.200, 0.0, d[2] * 0.200), tipm, rot=tuple(rot), seg=24, parent=g)
+        self.spinner = self.grp("spinner", (0, 0.575, 0.075), pl)
+        S3.ellipsoid("cone", (0.034, 0.075, 0.034), (0, 0.055, 0), palem, seg=48, parent=self.spinner)
         S3.cyl("backplate", 0.040, 0, (0, -0.02, 0), (0, 0.005, 0), hubm, parent=g)
-        g = self.grp("shaft", (0, 0.545, 0.075), pl); S3.cyl("rod", 0.006, 0, (0, -0.02, 0), (0, 0.07, 0), steel, parent=g)
-        g = self.grp("p28", (0, 0.545, 0.075), pl); S3.cyl("d28", 0.014, 0, (0, 0.010, 0), (0, 0.020, 0), hubm, parent=g)
-        g = self.grp("p29", (0, 0.545, 0.075), pl); S3.cyl("d29", 0.011, 0, (0, 0.022, 0), (0, 0.030, 0), steel, parent=g)
+        g = self.grp("shaft", (0, 0.575, 0.075), pl); S3.cyl("rod", 0.006, 0, (0, -0.02, 0), (0, 0.07, 0), steel, parent=g)
+        g = self.grp("p28", (0, 0.575, 0.075), pl); S3.cyl("d28", 0.014, 0, (0, 0.010, 0), (0, 0.020, 0), hubm, parent=g)
+        g = self.grp("p29", (0, 0.575, 0.075), pl); S3.cyl("d29", 0.011, 0, (0, 0.022, 0), (0, 0.030, 0), steel, parent=g)
         # --- paint and decals: roundels (wing top L/R, fuselage side L), water dish
         rr = S3.mat_plastic("rr2", (0.5, 0.04, 0.05), 0.4, bump=0); ww = S3.mat_plastic("ww2", (0.8, 0.8, 0.78), 0.4, bump=0)
         bb = S3.mat_plastic("bb2", (0.04, 0.12, 0.4), 0.4, bump=0)
-        for name, rad in (("dl", 0.046), ("dr", 0.046), ("df", 0.024)):
+        yy = S3.mat_plastic("yy2", (0.85, 0.68, 0.06), 0.4, bump=0)
+        for name, rad in (("dl", 0.046), ("dr", 0.046), ("df", 0.026)):
             g = self.grp(name, (0, 0, 0))
-            for r, m, z in ((rad, bb, 0.0), (rad * 0.72, ww, 0.0006), (rad * 0.46, rr, 0.0012)):
+            rings = ((rad, bb, 0.0), (rad * 0.72, ww, 0.0006), (rad * 0.46, rr, 0.0012))
+            if name == "df": rings = ((rad * 1.30, yy, -0.0006),) + rings
+            for r, m, z in rings:
                 S3.cyl("ring", r, 0, (0, 0, z), (0, 0, z + 0.0016), m, parent=g)
+        g = self.grp("finflash", (0, -0.70, 0.20), pl)
+        for sx in (-1, 1):
+            for k, m in enumerate((bb, ww, rr)):
+                S3.box("stripe", (0.0022, 0.022, 0.12), (sx * 0.0112, 0.030 - 0.022 * k - 0.0, -0.01), m, 0.0004, rot=(math.radians(-10), 0, 0), parent=g)
         g = self.grp("dish", (-0.95, -0.33, 0.0))
         S3.cyl("bowl", 0.07, 0, (0, 0, 0.0), (0, 0, 0.022), M("dish", (0.82, 0.82, 0.85), 0.2, 0.0, coat=0.4), parent=g)
         S3.cyl("water", 0.062, 0, (0, 0, 0.0215), (0, 0, 0.0232), M("water", (0.4, 0.6, 0.75), 0.05, 0.0, coat=0.9), parent=g)
@@ -177,14 +188,15 @@ class Final(S45.All):
         if under:
             for k, loc in (("u17", (0, 0.40, 0)), ("u26", (-0.42, -0.02, 0)), ("u16", (-0.30, 0.10, 0)), ("u18", (0.30, 0.10, 0))):
                 self.vis(N[k], True); N[k].location = loc
-        if canopy: self.vis(N["canopy"], True); N["canopy"].location = (0, 0.03, 0.185)
+        if canopy: self.vis(N["canopy"], True); N["canopy"].location = (0, 0.03, 0.155)
         if mast: self.vis(N["mast"], True); N["mast"].location = (0, -0.22, 0.13)
         if prop:
-            for k in ("prop", "spinner", "shaft", "p28", "p29"): self.vis(N[k], True); N[k].location = (0, 0.545, 0.075); N[k].rotation_euler = (0, 0, 0)
+            for k in ("prop", "spinner", "shaft", "p28", "p29"): self.vis(N[k], True); N[k].location = (0, 0.575, 0.075); N[k].rotation_euler = (0, 0, 0)
         if decals:
             self.vis(N["dl"], True); N["dl"].location = (-0.50, -0.02, 0.0562); N["dl"].rotation_euler = (0, 0, 0)
             self.vis(N["dr"], True); N["dr"].location = (0.50, -0.02, 0.0562); N["dr"].rotation_euler = (0, 0, 0)
-            self.vis(N["df"], True); N["df"].location = (-0.0672, -0.10, 0.085); N["df"].rotation_euler = (0, math.radians(-90), 0)
+            self.vis(N["df"], True); N["df"].location = (-0.0592, -0.10, 0.082); N["df"].rotation_euler = (0, math.radians(-90), 0)
+            self.vis(N["finflash"], True); N["finflash"].location = (0, -0.70, 0.20)
 
     def rest_wheel(self, sx):
         w = self.wheel[sx]
@@ -249,7 +261,7 @@ class Final(S45.All):
         self.fly("u18", (0.30, 0.10, 0), t, T["l18"] - 0.3, 0.8, off=(0, 0, 0.28))
         # anchors
         self.anc("tpL", (-0.15, -0.72, 0.11)); self.anc("tpR", (0.15, -0.72, 0.11))
-        self.anc("stkL", (-0.063, 0.40, 0.09)); self.anc("stkR", (0.063, 0.40, 0.09))
+        self.anc("stkL", (-0.053, 0.40, 0.09)); self.anc("stkR", (0.053, 0.40, 0.09))
         self.anc("u17", (0, 0.40, 0.0)); self.anc("u21", (0, -0.70, 0.03)); self.anc("u26", (-0.42, -0.02, 0.0))
         self.anc("u16", (-0.30, 0.10, 0.0)); self.anc("u18", (0.30, 0.10, 0.0))
         # camera
@@ -348,7 +360,7 @@ class Final(S45.All):
         self.set_plane(0.0, LIFT)
         self.base_state(gear=True)
         for sx in (-1, 1): self.wheel[sx]["g"].parent = self.pl
-        self.fly("canopy", (0, 0.03, 0.185), t, T["canopy"] - 0.4, 1.1, off=(0, 0, 0.35))
+        self.fly("canopy", (0, 0.03, 0.155), t, T["canopy"] - 0.4, 1.1, off=(0, 0, 0.35))
         self.fly("mast", (0, -0.22, 0.13), t, T["mast"] - 0.3, 0.9, off=(0, -0.05, 0.25))
         # tip: tiny dab of cement
         # step 16: spinner onto the propeller, lying flat on the mat
@@ -367,19 +379,19 @@ class Final(S45.All):
                 sp.matrix_world = Matrix.Translation(pos + Vector((0, 0, 0.012 + 0.0 + (1 - ps) * 0.12))) @ Rx
             # shaft parts 28 and 29 slide onto the shaft sticking out of the nose
             self.vis(sh, t >= T["s17"] - 0.2)
-            sh.parent = self.pl; sh.location = (0, 0.545, 0.075)
+            sh.parent = self.pl; sh.location = (0, 0.575, 0.075)
             for o, k, d in ((p28, "l28", 0.10), (p29, "l29", 0.12)):
                 self.vis(o, t >= T[k] - 0.3)
                 o.parent = self.pl
-                o.location = Vector((0, 0.545, 0.075)) + self.lo((0, 0, 0)) + Vector((0, d * (1 - prog(t, T[k] - 0.3, 0.9, "inout")), 0.0)) + \
+                o.location = Vector((0, 0.575, 0.075)) + self.lo((0, 0, 0)) + Vector((0, d * (1 - prog(t, T[k] - 0.3, 0.9, "inout")), 0.0)) + \
                     Vector((0, 0, 0.10 * (1 - prog(t, T[k] - 0.3, 0.9, "inout"))))
             self.ancw("prop", (pos.x, pos.y, 0.05)); self.ancw("spin", (pos.x, pos.y, 0.07))
         else:
             # step 18: the propeller travels to the nose, turning upright, and is pushed in; then a gentle spin
             for o in (sh, p28, p29): self.vis(o, True); o.parent = self.pl
-            sh.location = (0, 0.545, 0.075); p28.location = (0, 0.545, 0.075); p29.location = (0, 0.545, 0.075)
+            sh.location = (0, 0.575, 0.075); p28.location = (0, 0.575, 0.075); p29.location = (0, 0.575, 0.075)
             q = prog(t, T["s18"] + 0.2, 2.6, "inout")
-            nose_w = self.pl.matrix_world @ Vector((0, 0.545 + 0.10 * (1 - prog(t, T["nose"] + 0.3, 0.9, "inout")), 0.075))
+            nose_w = self.pl.matrix_world @ Vector((0, 0.575 + 0.10 * (1 - prog(t, T["nose"] + 0.3, 0.9, "inout")), 0.075))
             start = pos + Vector((0, 0, 0.012)); mid = start.lerp(nose_w, q) + Vector((0, 0, 0.30 * math.sin(math.pi * q)))
             ang = (1 - q) * math.pi / 2
             Rq = Euler((ang, 0, 0), "XYZ").to_matrix().to_4x4()
@@ -388,11 +400,11 @@ class Final(S45.All):
                 self.vis(o, True)
                 o.matrix_world = Matrix.Translation(mid) @ Rq
             if q >= 1.0:
-                for o in (pr, sp): o.parent = self.pl; o.location = (0, 0.545 + 0.10 * (1 - prog(t, T["nose"] + 0.3, 0.9, "inout")), 0.075)
+                for o in (pr, sp): o.parent = self.pl; o.location = (0, 0.575 + 0.10 * (1 - prog(t, T["nose"] + 0.3, 0.9, "inout")), 0.075)
                 pr.rotation_euler = (0, spinr, 0); sp.rotation_euler = (0, spinr, 0)
-            self.anc("prop", (0, 0.545 + 0.12, 0.075))
-        self.anc("canopy", (0, 0.03, 0.26)); self.anc("mast", (0, -0.235, 0.23))
-        self.anc("nose", (0, 0.62, 0.075))
+            self.anc("prop", (0, 0.575 + 0.12, 0.075))
+        self.anc("canopy", (0, 0.03, 0.215)); self.anc("mast", (0, -0.235, 0.23))
+        self.anc("nose", (0, 0.65, 0.075))
         cam = Track([
             (0.0, (-0.60, -1.50, 0.95, 0.0, 0.0, 0.14)),
             (T["s15"] + 2.0, (-0.60, -1.50, 0.95, 0.0, 0.03, 0.15), "sine"),
@@ -427,7 +439,7 @@ class Final(S45.All):
         sh = Vector(N["sheet"].location); dish = Vector(N["dish"].location)
         order = (("dl", T["cut"] + 0.4, Vector((-0.50, -0.02, 0.0562)), None),
                  ("dr", T["cut"] + 2.4, Vector((0.50, -0.02, 0.0562)), None),
-                 ("df", T["cut"] + 4.4, Vector((-0.0672, -0.10, 0.085)), "side"))
+                 ("df", T["cut"] + 4.4, Vector((-0.0592, -0.10, 0.082)), "side"))
         for name, t0, tgt, kind in order:
             o = N[name]; self.vis(o, t >= t0)
             if t < t0: continue
@@ -445,6 +457,7 @@ class Final(S45.All):
             if kind == "side": rot = Euler((0, math.radians(-90 * (prog(t, t0 + 1.4, 1.0, "inout"))), 0), "XYZ").to_matrix().to_4x4()
             o.parent = None; o.matrix_world = Matrix.Translation(pos) @ rot
             if u >= 2.4: o.parent = self.pl; o.location = tgt; o.rotation_euler = (0, math.radians(-90), 0) if kind == "side" else (0, 0, 0)
+        self.vis(N["finflash"], t >= T["cut"] + 5.6); N["finflash"].location = (0, -0.70, 0.20)
         # cotton swab presses the decals (and blots)
         sw = N["swab"]; self.vis(sw, T["press"] - 0.3 <= t < T["done"] + 1.0)
         if sw.hide_render is False:
@@ -481,7 +494,7 @@ class Final(S45.All):
         self.set_plane(0.0, LIFT)
         self.set_cam((r * math.sin(ang), -r * math.cos(ang), z, 0.0, 0.0, 0.17))
         self.nv["prop"].rotation_euler = (0, math.radians(160) * prog(t, 0.0, T["a1"], "sine"), 0)
-        self.anc("nose", (0, 0.62, 0.075))
+        self.anc("nose", (0, 0.65, 0.075))
 
     def render_frame(self, frame, path):
         meta = self.pose_global(frame)

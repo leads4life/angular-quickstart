@@ -49,10 +49,10 @@ class Step45(F.Full):
         for side in ("L", "R"):
             pv = bpy.data.objects.new("pivot" + side, None); bpy.context.collection.objects.link(pv)
             self.piv[side] = pv; self.half[side] = []
-            for name, rad, loc, rot in (("fus", (0.066, 0.44, 0.070), (0, 0.02, 0.075), (0, 0, 0)),
-                                        ("tail", (0.042, 0.36, 0.044), (0, -0.44, 0.092), (math.radians(-3), 0, 0)),
-                                        ("nose", (0.060, 0.12, 0.062), (0, 0.42, 0.072), (0, 0, 0)),
-                                        ("fin", (0.008, 0.09, 0.10), (0, -0.74, 0.17), (math.radians(-14), 0, 0))):
+            for name, rad, loc, rot in (("fus", (0.058, 0.46, 0.064), (0, 0.02, 0.075), (0, 0, 0)),
+                                        ("tail", (0.040, 0.40, 0.040), (0, -0.46, 0.096), (math.radians(-3), 0, 0)),
+                                        ("nose", (0.056, 0.15, 0.058), (0, 0.43, 0.072), (0, 0, 0)),
+                                        ("fin", (0.010, 0.13, 0.15), (0, -0.70, 0.20), (math.radians(-10), 0, 0))):
                 o = S3.ellipsoid(f"{name}_{side}", rad, loc, camo, rot=rot)
                 if name == "fus":     # open cockpit so the pilot and seat sit in the fuselage
                     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0.034, 0.115))

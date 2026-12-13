@@ -260,6 +260,7 @@ class World3D:
             cyl("shin", 0.016, 0, (sx * 0.020, 0.085, 0.018), (sx * 0.020, 0.10, -0.050), olive, parent=P)
             box("boot", (0.026, 0.050, 0.020), (sx * 0.020, 0.108, -0.058), bootm, 0.004, parent=P)
             cyl("arm", 0.013, 0, (sx * 0.044, -0.03, 0.105), (sx * 0.040, 0.050, 0.080), olive, parent=P)
+        self.pilot.scale = (0.72, 0.72, 0.72)     # sits low inside the slim canopy
         self.park = Vector((1.15, 0.05, 0.0))
         self.lie_loc = Vector((1.55, 0.02, 0.040))
 
