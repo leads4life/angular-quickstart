@@ -69,3 +69,13 @@ def load():
     G = load_all()
     s = G["scenes"][1]
     return s["tl"], s["T"]
+
+
+def load_step45(audio="audio_calm_heart"):
+    """Steps 4-5 scene (calm narration): (SceneTimeline, T). Not part of load_all() yet."""
+    d = os.path.join(HERE, audio); m = json.load(open(os.path.join(d, "manifest.json")))
+    tl = SceneTimeline(m["sp02"]); w, s = tl.word, tl.start
+    T = dict(dur=tl.duration, s4=s("a"), halves=w("a", "halves"), tip0=s("b"), fit=w("b", "fit"), edges=w("b", "edges"),
+             brush=w("b2", "brush"), cement=w("b2", "cement"), edge2=w("b2", "edge"), press=w("b2", "press"),
+             s5=s("c"), lower=w("c", "lower"), seat=w("c", "seat"), down=w("d", "press"), gently=w("d", "gently"))
+    return tl, T, os.path.join(d, "narration", "sp02.wav")
