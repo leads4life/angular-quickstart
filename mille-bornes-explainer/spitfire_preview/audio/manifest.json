@@ -1,79 +1,200 @@
 {
- "sp01": {
-  "id": "sp01",
-  "duration": 27.06,
+ "sp00": {
+  "id": "sp00",
+  "duration": 11.31,
   "phrases": [
    {
     "id": "a",
-    "text": "Let's build a Spitfire Mark Two, one step at a time.",
-    "say": "Let's build a Spitfire Mark Two, one step at a time.",
-    "start": 0.6,
-    "end": 3.61,
+    "text": "Let's build the Revell Spitfire Mark Two.",
+    "say": "Let's build the Revell Spitfire Mark Two.",
+    "start": 0.5,
+    "end": 2.65,
     "words": [
      {
       "word": "let's",
       "start": 0.0,
-      "end": 0.354
+      "end": 0.315
      },
      {
       "word": "build",
-      "start": 0.354,
-      "end": 0.708
+      "start": 0.315,
+      "end": 0.629
      },
      {
-      "word": "a",
-      "start": 0.708,
-      "end": 0.826
+      "word": "the",
+      "start": 0.629,
+      "end": 0.839
+     },
+     {
+      "word": "revell",
+      "start": 0.839,
+      "end": 1.206
      },
      {
       "word": "spitfire",
-      "start": 0.826,
-      "end": 1.357
+      "start": 1.206,
+      "end": 1.678
      },
      {
       "word": "mark",
-      "start": 1.357,
-      "end": 1.653
+      "start": 1.678,
+      "end": 1.94
      },
      {
       "word": "two",
-      "start": 1.653,
-      "end": 1.889
-     },
-     {
-      "word": "one",
-      "start": 1.889,
-      "end": 2.125
-     },
-     {
-      "word": "step",
-      "start": 2.125,
-      "end": 2.42
-     },
-     {
-      "word": "at",
-      "start": 2.42,
-      "end": 2.597
-     },
-     {
-      "word": "a",
-      "start": 2.597,
-      "end": 2.715
-     },
-     {
-      "word": "time",
-      "start": 2.715,
-      "end": 3.01
+      "start": 1.94,
+      "end": 2.15
      }
     ],
     "estimated": true
    },
    {
     "id": "b",
+    "text": "You'll need hobby cutters, a craft knife, and plastic cement.",
+    "say": "You'll need hobby cutters, a craft knife, and plastic cement.",
+    "start": 3.0,
+    "end": 6.14,
+    "words": [
+     {
+      "word": "you'll",
+      "start": 0.0,
+      "end": 0.13
+     },
+     {
+      "word": "need",
+      "start": 0.13,
+      "end": 0.3
+     },
+     {
+      "word": "hobby",
+      "start": 0.3,
+      "end": 0.59
+     },
+     {
+      "word": "cutters",
+      "start": 0.59,
+      "end": 1.15
+     },
+     {
+      "word": "a",
+      "start": 1.29,
+      "end": 1.34
+     },
+     {
+      "word": "craft",
+      "start": 1.34,
+      "end": 1.67
+     },
+     {
+      "word": "knife",
+      "start": 1.67,
+      "end": 2.0
+     },
+     {
+      "word": "and",
+      "start": 2.0,
+      "end": 2.22
+     },
+     {
+      "word": "plastic",
+      "start": 2.22,
+      "end": 2.67
+     },
+     {
+      "word": "cement",
+      "start": 2.67,
+      "end": 3.13
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "c",
+    "text": "The sheet lists three paints: light blue, matt olive green, and matt earth.",
+    "say": "The sheet lists three paints: light blue, matt olive green, and matt earth.",
+    "start": 6.49,
+    "end": 10.61,
+    "words": [
+     {
+      "word": "the",
+      "start": 0.0,
+      "end": 0.07
+     },
+     {
+      "word": "sheet",
+      "start": 0.07,
+      "end": 0.36
+     },
+     {
+      "word": "lists",
+      "start": 0.36,
+      "end": 0.59
+     },
+     {
+      "word": "three",
+      "start": 0.59,
+      "end": 0.8
+     },
+     {
+      "word": "paints",
+      "start": 0.8,
+      "end": 1.27
+     },
+     {
+      "word": "light",
+      "start": 1.62,
+      "end": 1.88
+     },
+     {
+      "word": "blue",
+      "start": 1.88,
+      "end": 2.23
+     },
+     {
+      "word": "matt",
+      "start": 2.27,
+      "end": 2.59
+     },
+     {
+      "word": "olive",
+      "start": 2.59,
+      "end": 2.92
+     },
+     {
+      "word": "green",
+      "start": 2.92,
+      "end": 3.35
+     },
+     {
+      "word": "and",
+      "start": 3.35,
+      "end": 3.48
+     },
+     {
+      "word": "matt",
+      "start": 3.48,
+      "end": 3.73
+     },
+     {
+      "word": "earth",
+      "start": 3.73,
+      "end": 4.11
+     }
+    ],
+    "estimated": false
+   }
+  ]
+ },
+ "sp01": {
+  "id": "sp01",
+  "duration": 17.14,
+  "phrases": [
+   {
+    "id": "b",
     "text": "Step one. Take the two upper wing panels, parts 13 and 12.",
     "say": "Step one. Take the two upper wing panels, parts thirteen and twelve.",
-    "start": 4.06,
-    "end": 7.93,
+    "start": 0.3,
+    "end": 4.17,
     "words": [
      {
       "word": "step",
@@ -142,8 +263,8 @@
     "id": "c",
     "text": "Lower them onto the wing base, part 7, one on each side.",
     "say": "Lower them onto the wing base, part seven, one on each side.",
-    "start": 8.33,
-    "end": 11.62,
+    "start": 4.57,
+    "end": 7.86,
     "words": [
      {
       "word": "lower",
@@ -212,8 +333,8 @@
     "id": "d",
     "text": "Step two. Seat the pilot, part 8, into the cockpit seat, part 9.",
     "say": "Step two. Seat the pilot, part eight, into the cockpit seat, part nine.",
-    "start": 12.17,
-    "end": 16.25,
+    "start": 8.36,
+    "end": 12.44,
     "words": [
      {
       "word": "step",
@@ -287,8 +408,8 @@
     "id": "e",
     "text": "Step three. Drop the seat into the slot in the middle of the wing base.",
     "say": "Step three. Drop the seat into the slot in the middle of the wing base.",
-    "start": 16.8,
-    "end": 20.3,
+    "start": 12.94,
+    "end": 16.44,
     "words": [
      {
       "word": "step",
@@ -367,63 +488,435 @@
      }
     ],
     "estimated": false
+   }
+  ]
+ },
+ "sp02": {
+  "id": "sp02",
+  "duration": 16.89,
+  "phrases": [
+   {
+    "id": "a",
+    "text": "Step four. Join the two fuselage halves, parts 10 and 11.",
+    "say": "Step four. Join the two fuselage halves, parts ten and eleven.",
+    "start": 0.3,
+    "end": 4.18,
+    "words": [
+     {
+      "word": "step",
+      "start": 0.0,
+      "end": 0.28
+     },
+     {
+      "word": "four",
+      "start": 0.28,
+      "end": 0.66
+     },
+     {
+      "word": "join",
+      "start": 0.89,
+      "end": 1.17
+     },
+     {
+      "word": "the",
+      "start": 1.17,
+      "end": 1.24
+     },
+     {
+      "word": "two",
+      "start": 1.24,
+      "end": 1.48
+     },
+     {
+      "word": "fuselage",
+      "start": 1.48,
+      "end": 2.04
+     },
+     {
+      "word": "halves",
+      "start": 2.04,
+      "end": 2.51
+     },
+     {
+      "word": "parts",
+      "start": 2.69,
+      "end": 3.03
+     },
+     {
+      "word": "ten",
+      "start": 3.03,
+      "end": 3.32
+     },
+     {
+      "word": "and",
+      "start": 3.32,
+      "end": 3.41
+     },
+     {
+      "word": "eleven",
+      "start": 3.41,
+      "end": 3.87
+     }
+    ],
+    "estimated": false
    },
    {
-    "id": "f",
-    "text": "That's the cockpit in place. Next up, the fuselage halves.",
-    "say": "That's the cockpit in place. Next up, the fuselage halves.",
-    "start": 20.9,
-    "end": 24.26,
+    "id": "b",
+    "text": "Brush a thin line of cement along the edge, then press the halves together.",
+    "say": "Brush a thin line of cement along the edge, then press the halves together.",
+    "start": 4.58,
+    "end": 8.5,
+    "words": [
+     {
+      "word": "brush",
+      "start": 0.0,
+      "end": 0.31
+     },
+     {
+      "word": "a",
+      "start": 0.31,
+      "end": 0.37
+     },
+     {
+      "word": "thin",
+      "start": 0.37,
+      "end": 0.76
+     },
+     {
+      "word": "line",
+      "start": 0.76,
+      "end": 0.95
+     },
+     {
+      "word": "of",
+      "start": 0.95,
+      "end": 1.01
+     },
+     {
+      "word": "cement",
+      "start": 1.01,
+      "end": 1.46
+     },
+     {
+      "word": "along",
+      "start": 1.46,
+      "end": 1.77
+     },
+     {
+      "word": "the",
+      "start": 1.77,
+      "end": 1.9
+     },
+     {
+      "word": "edge",
+      "start": 1.9,
+      "end": 2.26
+     },
+     {
+      "word": "then",
+      "start": 2.55,
+      "end": 2.74
+     },
+     {
+      "word": "press",
+      "start": 2.74,
+      "end": 3.01
+     },
+     {
+      "word": "the",
+      "start": 3.01,
+      "end": 3.09
+     },
+     {
+      "word": "halves",
+      "start": 3.09,
+      "end": 3.46
+     },
+     {
+      "word": "together",
+      "start": 3.46,
+      "end": 3.91
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "c",
+    "text": "Step five. Lower the fuselage onto the wing, right over the seat.",
+    "say": "Step five. Lower the fuselage onto the wing, right over the seat.",
+    "start": 9.0,
+    "end": 12.87,
+    "words": [
+     {
+      "word": "step",
+      "start": 0.0,
+      "end": 0.27
+     },
+     {
+      "word": "five",
+      "start": 0.27,
+      "end": 0.78
+     },
+     {
+      "word": "lower",
+      "start": 1.07,
+      "end": 1.35
+     },
+     {
+      "word": "the",
+      "start": 1.35,
+      "end": 1.44
+     },
+     {
+      "word": "fuselage",
+      "start": 1.44,
+      "end": 2.04
+     },
+     {
+      "word": "onto",
+      "start": 2.04,
+      "end": 2.21
+     },
+     {
+      "word": "the",
+      "start": 2.21,
+      "end": 2.3
+     },
+     {
+      "word": "wing",
+      "start": 2.3,
+      "end": 2.66
+     },
+     {
+      "word": "right",
+      "start": 2.85,
+      "end": 3.18
+     },
+     {
+      "word": "over",
+      "start": 3.18,
+      "end": 3.33
+     },
+     {
+      "word": "the",
+      "start": 3.33,
+      "end": 3.42
+     },
+     {
+      "word": "seat",
+      "start": 3.42,
+      "end": 3.86
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "d",
+    "text": "Press down gently, and the airframe is taking shape.",
+    "say": "Press down gently, and the airframe is taking shape.",
+    "start": 13.32,
+    "end": 16.19,
+    "words": [
+     {
+      "word": "press",
+      "start": 0.0,
+      "end": 0.25
+     },
+     {
+      "word": "down",
+      "start": 0.25,
+      "end": 0.54
+     },
+     {
+      "word": "gently",
+      "start": 0.54,
+      "end": 1.05
+     },
+     {
+      "word": "and",
+      "start": 1.27,
+      "end": 1.39
+     },
+     {
+      "word": "the",
+      "start": 1.39,
+      "end": 1.51
+     },
+     {
+      "word": "airframe",
+      "start": 1.51,
+      "end": 1.99
+     },
+     {
+      "word": "is",
+      "start": 1.99,
+      "end": 2.11
+     },
+     {
+      "word": "taking",
+      "start": 2.11,
+      "end": 2.42
+     },
+     {
+      "word": "shape",
+      "start": 2.42,
+      "end": 2.86
+     }
+    ],
+    "estimated": false
+   }
+  ]
+ },
+ "sp03": {
+  "id": "sp03",
+  "duration": 11.65,
+  "phrases": [
+   {
+    "id": "a",
+    "text": "That's the cockpit, wings and fuselage joined in five easy steps.",
+    "say": "That's the cockpit, wings and fuselage joined in five easy steps.",
+    "start": 0.3,
+    "end": 4.29,
     "words": [
      {
       "word": "that's",
       "start": 0.0,
-      "end": 0.23
+      "end": 0.21
      },
      {
       "word": "the",
-      "start": 0.23,
-      "end": 0.32
+      "start": 0.21,
+      "end": 0.29
      },
      {
       "word": "cockpit",
-      "start": 0.32,
-      "end": 0.79
+      "start": 0.29,
+      "end": 0.83
      },
      {
-      "word": "in",
-      "start": 0.79,
-      "end": 0.93
+      "word": "wings",
+      "start": 1.07,
+      "end": 1.43
      },
      {
-      "word": "place",
-      "start": 0.93,
-      "end": 1.39
-     },
-     {
-      "word": "next",
-      "start": 1.7,
-      "end": 2.0
-     },
-     {
-      "word": "up",
-      "start": 2.0,
-      "end": 2.16
-     },
-     {
-      "word": "the",
-      "start": 2.16,
-      "end": 2.26
+      "word": "and",
+      "start": 1.43,
+      "end": 1.55
      },
      {
       "word": "fuselage",
-      "start": 2.26,
-      "end": 2.83
+      "start": 1.55,
+      "end": 2.21
      },
      {
-      "word": "halves",
-      "start": 2.83,
-      "end": 3.35
+      "word": "joined",
+      "start": 2.21,
+      "end": 2.61
+     },
+     {
+      "word": "in",
+      "start": 2.61,
+      "end": 2.75
+     },
+     {
+      "word": "five",
+      "start": 2.75,
+      "end": 3.17
+     },
+     {
+      "word": "easy",
+      "start": 3.17,
+      "end": 3.48
+     },
+     {
+      "word": "steps",
+      "start": 3.48,
+      "end": 3.98
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "b",
+    "text": "Up next: the wheels, the propeller, and the decals.",
+    "say": "Up next: the wheels, the propeller, and the decals.",
+    "start": 4.69,
+    "end": 7.52,
+    "words": [
+     {
+      "word": "up",
+      "start": 0.0,
+      "end": 0.16
+     },
+     {
+      "word": "next",
+      "start": 0.16,
+      "end": 0.69
+     },
+     {
+      "word": "the",
+      "start": 0.69,
+      "end": 0.89
+     },
+     {
+      "word": "wheels",
+      "start": 0.89,
+      "end": 1.39
+     },
+     {
+      "word": "the",
+      "start": 1.39,
+      "end": 1.48
+     },
+     {
+      "word": "propeller",
+      "start": 1.48,
+      "end": 1.99
+     },
+     {
+      "word": "and",
+      "start": 1.99,
+      "end": 2.11
+     },
+     {
+      "word": "the",
+      "start": 2.11,
+      "end": 2.17
+     },
+     {
+      "word": "decals",
+      "start": 2.17,
+      "end": 2.82
+     }
+    ],
+    "estimated": false
+   },
+   {
+    "id": "c",
+    "text": "Thanks for building along!",
+    "say": "Thanks for building along!",
+    "start": 7.97,
+    "end": 9.25,
+    "words": [
+     {
+      "word": "thanks",
+      "start": 0.0,
+      "end": 0.29
+     },
+     {
+      "word": "for",
+      "start": 0.29,
+      "end": 0.4
+     },
+     {
+      "word": "building",
+      "start": 0.4,
+      "end": 0.79
+     },
+     {
+      "word": "along",
+      "start": 0.79,
+      "end": 1.27
      }
     ],
     "estimated": false

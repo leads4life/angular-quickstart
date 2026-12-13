@@ -170,12 +170,11 @@ def check(c, x, y, t, t0):
 class Scene:
     number = 1
 
-    def __init__(self, tl):
+    def __init__(self, tl, dim_dots=True):
         self.tl = tl
         w = tl.word
         s = tl.start
         T = {}
-        T["t_a"] = s("a")
         T["lift"] = s("b")                      # wings rise off the base
         T["l13"] = w("b", "thirteen"); T["l12"] = w("b", "twelve")
         T["l7"] = w("c", "base")
@@ -187,22 +186,21 @@ class Scene:
         T["seatup"] = w("e", "drop")
         T["slot"] = w("e", "slot")
         T["drop3"] = w("e", "middle") - 0.25; T["land3"] = T["drop3"] + 0.8
-        T["end"] = s("f")
-        T["fus"] = w("f", "fuselage")
+        T["end"] = 1e9
+        T["fus"] = 1e9
         self.T = T
         self.dur = tl.duration
 
     # --------------------------------------------------------------- SFX
     def sfx(self):
         T = self.T
-        return [(0.35, "chime", -3), (T["lift"] + 0.1, "swish", -4, 11),
+        return [(T["lift"] + 0.1, "swish", -4, 11),
                 (T["l13"], "pop", -4), (T["l12"], "pop", -4), (T["l7"], "pop", -4),
                 (T["drop1"] + 0.05, "swish", -5, 12), (T["land1"], "thud", -2),
                 (T["step2"], "whoosh", -6), (T["l9"], "pop", -4), (T["l8"], "pop", -4),
                 (T["land2"], "thud", -3), (T["land2"] + 0.35, "ding", -6),
                 (T["step3"], "whoosh", -6), (T["seatup"], "swish", -5, 13),
-                (T["land3"], "thud", -2), (T["land3"] + 0.4, "ding", -3),
-                (T["end"] + 0.1, "chime", -4), (T["fus"], "tick", -2)]
+                (T["land3"], "thud", -2), (T["land3"] + 0.4, "ding", -3)]
 
     # --------------------------------------------------------------- state
     def assembly(self, t):
@@ -300,7 +298,7 @@ class Scene:
         c.restore()
 
         # ---- title card + header chips -------------------------------------------------------
-        ta = window(t, 0.0, T["lift"] - 0.2, 0.35) * (1 if t < T["lift"] else 0)
+        ta = 0.0
         if ta > 0.01:
             with Group(c, 0, 0, a=ta):
                 c.drawRect(skia.Rect.MakeWH(W, H), paint("#0b0f18", 0.45))
@@ -308,13 +306,13 @@ class Scene:
                 text(c, "BUILD PREVIEW  ·  STEPS 1–3", W / 2, 350, 40, ACCENT, "extrabold", tracking=6, a=prog(t, 0.6, 0.6, "out"))
         for (t0, t1, n, title) in ((T["lift"] - 0.2, T["step2"], 1, "Upper wing panels"),
                                    (T["step2"] + 0.3, T["step3"], 2, "Pilot into seat"),
-                                   (T["step3"] + 0.3, T["end"] + 0.2, 3, "Seat into wing base")):
+                                   (T["step3"] + 0.3, self.dur - 0.1, 3, "Seat into wing base")):
             chip(c, window(t, t0, t1, 0.25), n, title)
         # progress dots
-        for i in range(3):
-            done = [T["land1"], T["land2"], T["land3"]][i]
+        for i in range(5):
+            done = [T["land1"], T["land2"], T["land3"], 1e9, 1e9][i]
             on = 1.0 if t >= done else 0.0
-            circle(c, W - 160 + i * 44, 74, 13, GOOD if on else "#ffffff", 1.0 if on else 0.25)
+            circle(c, W - 250 + i * 44, 74, 13, GOOD if on else "#ffffff", 1.0 if on else 0.25)
         # end card
         ea = prog(t, T["end"], 0.5, "out")
         if ea > 0.01:
@@ -330,8 +328,12 @@ class Scene:
                 for k in range(5):
                     line(c, fx - 200 - k * 70, 760 + (k - 2) * 26, fx - 120 - k * 70, 760 + (k - 2) * 26, "#ffffff", 5, 0.25)
         # footer
-        text(c, "Unofficial animated walkthrough · parts and steps follow Revell kit H-50 instructions · not affiliated with Revell",
-             W / 2, H - 34, 22, "#ffffff", "medium", a=0.55)
+        footer(c)
+
+
+def footer(c):
+    text(c, "Unofficial animated walkthrough · parts and steps follow Revell kit H-50 instructions · not affiliated with Revell",
+         W / 2, H - 34, 22, "#ffffff", "medium", a=0.55)
 
 
 def draw_side_ground(c):

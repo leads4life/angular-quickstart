@@ -12,3 +12,6 @@ spitfire_preview/audio/cache/
 spitfire_preview/out/soundtrack.wav
 spitfire_preview/out/*.png
 spitfire_preview/__pycache__/
+spitfire_preview/out/chk.png
+spitfire_preview/out/a.png
+spitfire_preview/out/b.png

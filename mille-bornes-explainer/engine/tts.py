@@ -60,7 +60,7 @@ def build_scene(scene, out_dir, voice="af_heart", speed=1.0, lead_in=0.6, tail=0
     os.makedirs(out_dir, exist_ok=True)
     pdir = os.path.join(out_dir, scene["id"])
     os.makedirs(pdir, exist_ok=True)
-    parts = [np.zeros(int(lead_in * SR), np.float32)]
+    parts = [np.zeros(int(scene.get("lead", lead_in) * SR), np.float32)]
     phrases = []
     for ph in scene["phrases"]:
         x = synth(ph.get("say", ph["text"]), voice=voice, speed=ph.get("speed", speed))
