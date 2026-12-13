@@ -41,7 +41,5 @@ Guided-relaxation phrasing is a mood only. Include in the video description: "A 
 Relaxing words only: no body or breathing instructions (no "take a breath", "drop your shoulders", "feel..."). Calm, unhurried, reassuring wording. Not a hypnosis track.
 
 ## Bridge between kits (20-minute compilation)
-Not a plain fade. A real scene of about 20 s on the same desk: (1) the finished model is lifted onto a display stand and the camera
-drifts to it; (2) a soft brush sweeps the mat clean (brush foley); (3) the next kit's box slides in and the lid lifts, handing over to
-that kit's intro. Narration in `script_bridge.py` ("And there it rests..." / "A soft brush, and a clean mat..." / "And now, a new box,
-waiting. Let's begin again."). Needs a distinct box prop per kit. Relaxing words only; no body or breathing instructions.
+Decision: a plain fade, with a short generic line over it (`script_bridge.py`, about 10 s). It says nothing about the next kit, since we
+don't know what's next. No separate bridge scene and no per-kit box prop. Relaxing words only; no body or breathing instructions.
