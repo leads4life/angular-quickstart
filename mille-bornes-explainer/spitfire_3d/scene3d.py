@@ -160,8 +160,13 @@ class World3D:
         mt.data.materials.append(m)
 
     def build_parts(self):
-        light = mat_plastic("light", (0.29, 0.32, 0.37), 0.42, 0.12, spec=0.35, coat=0.0, panels=True)
-        base = mat_plastic("base", (0.17, 0.19, 0.24), 0.42, 0.12, panels=True)
+        if os.environ.get("SPIT_PLAIN"):      # old grey look (unpainted)
+            light = mat_plastic("light", (0.29, 0.32, 0.37), 0.42, 0.12, spec=0.35, coat=0.0, panels=True)
+            base = mat_plastic("base", (0.17, 0.19, 0.24), 0.42, 0.12, panels=True)
+        else:                                  # painted first: camouflage on top, light blue underneath
+            import airframe
+            light = airframe.camo_material("camo_top")
+            base = mat_plastic("base", (0.26, 0.40, 0.55), 0.42, 0.12, panels=True)
         dark = mat_plastic("dark", (0.05, 0.055, 0.07), 0.5, 0.05)
         olive = mat_plastic("olive", (0.13, 0.16, 0.07), 0.55, 0.1)
         skin = mat_plastic("skin", (0.62, 0.38, 0.26), 0.5, 0.05)

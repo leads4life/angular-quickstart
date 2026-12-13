@@ -41,10 +41,10 @@ class Full(S3.World3D):
         red = M("red", (0.45, 0.04, 0.04), 0.35, 0.05); steel = M("steel", (0.55, 0.57, 0.6), 0.22, 0.02, spec=0.8)
         orange = M("orange", (0.7, 0.35, 0.04), 0.4, 0.05); blue = M("tube", (0.06, 0.2, 0.55), 0.3, 0.05)
         capm = M("cap", (0.55, 0.05, 0.05), 0.3, 0.05); metal = M("tin", (0.25, 0.26, 0.28), 0.3, 0.05, spec=0.7)
-        rubber = M("rubber", (0.025, 0.025, 0.03), 0.65, 0.2); grey = M("hub", (0.35, 0.36, 0.4), 0.35, 0.05)
+        rubber = M("rubber", (0.025, 0.025, 0.03), 0.65, 0.2); grey = M("hub", (0.35, 0.36, 0.4), 0.35, 0.05); darkprop = M("darkprop", (0.05, 0.06, 0.05), 0.4, 0.05)
         paper = M("paper", (0.75, 0.75, 0.72), 0.5, bump=0); rr = M("rr", (0.5, 0.04, 0.05), 0.4, bump=0)
         ww = M("ww", (0.8, 0.8, 0.78), 0.4, bump=0); bb = M("bb", (0.04, 0.12, 0.4), 0.4, bump=0)
-        lite = M("lite", (0.5, 0.53, 0.58), 0.36, 0.1, coat=0.05); glass = M("canopy", (0.2, 0.35, 0.5), 0.1, coat=0.6, bump=0)
+        import airframe; lite = airframe.camo_material("camo_item") if not os.environ.get("SPIT_PLAIN") else M("lite", (0.5, 0.53, 0.58), 0.36, 0.1, coat=0.05); glass = M("canopy", (0.2, 0.35, 0.5), 0.1, coat=0.6, bump=0)
         self.items = {}
         # --- tools
         g = self._grp("cutters", (-0.78, ROW_Y, 0))
@@ -83,7 +83,7 @@ class Full(S3.World3D):
         g = self._grp("prop", (0.25, ROW_Y, 0))
         for k in range(3):
             a = math.radians(120 * k)
-            S3.ellipsoid("blade", (0.011, 0.055, 0.0025), (-math.sin(a) * 0.05, math.cos(a) * 0.05, 0.004), grey,
+            S3.ellipsoid("blade", (0.011, 0.055, 0.0025), (-math.sin(a) * 0.05, math.cos(a) * 0.05, 0.004), darkprop,
                          rot=(math.radians(8), 0, a), seg=32, parent=g)
         S3.ellipsoid("hub", (0.016, 0.016, 0.014), (0, 0, 0.012), metal, seg=32, parent=g)
         self.items["prop"] = g
