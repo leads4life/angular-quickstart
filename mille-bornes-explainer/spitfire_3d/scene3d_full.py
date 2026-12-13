@@ -25,12 +25,13 @@ class Full(S3.World3D):
             (self.T0["paints"], (0.0, -2.60, 1.30, 0.0, -0.30, 0.04), "sine"),
             (self.T0["dur"], (0.0, -2.55, 1.28, 0.0, -0.30, 0.04), "sine"),
         ])
-        self.cam_outro = Track([
-            (0.0, (0.70, -1.25, 0.70, 0.0, 0.0, 0.05)),
-            (self.T3["nxt"] - 0.2, (-0.70, -1.25, 0.70, 0.0, 0.0, 0.05), "sine"),
-            (self.T3["nxt"] + 1.0, (0.0, -2.60, 1.30, 0.0, -0.30, 0.04), "inout"),
-            (self.T3["dur"], (0.0, -2.70, 1.35, 0.0, -0.30, 0.04), "sine"),
-        ])
+        if "nxt" in self.T3:      # preview outro only; the full video's reveal scene sets its own camera
+            self.cam_outro = Track([
+                (0.0, (0.70, -1.25, 0.70, 0.0, 0.0, 0.05)),
+                (self.T3["nxt"] - 0.2, (-0.70, -1.25, 0.70, 0.0, 0.0, 0.05), "sine"),
+                (self.T3["nxt"] + 1.0, (0.0, -2.60, 1.30, 0.0, -0.30, 0.04), "inout"),
+                (self.T3["dur"], (0.0, -2.70, 1.35, 0.0, -0.30, 0.04), "sine"),
+            ])
 
     # ------------------------------------------------------------------ extra props
     def _grp(self, name, loc):
@@ -118,13 +119,13 @@ class Full(S3.World3D):
     # ------------------------------------------------------------------ assembly states
     def seated_state(self):
         for side, sg in (("L", -1), ("R", 1)):
-            self.wing[side].location = (0, 0, 0.0415)
+            self.wing[side].location = (0, 0, 0.0)
         self.sg.location = (0.0, 0.034, 0.0395)
         self.pilot.location = Vector(self.sg.location) + Vector((0, -0.01, 0.026)); self.pilot.rotation_euler = (0, 0, 0)
 
     def parked_state(self):
         for side in ("L", "R"):
-            self.wing[side].location = (0, 0, 0.0415)
+            self.wing[side].location = (0, 0, 0.0)
         self.sg.location = (1.15, 0.05, 0.012)
         self.pilot.location = self.lie_loc; self.pilot.rotation_euler = (math.radians(90), 0, math.radians(90))
 
@@ -194,7 +195,9 @@ def main():
     a = ap.parse_args(argv)
     G = timeline.load_all()
     cls = Full
-    if any(s["id"] == "sp02" for s in G["scenes"]):
+    if any(s["id"] == "c06" for s in G["scenes"]):
+        from scene_final import Final as cls
+    elif any(s["id"] == "sp02" for s in G["scenes"]):
         from scene_step45 import All as cls
     W = cls(G, (a.w, a.h), a.samples)
     os.makedirs(a.out, exist_ok=True); os.makedirs(a.meta, exist_ok=True)

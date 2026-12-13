@@ -304,7 +304,7 @@ class World3D:
         bob = math.sin(t * 2.4) * 0.004 if h > 100 else 0
         for side, sg in (("L", -1), ("R", 1)):
             o = self.wing[side]
-            o.location = (sg * h * 0.18 * K, 0, 0.0415 + h * K + bob)
+            o.location = (sg * h * 0.18 * K, 0, h * K + bob)
         # pilot: lying -> upright over the seat -> seated
         up = prog(t, T["step2"] + 0.35, 0.85, "back")
         hov = Track([(T["step2"] + 1.2, 1.0), (T["drop2"] - 0.05, 1.0), (T["land2"], 0.0, "in")])(t)
