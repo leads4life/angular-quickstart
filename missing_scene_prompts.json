@@ -1,0 +1,157 @@
+{
+  "project": "Your Life at Every Level of Living on a $5,000 Sailboat",
+  "purpose": "Image prompts for the scenes that have no frame yet: S39-S58 (Levels 6, 7, 8)",
+  "aspect_ratio": "16:9",
+  "output_size_target": "1344x756 (matches the existing frames)",
+  "instructions": "For every scene, attach the four reference cards, then send style_prefix + a space + visual_prompt. Save each result as image_filename. Do not combine two scenes in one image.",
+  "reference_cards_to_attach": [
+    "Sheet_1_Tension_and_Character_Reference",
+    "Sheet_2_Supporting_Cast_Environments_Props",
+    "UI_and_Motion_Graphics_Kit",
+    "YouTube_Thumbnail_2D_Cartoon"
+  ],
+  "style_prefix": "Lighthearted 2D indie cartoon animation frame, 16:9, same character designs, palette and line style as the attached reference cards. The protagonist is a 32-year-old man; Ray is a 68-year-old dock neighbor; the boat is a 1978 Catalina 27. No text or captions unless the scene prompt asks for it.",
+  "scenes": [
+    {
+      "scene_id": 39,
+      "level": "Level 6: The 2 A.M. Squall",
+      "timestamp": "09:27 - 09:43",
+      "image_filename": "S39_L6_DockLinesAndRadar.png",
+      "visual_prompt": "Wide 16:9 2D indie cartoon shot at night in the marina. The 32-year-old protagonist in a yellow slicker and headlamp doubles up spring lines and fenders along the 1978 Catalina 27 while a glowing smartphone on the dock rail shows a bright red storm cell sweeping over the harbor. Deep storm-blue palette (#003049) with amber dock lights (#FCBF49)."
+    },
+    {
+      "scene_id": 40,
+      "level": "Level 6: The 2 A.M. Squall",
+      "timestamp": "09:43 - 09:59",
+      "image_filename": "S40_L6_SquallImpactHull.png",
+      "visual_prompt": "Dynamic 16:9 2D indie cartoon exterior angle from just above the waterline as a wall of rain slams into the 1978 Catalina 27. The boat heels hard against its dock lines, sending spray across the deck while the bilge thru-hull spits a frantic, rapid arc of water."
+    },
+    {
+      "scene_id": 41,
+      "level": "Level 6: The 2 A.M. Squall",
+      "timestamp": "09:59 - 10:15",
+      "image_filename": "S41_L6_FloatSwitchStalls.png",
+      "visual_prompt": "Tight 16:9 2D indie cartoon cutaway inside the dark bilge well under red-tinted emergency lighting. A floating piece of dock twine and oily sludge wedges the plastic float switch arm halfway up, freezing the pump motor mid-stroke as murky water rises past the wiring terminals."
+    },
+    {
+      "scene_id": 42,
+      "level": "Level 6: The 2 A.M. Squall",
+      "timestamp": "10:15 - 10:31",
+      "image_filename": "S42_L6_CompanionwayCascade.png",
+      "visual_prompt": "16:9 2D indie cartoon interior perspective from the aft galley looking forward as the 32-year-old protagonist in his headlamp yanks open a locker door and watches dark water surge past the mast post, floating a spare shoe and a soggy receipt book toward the V-berth."
+    },
+    {
+      "scene_id": 43,
+      "level": "Level 6: The 2 A.M. Squall",
+      "timestamp": "10:31 - 10:47",
+      "image_filename": "S43_L6_RelayResetSpark.png",
+      "visual_prompt": "Close-up 16:9 2D indie cartoon shot of the protagonist's gloved hands inside the electrical panel, jiggling a corroded fuse holder while his headlamp beam cuts through mist; a tiny spark pops as the float switch snaps free and kicks back on."
+    },
+    {
+      "scene_id": 44,
+      "level": "Level 6: The 2 A.M. Squall",
+      "timestamp": "10:47 - 11:03",
+      "image_filename": "S44_L6_DawnAftermathDeck.png",
+      "visual_prompt": "Wide 16:9 2D indie cartoon dawn shot over a calm, slate-gray harbor. Wet lines hang slack from the 1978 Catalina 27 while the protagonist sits slumped on the cockpit coaming with his headlamp switched off, a damp towel draped over his shoulders, watching the last thin discharge trickle from the hull."
+    },
+    {
+      "scene_id": 45,
+      "level": "Level 6: The 2 A.M. Squall",
+      "timestamp": "11:03 - 11:18",
+      "image_filename": "S45_L6_RayMorningCheckIn.png",
+      "visual_prompt": "Medium 16:9 2D indie cartoon dockside shot. 68-year-old Ray in a yellow slicker and canvas tool bag pauses beside the slip, nodding once toward the cabin hatch without stepping aboard as the protagonist stares blankly at a soggy shoe-box of receipts on the cockpit bench."
+    },
+    {
+      "scene_id": 46,
+      "level": "Level 7: The Math",
+      "timestamp": "11:18 - 11:33",
+      "image_filename": "S46_L7_ReceiptCalculator.png",
+      "visual_prompt": "Quiet, moody twilight wide shot of the 1978 Catalina 27 in its slip during Month 8. The 32-year-old protagonist sits alone at the tiny fold-down cabin table under a single warm 12-volt bulb, a thick stack of crumpled West Marine, boatyard, and marina receipts spread out beside his smartphone calculator."
+    },
+    {
+      "scene_id": 47,
+      "level": "Level 7: The Math",
+      "timestamp": "11:33 - 11:49",
+      "image_filename": "S47_L7_MonthlyFixedCosts.png",
+      "visual_prompt": "Close-up of the protagonist's hand sorting receipts into neat piles while clean, minimalist white motion-graphic text fades in beside them: 'Slip + Liveaboard + Power: $740/mo' and 'Insurance + Pump-out + Laundry: $115/mo'. Subtle subtotal glows: '$855/mo'."
+    },
+    {
+      "scene_id": 48,
+      "level": "Level 7: The Math",
+      "timestamp": "11:49 - 12:06",
+      "image_filename": "S48_L7_Year1RepairsMontage.png",
+      "visual_prompt": "Rapid, stark insert montage of the year's paper trail: the $2,450 boatyard haul-out and survey invoice, the dehumidifier receipt, the yellow 30-amp cord tag, the memory-foam topper, and the float switch packaging. Clean graphic math overlays the final frame: 'Year 1 Repairs & Gear: $5,800 ÷ 12 = $485/mo'."
+    },
+    {
+      "scene_id": 49,
+      "level": "Level 7: The Math",
+      "timestamp": "12:06 - 12:22",
+      "image_filename": "S49_L7_ScoreboardRed.png",
+      "visual_prompt": "Clean, minimalist dark-mode scoreboard graphic overlaid on a slow-motion shot of the protagonist staring blankly out the small oval porthole. Left column turns sharp red: 'YOUR BOAT (YR 1) — $1,340/mo | 9 hrs/wk chores'. Right column stays calm gray: 'MARCUS'S APT — $950/mo | 0 hrs/wk chores'. A red callout highlights: '+$390/mo MORE'."
+    },
+    {
+      "scene_id": 50,
+      "level": "Level 7: The Math",
+      "timestamp": "12:22 - 12:37",
+      "image_filename": "S50_L7_UnpaidLaborFlashback.png",
+      "visual_prompt": "Brief, desaturated flashback montage: hauling the overloaded blue grocery wagon down the dock, wrestling the black pump-out suction hose in yellow gloves, and bailing dark water with the orange bucket. Cut back to the protagonist rubbing his tired eyes at the cabin table."
+    },
+    {
+      "scene_id": 51,
+      "level": "Level 7: The Math",
+      "timestamp": "12:37 - 12:53",
+      "image_filename": "S51_L7_MarketplaceDraft.png",
+      "visual_prompt": "Tight over-the-shoulder close-up of the protagonist's smartphone screen glowing in the dim cabin. He has opened the Facebook Marketplace 'Create Listing' page and typed: '1978 Catalina 27 Sailboat — $3,500 OBO. Needs a little TLC.' His thumb hovers motionless a millimeter above the bright blue 'Publish' button."
+    },
+    {
+      "scene_id": 52,
+      "level": "Level 8: The Way Out",
+      "timestamp": "12:53 - 13:09",
+      "image_filename": "S52_L8_RayKnocksWithSodas.png",
+      "visual_prompt": "Evening medium shot in the cockpit of the 1978 Catalina 27. 68-year-old Ray leans against the lifeline on the dock, holding two cold cans of soda, handing one down to the 32-year-old protagonist. The protagonist turns his smartphone screen toward Ray, showing the unfinished '$3,500 OBO' Facebook Marketplace draft."
+    },
+    {
+      "scene_id": 53,
+      "level": "Level 8: The Way Out",
+      "timestamp": "13:09 - 13:26",
+      "image_filename": "S53_L8_PaidTheTuition.png",
+      "visual_prompt": "Close-up on Ray's calm, weathered face lit by the warm yellow glow of the dock post, gesturing toward the freshly painted blue waterline and new bronze fittings."
+    },
+    {
+      "scene_id": 54,
+      "level": "Level 8: The Way Out",
+      "timestamp": "13:26 - 13:42",
+      "image_filename": "S54_L8_DiscardDraft.png",
+      "visual_prompt": "Tight close-up of the protagonist's thumb tapping 'Discard Draft' on the Facebook Marketplace screen. The screen goes dark as he locks the phone and sets it face-down on the cockpit bench."
+    },
+    {
+      "scene_id": 55,
+      "level": "Level 8: The Way Out",
+      "timestamp": "13:42 - 13:58",
+      "image_filename": "S55_L8_Year2Montage.png",
+      "visual_prompt": "Bright, confident Year 2 montage in crisp daylight: tightening a stainless hose clamp with a socket wrench, backing the Catalina 27 out smoothly, and organizing a clean cabin."
+    },
+    {
+      "scene_id": 56,
+      "level": "Level 8: The Way Out",
+      "timestamp": "13:58 - 14:14",
+      "image_filename": "S56_L8_ScoreboardGreen.png",
+      "visual_prompt": "Clean, minimalist dark-mode scoreboard graphic overlaid on a slow-motion shot of the Catalina 27 gliding gently under golden afternoon sunlight. Left column turns crisp green: 'YOUR BOAT (YR 2) — $760/mo | 4 hrs/wk chores | OWNED FREE & CLEAR'."
+    },
+    {
+      "scene_id": 57,
+      "level": "Level 8: The Way Out",
+      "timestamp": "14:14 - 14:30",
+      "image_filename": "S57_L8_GoldenHourSalute.png",
+      "visual_prompt": "Golden-hour wide shot from the dock looking at the protagonist sitting relaxed in the cockpit with a coffee mug, feet up on the bench. Two slips down, Ray raises his stainless thermos in a quiet salute."
+    },
+    {
+      "scene_id": 58,
+      "level": "Level 8: The Way Out",
+      "timestamp": "14:30 - 14:46",
+      "image_filename": "S58_L8_ParkingLotCallback.png",
+      "visual_prompt": "Visual callback to Scene 3: Inside a different older sedan parked in a dim fast-food parking lot at twilight, an unseen stranger's hand holds up a glowing smartphone showing a Facebook Marketplace listing for a weathered '$5,000 Sailboat — Needs a little TLC.'"
+    }
+  ],
+  "scene_count": 20
+}
