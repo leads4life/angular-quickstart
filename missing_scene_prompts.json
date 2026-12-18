@@ -108,50 +108,51 @@
       "level": "Level 8: The Way Out",
       "timestamp": "12:53 - 13:09",
       "image_filename": "S52_L8_RayKnocksWithSodas.png",
-      "visual_prompt": "Evening medium shot in the cockpit of the 1978 Catalina 27. 68-year-old Ray leans against the lifeline on the dock, holding two cold cans of soda, handing one down to the 32-year-old protagonist. The protagonist turns his smartphone screen toward Ray, showing the unfinished '$3,500 OBO' Facebook Marketplace draft."
+      "visual_prompt": "Evening medium shot in the cockpit of the 1978 Catalina 27. 68-year-old Ray leans against the lifeline on the dock, holding two cold cans of soda, handing one down to the 32-year-old protagonist. The protagonist turns his smartphone screen toward Ray, showing the unfinished '$3,500 OBO' Facebook Marketplace draft. Warm marina dock lights reflect on dark water."
     },
     {
       "scene_id": 53,
       "level": "Level 8: The Way Out",
       "timestamp": "13:09 - 13:26",
       "image_filename": "S53_L8_PaidTheTuition.png",
-      "visual_prompt": "Close-up on Ray's calm, weathered face lit by the warm yellow glow of the dock post, gesturing toward the freshly painted blue waterline and new bronze fittings."
+      "visual_prompt": "Close-up on Ray's calm, weathered face lit by the warm yellow glow of the dock post, gesturing toward the freshly painted blue waterline and new bronze fittings. Quick cutaway shots of the fresh bottom paint, the newly wired bilge switch, and the crisp insurance certificate tucked into a plastic sleeve."
     },
     {
       "scene_id": 54,
       "level": "Level 8: The Way Out",
       "timestamp": "13:26 - 13:42",
       "image_filename": "S54_L8_DiscardDraft.png",
-      "visual_prompt": "Tight close-up of the protagonist's thumb tapping 'Discard Draft' on the Facebook Marketplace screen. The screen goes dark as he locks the phone and sets it face-down on the cockpit bench."
+      "visual_prompt": "Tight close-up of the protagonist's thumb tapping 'Discard Draft' on the Facebook Marketplace screen. The screen goes dark as he locks the phone and sets it face-down on the cockpit bench beside his receipt stack. He takes a slow, steady breath."
     },
     {
       "scene_id": 55,
       "level": "Level 8: The Way Out",
       "timestamp": "13:42 - 13:58",
       "image_filename": "S55_L8_Year2Montage.png",
-      "visual_prompt": "Bright, confident Year 2 montage in crisp daylight: tightening a stainless hose clamp with a socket wrench, backing the Catalina 27 out smoothly, and organizing a clean cabin."
+      "visual_prompt": "Bright, confident Year 2 montage in crisp daylight: 1) The protagonist smoothly tightening a stainless hose clamp in the engine bay with his own socket wrench. 2) Effortlessly backing the Catalina 27 out of the slip with one hand on the tiller. 3) Organizing a compact, clean cabin where the dehumidifier hums quietly in a custom corner nook."
     },
     {
       "scene_id": 56,
       "level": "Level 8: The Way Out",
       "timestamp": "13:58 - 14:14",
       "image_filename": "S56_L8_ScoreboardGreen.png",
-      "visual_prompt": "Clean, minimalist dark-mode scoreboard graphic overlaid on a slow-motion shot of the Catalina 27 gliding gently under golden afternoon sunlight. Left column turns crisp green: 'YOUR BOAT (YR 2) — $760/mo | 4 hrs/wk chores | OWNED FREE & CLEAR'."
+      "visual_prompt": "Clean, minimalist dark-mode scoreboard graphic overlaid on a slow-motion shot of the Catalina 27 gliding gently under golden afternoon sunlight. Left column turns crisp green: 'YOUR BOAT (YR 2) — $760/mo | 4 hrs/wk chores | OWNED FREE & CLEAR'. Right column: 'MARCUS'S APT — $950/mo | 0 hrs/wk chores'. A green callout highlights: 'SAVING $190/mo'."
     },
     {
       "scene_id": 57,
       "level": "Level 8: The Way Out",
       "timestamp": "14:14 - 14:30",
       "image_filename": "S57_L8_GoldenHourSalute.png",
-      "visual_prompt": "Golden-hour wide shot from the dock looking at the protagonist sitting relaxed in the cockpit with a coffee mug, feet up on the bench. Two slips down, Ray raises his stainless thermos in a quiet salute."
+      "visual_prompt": "Golden-hour wide shot from the dock looking at the protagonist sitting relaxed in the cockpit with a coffee mug, feet up on the bench, watching the sunset paint the harbor orange. Two slips down, Ray raises his stainless thermos in a quiet salute. The boat rocks gently."
     },
     {
       "scene_id": 58,
       "level": "Level 8: The Way Out",
       "timestamp": "14:30 - 14:46",
       "image_filename": "S58_L8_ParkingLotCallback.png",
-      "visual_prompt": "Visual callback to Scene 3: Inside a different older sedan parked in a dim fast-food parking lot at twilight, an unseen stranger's hand holds up a glowing smartphone showing a Facebook Marketplace listing for a weathered '$5,000 Sailboat — Needs a little TLC.'"
+      "visual_prompt": "Visual callback to Scene 3: Inside a different older sedan parked in a dim fast-food parking lot at twilight, an unseen stranger's hand holds up a glowing smartphone showing a Facebook Marketplace listing for a weathered '$5,000 Sailboat — Needs a little TLC.' Slow push-in on the glowing price tag before fading cleanly to black."
     }
   ],
-  "scene_count": 20
+  "scene_count": 20,
+  "notes": "visual_prompt text comes from the full handoff document (fuller than the zip specs). The document's 'Grounded 35mm documentary realism' phrase was removed because the project style is 2D cartoon."
 }
