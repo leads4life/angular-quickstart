@@ -3,7 +3,7 @@ import json, subprocess, os, math
 from concurrent.futures import ThreadPoolExecutor
 VB = '/tmp/claude-0/s/650815323670/scratchpad/vb'; V7 = VB + '/v7'; V14 = VB + '/v14'
 items = json.load(open(V7 + '/timeline_v7.json')); FPS = 25; OW, OH = 1280, 720
-TEXT = {4, 8, 9, 10, 30, 31, 32, 36, 41, 42, 47, 48, 49, 50, 51, 53, 54, 55, 56, 58, 60}   # text on picture -> one full static frame
+TEXT = {4, 8, 9, 10, 30, 31, 32, 36, 41, 42, 47, 48, 49, 50, 51, 53, 54, 55, 56, 58, 59, 60}   # readable text, or a figure near the edge (59) -> one full static frame
 # static framings: (zoom, centre x, centre y)
 PLANS = [(1.00, .50, .50), (1.30, .28, .45), (1.30, .72, .50), (1.25, .50, .40), (1.30, .50, .62), (1.25, .35, .55), (1.25, .65, .45)]
 def segs_for(it):
