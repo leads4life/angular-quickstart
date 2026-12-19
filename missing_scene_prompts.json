@@ -151,8 +151,22 @@
       "timestamp": "14:30 - 14:46",
       "image_filename": "S58_L8_ParkingLotCallback.png",
       "visual_prompt": "Visual callback to Scene 3: Inside a different older sedan parked in a dim fast-food parking lot at twilight, an unseen stranger's hand holds up a glowing smartphone showing a Facebook Marketplace listing for a weathered '$5,000 Sailboat — Needs a little TLC.' Slow push-in on the glowing price tag before fading cleanly to black."
+    },
+    {
+      "scene_id": 59,
+      "level": "Level 6: The 2 A.M. Squall",
+      "timestamp": "insert between S43 and S44",
+      "image_filename": "S59_L6_RayLantern.png",
+      "visual_prompt": "Wide 16:9 2D indie cartoon night shot down a rain-lashed marina fairway. 68-year-old Ray in his red plaid shirt, white beard and weathered bucket hat holds a warm lantern at the edge of his slip, quietly checking a row of fenders without shouting, while the 1978 Catalina 27 pitches on its dock lines in the background. Deep storm-blue palette (#003049) with amber lantern glow (#FCBF49) and sheets of rain."
+    },
+    {
+      "scene_id": 60,
+      "level": "Level 6: The 2 A.M. Squall",
+      "timestamp": "insert between S59 and S44",
+      "image_filename": "S60_L6_VoltmeterLogbook.png",
+      "visual_prompt": "Close-up 16:9 2D indie cartoon of a marine voltmeter on the cabin panel, its needle dipping low then recovering to about twelve point two volts, a damp logbook and a pen beside it, the protagonist's tired hand resting near the panel, warm amber cabin light. The dial numbers 11 to 16 must be clearly legible."
     }
   ],
-  "scene_count": 20,
-  "notes": "visual_prompt text comes from the full handoff document (fuller than the zip specs). The document's 'Grounded 35mm documentary realism' phrase was removed because the project style is 2D cartoon."
+  "scene_count": 22,
+  "notes": "visual_prompt text comes from the full handoff document (fuller than the zip specs). The document's 'Grounded 35mm documentary realism' phrase was removed because the project style is 2D cartoon. Scenes 59 and 60 are two extra Level 6 beats (Ray's lantern, the voltmeter) that play between S43 and S44; the video's order is S43, S59, S60, S44. The protagonist wears a yellow slicker only in storm gear; elsewhere he wears a gray tee or blue polo, never a yellow hoodie."
 }
