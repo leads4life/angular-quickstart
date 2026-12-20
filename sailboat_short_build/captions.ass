@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Cap,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,5,2,2,70,70,300,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.40,0:00:02.51,Cap,,0,0,0,,Day 1 feels like a movie.
+Dialogue: 0,0:00:06.30,0:00:09.53,Cap,,0,0,0,,Day 3: nowhere to put two grocery bags.
+Dialogue: 0,0:00:12.85,0:00:15.01,Cap,,0,0,0,,Showers become a whole commute.
+Dialogue: 0,0:00:19.40,0:00:21.60,Cap,,0,0,0,,Every towel stays a little damp.
+Dialogue: 0,0:00:25.95,0:00:29.68,Cap,,0,0,0,,2 a.m.: is that wind... or a problem?
+Dialogue: 0,0:00:33.50,0:00:36.93,Cap,,0,0,0,,Nobody visits—until dock neighbors do.
+Dialogue: 0,0:00:40.05,0:00:42.06,Cap,,0,0,0,,You stop missing half your stuff.
+Dialogue: 0,0:00:46.60,0:00:49.40,Cap,,0,0,0,,Land feels huge, quiet, and weird.
