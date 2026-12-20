@@ -1,7 +1,7 @@
 # kokoro venv python. Ambient beds + effects for scenes 1-38, mixed under the existing voice.
 import json, numpy as np, soundfile as sf
 VB='/tmp/claude-0/s/650815323670/scratchpad/vb'; SR=24000
-tl=json.load(open(VB+'/v7/timeline_v7.json')); last=max(k for k,i in enumerate(tl) if i['kind']=='scene' and i['id']==38); items=tl[:last+1]
+tl=json.load(open(VB+'/v7/timeline_v7.json')); items=tl
 T=items[-1]['start']+items[-1]['dur']; N=int(T*SR)
 voice,sr=sf.read(VB+'/v7/voice_v7.wav',dtype='float32'); assert sr==SR; voice=np.pad(voice,(0,max(0,N-len(voice))))[:N]
 rng=np.random.default_rng(11)
@@ -21,12 +21,14 @@ def bed(kind,n):
         g=(np.sin(2*np.pi*11*t)>0.2)*(np.sin(2*np.pi*.7*t+2)>-.3); c=np.sin(2*np.pi*4300*t)*g*.25
         return norm(lp(noise(n),.02))*.8+c
     if kind=='wind': return norm(lp(noise(n),.004))*(.6+.4*np.sin(2*np.pi*.11*t))
+    if kind=='hum': return norm(lp(noise(n),.01))*.5+.5*np.sin(2*np.pi*120*t)+.2*np.sin(2*np.pi*240*t)
     if kind=='fan': return norm(lp(noise(n),.01))*.7+.3*np.sin(2*np.pi*58*t)*(.7+.3*np.sin(2*np.pi*3.3*t))
     return np.zeros(n,np.float32)
 BED={1:'rain',2:'rain',3:'car',4:'car',5:'warehouse',6:'water',7:'room',8:'water',9:'water',10:'water',11:'water',12:'fan',13:'room',14:'night',15:'water',16:'water',17:'water',18:'water',
+     39:'rain',40:'rain',41:'room',42:'water',43:'hum',59:'rain',60:'room',44:'water',45:'water',46:'room',47:'room',48:'room',49:'room',50:'room',51:'room',52:'water',53:'room',54:'room',55:'water',56:'water',57:'water',58:'car',
      19:'water',20:'room',21:'water',22:'water',23:'room',24:'night',25:'room',26:'room',27:'room',28:'water',29:'room',30:'water',31:'water',32:'water',33:'room',34:'water',35:'wind',36:'room',37:'wind',38:'rain'}
-EXTRA={38:'water',1:'water',2:'water',12:'room',14:'water',24:'water'}                    # second bed layered under the first
-LV={'rain':1.0,'water':1.0,'room':.8,'car':.7,'warehouse':.8,'night':.8,'wind':.9,'fan':.8}
+EXTRA={39:'water',40:'water',40:'wind',59:'water',38:'water',1:'water',2:'water',12:'room',14:'water',24:'water'}                    # second bed layered under the first
+LV={'hum':.6,'rain':1.0,'water':1.0,'room':.8,'car':.7,'warehouse':.8,'night':.8,'wind':.9,'fan':.8}
 vr=float(np.sqrt(np.mean(voice[np.abs(voice)>1e-4]**2))); db=lambda d: vr*10**(d/20)
 bedmix=np.zeros(N,np.float32); fx=np.zeros(N,np.float32)
 FADE=int(.4*SR)
@@ -54,11 +56,21 @@ def dripsched(sid,per,seed,amp=1.0,start=0):
         if tt>s+sc[sid]['dur']-.2: break
         if tt>=s: event(drip_snd(),tt,db(-17)*amp)
         k+=1
-for sid,per,seed in ((25,2.4,0),(1,3.1,0),(2,3.4,.5),(13,3.0,1.1),(20,2.8,.7),(34,1.5,0),(35,3.0,0),(27,3.5,0)): dripsched(sid,per,seed,.8 if sid not in (25,34) else 1.1)
-for sid,ts in ((1,(1.4,5.0)),(38,(2.2,7.5,11.0))):
+for sid,per,seed in ((42,3.0,0),(25,2.4,0),(1,3.1,0),(2,3.4,.5),(13,3.0,1.1),(20,2.8,.7),(34,1.5,0),(35,3.0,0),(27,3.5,0)): dripsched(sid,per,seed,.8 if sid not in (25,34) else 1.1)
+for sid,ts in ((1,(1.4,5.0)),(38,(2.2,7.5,11.0)),(40,(2.0,6.4,11.0))):
     for q in ts: event(thunder(),sc[sid]['start']+q+.08,db(-13))
 for sid in (17,19,27):
     s=sc[sid]; n=int(s['dur']*SR); a=int(s['start']*SR); env=np.ones(n,np.float32); r=int(.5*SR); env[:r]=np.linspace(0,1,r); env[-r:]=np.linspace(1,0,r); fx[a:a+n]+=pour(n)*env*db(-26)
-s=sc[23]; n=int(s['dur']*SR); a=int(s['start']*SR); fx[a:a+n]+=crackle(n)*db(-19)
+for sid_ in (23,43): s=sc[sid_]; n=int(s['dur']*SR); a=int(s['start']*SR); fx[a:a+n]+=crackle(n)*db(-19)
+def chirp():
+    n=int(.09*SR); t=np.arange(n)/SR; f=3200+1800*t/.09; return (np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*t/.09)).astype(np.float32)
+for sid_ in (44,57,11):
+    s=sc[sid_]; k=0
+    for tt in np.cumsum(rng.uniform(1.2,3.2,12)): 
+        if tt<s['dur']-1: [event(chirp(),s['start']+tt+j*.13,db(-31)) for j in range(int(rng.integers(1,4)))]
+s=sc[60]
+for k in range(int(s['dur'])): event(drip_snd()*.3,s['start']+.5+k,db(-27))        # soft clock-tick while the voltmeter dips
+s=sc[41]; stall=s['start']+s['dur']*.38; n=int(stall*SR)-int(s['start']*SR); a=int(s['start']*SR); tt=np.arange(n)/SR
+hum_=np.sin(2*np.pi*(70+18*np.sin(2*np.pi*3.1*tt))*tt)*np.minimum(1,(n-np.arange(n))/(.4*SR)); fx[a:a+n]+=hum_.astype(np.float32)*db(-22)   # pump motor, dies when it stalls
 mix=voice+bedmix+fx; mix=np.clip(mix,-1,1)
-sf.write(VB+'/v19/mix_all.wav',mix,SR); print('ok',T,'voice rms',vr,'bed rms',float(np.sqrt(np.mean(bedmix**2))),'fx peak',float(np.abs(fx).max()))
+sf.write(VB+'/v20/mix_all.wav',mix,SR); print('ok',T,'voice rms',vr,'bed rms',float(np.sqrt(np.mean(bedmix**2))),'fx peak',float(np.abs(fx).max()))

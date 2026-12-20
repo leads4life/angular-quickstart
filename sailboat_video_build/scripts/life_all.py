@@ -3,10 +3,9 @@ import math, random, json, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from multiprocessing import Pool
-VB='/tmp/claude-0/s/650815323670/scratchpad/vb'; OUT=VB+'/v19'; W,H,FPS=1280,720,25
+VB='/tmp/claude-0/s/650815323670/scratchpad/vb'; OUT=VB+'/v20'; W,H,FPS=1280,720,25
 tl=json.load(open(VB+'/v7/timeline_v7.json'))
-last=max(k for k,i in enumerate(tl) if i['kind']=='scene' and i['id']==38)
-SEL=tl[:last+1]                              # S1..S38 incl. the level cards between them
+SEL=tl                                       # full timeline: S1..S58 incl. level cards
 T0=SEL[0]['start']; TEND=SEL[-1]['start']+SEL[-1]['dur']
 def sp(t,p,ph=0): return math.sin(2*math.pi*t/p+ph)
 def X(f): return f*W
@@ -209,6 +208,58 @@ def fx(sid,t,b):
         rain(b,t,n=190,a=75,speed=1200,ln=52,slant=.35); lightning(b,t,(2.2,2.4,7.5,11.0),((.5,.12),(.7,.14),(.9,.12)))
         sunwater(b,t,bx(.40,.60,1.0,.98),seed=38,n=44,a=130,col=(230,240,255),tw=0); ripples(b,t,X(.60),Y(.88),n=3,maxr=80,seed=.2,per=1.4); droplets(b,t,X(.60),Y(.80),per=.9,n=10,seed=9)
         droplets(b,t,X(.83),Y(.80),per=1.1,n=8,seed=11)
+    elif sid==39:
+        rain(b,t,n=140,a=60,speed=900,ln=40,slant=.25); glow(b,X(.36),Y(.44),22,(255,250,220),150,t,fl=.25,seed=1); glow(b,X(.21),Y(.82),44,(255,60,40),int(80+80*max(0,sp(t,1.1))),t,fl=.1,seed=2)
+        glow(b,X(.08),Y(.72),50,(255,200,110),90,t,fl=.3,seed=3); sunwater(b,t,bx(.0,.42,1.0,.78),seed=39,n=30,a=100,col=(150,190,220),tw=0); ripples(b,t,X(.50),Y(.70),n=2,maxr=90,seed=.3,per=2.0)
+    elif sid==40:
+        rain(b,t,n=170,a=75,speed=1300,ln=52,slant=.3); lightning(b,t,(2.0,6.4,11.0),((.4,.15),(.7,.1))); sunwater(b,t,bx(.0,.55,1.0,.95),seed=40,n=44,a=120,col=(235,242,250),tw=0)
+        ripples(b,t,X(.83),Y(.68),n=3,maxr=90,seed=.2,per=1.2); droplets(b,t,X(.83),Y(.66),per=.8,n=9,seed=5)
+    elif sid==41:
+        glow(b,X(.65),Y(.40),120,(255,60,60),int(60+50*max(0,sp(t,.7))),t,fl=.1,seed=4); motes(b,t,bx(.1,.55,.9,.92),n=22,a=120,seed=41,col=(180,205,235),spd=-22,size=2.8)
+        ripples(b,t,X(.5),Y(.52),n=2,maxr=120,seed=0,per=2.2)
+    elif sid==42:
+        sunwater(b,t,bx(.0,.68,1.0,.98),seed=42,n=36,a=100,col=(150,190,220),tw=0); ripples(b,t,X(.72),Y(.90),n=3,maxr=90,seed=0,per=1.6); glow(b,X(.73),Y(.41),24,(255,250,220),150,t,fl=.25,seed=5)
+        drip(b,t,X(.20),Y(.30),fall=Y(.2),seed=.3); motes(b,t,(0,0,W,H*.6),n=10,a=60,seed=421,col=(255,235,190))
+    elif sid==43:
+        for k,(lx,ly) in enumerate(((.22,.35),(.56,.35),(.45,.61))): glow(b,X(lx),Y(ly),40,(255,50,40),int(60+70*max(0,sp(t,.9,k*1.3))),t,fl=.1,seed=k)
+        spark(b,t,X(.50),Y(.57)); glow(b,X(.5),Y(.0),130,(255,240,200),40,t,fl=.3,seed=6); sweep(b,t,bx(.15,.15,.85,.85),per=5,a=22)
+    elif sid==59:
+        rain(b,t,n=150,a=70,speed=1100,ln=44,slant=.25); glow(b,X(.65),Y(.62),60,(255,200,100),130,t,fl=.4,seed=7); glow(b,X(.65),Y(.72),150,(255,190,90),32,t,fl=.3,seed=8)
+    elif sid==60:
+        glow(b,X(.35),Y(.50),170,(255,190,110),36,t,fl=.25,seed=9); sweep(b,t,bx(.15,.15,.55,.85),per=4.5,a=40); twinkle(b,t,X(.20),Y(.30),r=14,seed=1); motes(b,t,(0,0,W,H),n=14,a=70,seed=601,col=(255,235,190),spd=4)
+    elif sid==44:
+        sunwater(b,t,bx(.0,.52,1.0,.98),seed=44,n=36,a=110,col=(235,240,248),tw=3); birds(b,t,bx(.0,.04,1.0,.28),n=3,seed=44); ripples(b,t,X(.5),Y(.80),n=2,maxr=80,seed=.2,per=2.4); motes(b,t,(0,0,W,H*.5),n=10,a=50,seed=441,col=(255,255,245),spd=4)
+    elif sid==45:
+        sunwater(b,t,bx(.5,.52,1.0,.68),seed=45,n=20,a=100,col=(235,240,248),tw=2); motes(b,t,(0,0,W,H*.6),n=10,a=50,seed=451,col=(255,255,245),spd=4)
+    elif sid==46:
+        glow(b,X(.13),Y(.12),50,(255,230,160),120,t,fl=.25,seed=10); glow(b,X(.79),Y(.75),38,(150,200,255),70,t,fl=.3,seed=11); glow(b,X(.80),Y(.25),110,(255,170,110),50,t,fl=.2,seed=12)
+        twinkle(b,t,X(.40),Y(.82),r=12,seed=1); motes(b,t,(0,0,W,H*.8),n=14,a=70,seed=461,col=(255,230,180),spd=4)
+    elif sid==47:
+        glow(b,X(.5),Y(.38),120,(120,255,190),int(45+25*sp(t,1.8)),t,fl=.15,seed=13); sweep(b,t,bx(.05,.1,.95,.5),per=6,a=26); motes(b,t,(0,0,W,H),n=12,a=60,seed=471,col=(255,235,190),spd=4)
+    elif sid==48:
+        sweep(b,t,bx(.05,.1,.95,.85),per=6,a=24); twinkle(b,t,X(.88),Y(.30),r=14,seed=1); glow(b,X(.5),Y(.92),150,(255,215,120),int(35+20*sp(t,2.0)),t,fl=.1,seed=14); motes(b,t,(0,0,W,H),n=12,a=60,seed=481,col=(255,235,190),spd=4)
+    elif sid==49:
+        glow(b,X(.58),Y(.66),90,(255,60,50),int(50+40*sp(t,1.3)),t,fl=.1,seed=15); sweep(b,t,bx(.3,.15,.95,.85),per=6,a=22); motes(b,t,(0,0,W,H),n=12,a=60,seed=491,col=(255,235,190),spd=4)
+    elif sid==50:
+        steam(b,t,X(.82),Y(.53),n=4,size=20,seed=2); sweep(b,t,bx(.1,.1,.9,.9),per=7,a=14); motes(b,t,(0,0,W,H),n=12,a=50,seed=501,col=(255,255,245),spd=4)
+    elif sid==51:
+        glow(b,X(.5),Y(.80),90,(60,140,255),int(45+35*sp(t,1.5)),t,fl=.1,seed=16); sweep(b,t,bx(.34,.08,.66,.95),per=4.2,a=40); motes(b,t,(0,0,W,H),n=10,a=50,seed=511,col=(255,235,190),spd=4)
+    elif sid==52:
+        sunwater(b,t,bx(.0,.62,1.0,.82),seed=52,n=40,a=120,col=(255,205,150),tw=4); glow(b,X(.45),Y(.30),220,(255,190,120),30,t,fl=.2,seed=17); motes(b,t,(0,0,W,H*.7),n=12,a=70,seed=521,col=(255,225,170),spd=4)
+    elif sid==53:
+        for k,(lx,ly) in enumerate(((.74,.19),(.80,.52),(.71,.83))): glow(b,X(lx),Y(ly),70,(255,215,100),int(55+40*max(0,sp(t,1.6,k*1.1))),t,fl=.1,seed=k)
+        twinkle(b,t,X(.74),Y(.14),r=12,seed=1); twinkle(b,t,X(.82),Y(.48),r=12,seed=2.2); motes(b,t,(0,0,W,H),n=14,a=70,seed=531,col=(255,225,170),spd=4)
+    elif sid==54:
+        glow(b,X(.25),Y(.40),70,(60,200,230),int(35+30*sp(t,1.7)),t,fl=.1,seed=18); sweep(b,t,bx(.05,.0,.60,.95),per=4.5,a=36); motes(b,t,(0,0,W,H),n=10,a=50,seed=541,col=(255,235,190),spd=4)
+    elif sid==55:
+        sunwater(b,t,bx(.35,.52,.65,.98),seed=55,n=16,a=100,col=(255,255,255),tw=2); twinkle(b,t,X(.16),Y(.49),r=13,seed=1); sweep(b,t,bx(.02,.02,.32,.98),per=5,a=26); sweep(b,t,bx(.68,.02,.98,.98),per=6.5,a=26)
+    elif sid==56:
+        sunwater(b,t,bx(.0,.52,1.0,.98),seed=56,n=44,a=120,col=(255,255,245),tw=4); birds(b,t,bx(.0,.02,.5,.2),n=2,seed=56)
+    elif sid==57:
+        birds(b,t,bx(.0,.03,1.0,.22),n=4,seed=57); glow(b,X(.22),Y(.40),140,(255,215,130),50,t,fl=.15,seed=19); steam(b,t,X(.78),Y(.52),n=3,size=12,seed=3); sunwater(b,t,bx(.0,.82,1.0,.92),seed=57,n=20,a=100,col=(255,205,150),tw=3)
+    elif sid==58:
+        glow(b,X(.79),Y(.21),90,(255,60,50),int(70+45*sp(t,1.9)),t,fl=.1,seed=20); glow(b,X(.68),Y(.60),120,(190,215,255),int(40+25*sp(t,1.2)),t,fl=.2,seed=21); sweep(b,t,bx(.57,.30,.80,.90),per=4.0,a=40)
+        for k,lx in enumerate((.15,.26,.38,.50)): glow(b,X(lx),Y(.55),30,(160,170,200),int(30+25*max(0,sp(t,2.3,k))),t,fl=.1,seed=30+k)
 
 CACHE={}
 def base(sid):
