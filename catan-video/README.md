@@ -7,4 +7,6 @@ Setup: `pip install numpy pillow kokoro-onnx`, and put `kokoro-v1.0.onnx` and `v
     python voice.py WORK
     python render.py WORK How_to_Play_Catan.mp4
 
+Strategy follow-up: prefix both commands with `VIDEO=_strategy` and use a different WORK folder.
+
 Unofficial fan-made guide to the 3-4 player base game. CATAN is a trademark of its owner; no official artwork is used.

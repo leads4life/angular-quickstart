@@ -8,6 +8,10 @@ from PIL import Image, ImageDraw
 from art import *
 from scenes import *
 from sound import mix, SR
+import os, importlib
+VIDEO = os.environ.get("VIDEO", "")   # "_strategy" builds the follow-up
+if VIDEO: BUILD = importlib.import_module("scenes" + VIDEO).BUILD
+TITLE = "Catan Strategy" if VIDEO else "How to Play Catan"
 
 WORK = Path(sys.argv[1])
 TL = json.loads((WORK / "timeline.json").read_text())
@@ -88,7 +92,7 @@ def main():
     with wave.open(str(WORK / "audio.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(audio, -1, 1) * 32767).astype(np.int16).tobytes())
     (WORK / "list.txt").write_text("".join(f"file 'scene_{i:02d}.mp4'\n" for i in range(len(TL))))
-    meta, s = ";FFMETADATA1\ntitle=How to Play Catan\n", 0.0
+    meta, s = f";FFMETADATA1\ntitle={TITLE}\n", 0.0
     for info in TL:
         meta += f"[CHAPTER]\nTIMEBASE=1/1000\nSTART={int(s * 1000)}\nEND={int((s + info['len']) * 1000)}\ntitle={info['title']}\n"; s += info["len"]
     (WORK / "chapters.txt").write_text(meta)

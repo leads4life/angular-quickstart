@@ -3,7 +3,8 @@ import sys, json, wave, re
 from pathlib import Path
 import numpy as np
 from kokoro_onnx import Kokoro
-from script import SCENES
+import os, importlib
+SCENES = importlib.import_module("script" + os.environ.get("VIDEO", "")).SCENES   # VIDEO=_strategy for the follow-up
 W = Path(sys.argv[1]); W.mkdir(exist_ok=True)
 H = Path.home() / ".cache/perfect-video/kokoro"
 SR, FPS, GAP = 48000, 30, .34

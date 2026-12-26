@@ -90,7 +90,7 @@ def mix(voice, cues, total):
     hop = 480; e = np.array([np.abs(v[i:i + hop]).max() for i in range(0, n, hop)])
     talking = np.convolve((e > .025).astype(float), np.ones(60) / 60, "same")  # ~0.6 s smoothing
     duck = np.interp(np.arange(n), np.arange(len(e)) * hop, .17 - .115 * np.clip(talking * 1.8, 0, 1))
-    m = music(total) * duck
+    m = music(total + 1)[:n] * duck   # +1 s guards against float rounding
     m[:SR] *= np.linspace(0, 1, SR); m[-4 * SR:] *= np.linspace(1, 0, 4 * SR)
     s = np.zeros(n); cache = {}
     for t, name, vol in cues:
